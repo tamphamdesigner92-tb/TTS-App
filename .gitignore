@@ -1,0 +1,78 @@
+# Python environments and local tooling
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Runtime caches
+.numba_cache/
+vi-tts-app/.numba_cache/
+pretrained/
+Vi-F5-TTS-model/
+vi-tts-app/backend/pretrained/
+
+# Logs and process/runtime state
+*.log
+*.pid
+vi-tts-app/backend/dev_server.out.log
+vi-tts-app/backend/dev_server.err.log
+vi-tts-app/backend/server.pid
+
+# Generated audio output
+tts_output/
+**/tts_output/
+*.tmp.wav
+
+# Large model/checkpoint artifacts
+vi-tts-app/models/*.pt
+vi-tts-app/models/*.pth
+vi-tts-app/models/*.ckpt
+vi-tts-app/models/*.safetensors
+vi-tts-app/models/*.onnx
+vi-tts-app/models/*.gguf
+
+# Keep lightweight model metadata in Git
+!vi-tts-app/models/*.yaml
+!vi-tts-app/models/*.yml
+!vi-tts-app/models/*.json
+!vi-tts-app/models/vocab.txt
+
+# Native/build artifacts
+vi-tts-app/cpp/build/
+vi-tts-app/cpp/_cmake_build/
+*.obj
+*.o
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.dll
+*.so
+*.dylib
+!vi-tts-app/backend/srt_parser.dll
+
+# External source/dependency checkout
+F5-TTS/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.orig

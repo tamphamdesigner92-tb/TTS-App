@@ -1,0 +1,857 @@
+(function () {
+  "use strict";
+
+  const state = {
+    folders: [],
+    files: [],
+    selected: new Set(),
+    reference: { ref_audio: "", ref_text: "", exists: false },
+    voiceMode: "fast",
+    ttsModelId: "vi_f5",
+    ttsModels: [],
+    generationStatus: "idle",
+    pollingTimer: null,
+    modelStatusTimer: null,
+    socket: null,
+    lastLogLength: 0,
+    lastGpuWarning: "",
+    voiceModeLogged: false,
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    pillModel: $("pill-model"),
+    pillModelVal: $("pill-model-val"),
+    pillDevice: $("pill-device"),
+    pillDeviceVal: $("pill-device-val"),
+    pillParser: $("pill-parser"),
+    pillParserVal: $("pill-parser-val"),
+    ttsModelSelect: $("tts-model-select"),
+    voiceModeControl: $("voice-mode-control"),
+    btnRefSettings: $("btn-ref-settings"),
+    btnLoadModel: $("btn-load-model"),
+    folderList: $("folder-list"),
+    badgeFolders: $("badge-folders"),
+    hintFolders: $("hint-folders"),
+    inputFolder: $("input-folder"),
+    btnAddFolder: $("btn-add-folder"),
+    btnScan: $("btn-scan"),
+    filesToolbar: $("files-toolbar"),
+    checkAll: $("check-all"),
+    selectedCount: $("selected-count"),
+    fileList: $("file-list"),
+    hintFiles: $("hint-files"),
+    badgeFiles: $("badge-files"),
+    statFiles: $("stat-files"),
+    statEntries: $("stat-entries"),
+    statGenerated: $("stat-generated"),
+    statFailed: $("stat-failed"),
+    progressFile: $("progress-file"),
+    progressPct: $("progress-pct"),
+    progressBar: $("progress-bar"),
+    progressSub: $("progress-sub"),
+    btnGenerate: $("btn-generate"),
+    btnStop: $("btn-stop"),
+    btnClearLog: $("btn-clear-log"),
+    logContent: $("log-content"),
+    modalRef: $("modal-ref"),
+    btnCloseRef: $("btn-close-ref"),
+    btnCancelRef: $("btn-cancel-ref"),
+    btnSaveRef: $("btn-save-ref"),
+    refAudioPath: $("ref-audio-path"),
+    refText: $("ref-text"),
+    refStatus: $("ref-status"),
+    modalPreview: $("modal-preview"),
+    btnClosePreview: $("btn-close-preview"),
+    previewTitle: $("preview-title"),
+    previewMeta: $("preview-meta"),
+    previewList: $("preview-list"),
+    toastContainer: $("toast-container"),
+  };
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  function basename(path) {
+    return String(path || "").split(/[\\/]/).pop() || path || "";
+  }
+
+  function formatBytes(bytes) {
+    const n = Number(bytes || 0);
+    if (n < 1024) return `${n} B`;
+    if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+    return `${(n / 1024 / 1024).toFixed(1)} MB`;
+  }
+
+  async function api(path, options = {}) {
+    const headers = new Headers(options.headers || {});
+    const init = { ...options, headers };
+    if (init.body && !(init.body instanceof FormData)) {
+      headers.set("Content-Type", "application/json");
+      init.body = JSON.stringify(init.body);
+    }
+
+    const response = await fetch(path, init);
+    const text = await response.text();
+    let data = {};
+    if (text) {
+      try {
+        data = JSON.parse(text);
+      } catch {
+        data = { error: text };
+      }
+    }
+
+    if (!response.ok) {
+      throw new Error(data.error || data.message || `HTTP ${response.status}`);
+    }
+    return data;
+  }
+
+  function setPill(pill, valueEl, status, value) {
+    pill.classList.remove("ok", "err", "busy", "warn");
+    if (status) pill.classList.add(status);
+    valueEl.textContent = value;
+  }
+
+  function toast(message, type = "ok") {
+    const item = document.createElement("div");
+    item.className = `toast ${type}`;
+    item.textContent = message;
+    els.toastContainer.appendChild(item);
+    window.setTimeout(() => item.classList.add("out"), 3200);
+    window.setTimeout(() => item.remove(), 3600);
+  }
+
+  function logClass(level) {
+    if (level === "error") return "error";
+    if (level === "warning" || level === "warn") return "warning";
+    if (level === "success" || level === "ok") return "success";
+    if (level === "accent") return "accent";
+    return "info";
+  }
+
+  function addLog(message, level = "info") {
+    const entry = document.createElement("div");
+    entry.className = `log-entry log-${logClass(level)}`;
+    entry.textContent = `${new Date().toLocaleTimeString()}  ${message}`;
+    els.logContent.appendChild(entry);
+    els.logContent.scrollTop = els.logContent.scrollHeight;
+  }
+
+  function setButtonText(button, label) {
+    const svg = button.querySelector("svg");
+    button.textContent = "";
+    if (svg) button.appendChild(svg);
+    button.append(` ${label}`);
+  }
+
+  function setLoading(button, loading, label) {
+    button.disabled = loading;
+    if (!button.dataset.originalLabel) button.dataset.originalLabel = button.textContent.trim();
+    setButtonText(button, loading ? label : button.dataset.originalLabel);
+  }
+
+  function updateBadges() {
+    els.badgeFolders.textContent = state.folders.length;
+    els.badgeFolders.classList.toggle("has-items", state.folders.length > 0);
+    els.badgeFiles.textContent = state.files.length;
+    els.badgeFiles.classList.toggle("has-items", state.files.length > 0);
+    els.statFiles.textContent = state.files.length;
+  }
+
+  function renderFolders() {
+    updateBadges();
+    els.folderList.innerHTML = "";
+    if (!state.folders.length) {
+      els.folderList.appendChild(els.hintFolders);
+      return;
+    }
+
+    state.folders.forEach((folder, index) => {
+      const row = document.createElement("div");
+      row.className = "folder-item";
+      row.innerHTML = `
+        <span class="folder-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          </svg>
+        </span>
+        <span class="folder-path" title="${escapeHtml(folder)}">${escapeHtml(folder)}</span>
+        <button class="folder-remove" type="button" title="Xóa thư mục" data-remove-folder="${index}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>`;
+      els.folderList.appendChild(row);
+    });
+  }
+
+  function renderFiles() {
+    updateBadges();
+    els.fileList.innerHTML = "";
+    els.filesToolbar.style.display = state.files.length ? "flex" : "none";
+
+    if (!state.files.length) {
+      els.fileList.appendChild(els.hintFiles);
+      updateSelectionControls();
+      return;
+    }
+
+    state.files.forEach((file) => {
+      const selected = state.selected.has(file.path);
+      const card = document.createElement("div");
+      card.className = `file-card${selected ? " selected" : ""}`;
+      card.innerHTML = `
+        <div class="file-card-header" data-toggle-file="${escapeHtml(file.path)}">
+          <input class="file-checkbox" type="checkbox" ${selected ? "checked" : ""} aria-label="Chọn file" />
+          <div class="file-card-info">
+            <div class="file-name" title="${escapeHtml(file.path)}">${escapeHtml(file.name)}</div>
+            <div class="file-meta">
+              <span>${escapeHtml(file.relative_path || file.parent || "")}</span>
+              <span class="file-meta-sep">•</span>
+              <span>${formatBytes(file.size_bytes)}</span>
+              ${file.existing_wavs ? `<span class="file-wavs-badge">${file.existing_wavs} WAV</span>` : ""}
+            </div>
+          </div>
+          <button class="file-preview-btn" type="button" title="Preview SRT" data-preview="${escapeHtml(file.path)}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>`;
+      els.fileList.appendChild(card);
+    });
+
+    updateSelectionControls();
+  }
+
+  function updateSelectionControls() {
+    const total = state.files.length;
+    const selected = state.selected.size;
+    els.selectedCount.textContent = `${selected} đã chọn`;
+    els.checkAll.checked = total > 0 && selected === total;
+    els.checkAll.indeterminate = selected > 0 && selected < total;
+    updateGenerateButton();
+  }
+
+  function updateGenerateButton() {
+    const generating = state.generationStatus === "generating";
+    els.btnGenerate.disabled = generating || state.selected.size === 0;
+    els.btnGenerate.classList.toggle("running", generating);
+    els.btnStop.disabled = !generating;
+  }
+
+  function setFiles(files, selectAll = false) {
+    state.files = Array.isArray(files) ? files : [];
+    const paths = new Set(state.files.map((file) => file.path));
+    state.selected = selectAll ? new Set(paths) : new Set([...state.selected].filter((path) => paths.has(path)));
+    renderFiles();
+  }
+
+  function applyProgress(progress) {
+    if (!progress) return;
+    state.generationStatus = progress.status || state.generationStatus || "idle";
+
+    const currentSeq = Number(progress.current_seq || 0);
+    const totalEntries = Number(progress.total_entries || 0);
+    const pct = totalEntries > 0 ? Math.round((currentSeq / totalEntries) * 100) : 0;
+    const filesDone = Number(progress.files_done || 0);
+    const filesTotal = Number(progress.files_total || 0);
+
+    els.statEntries.textContent = totalEntries || 0;
+    els.statGenerated.textContent = progress.total_generated || 0;
+    els.statFailed.textContent = progress.total_failed || 0;
+    els.progressFile.textContent = progress.current_file || "—";
+    els.progressPct.textContent = `${Math.max(0, Math.min(100, pct))}%`;
+    els.progressBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+
+    if (state.generationStatus === "generating") {
+      els.progressSub.textContent = `File ${filesDone}/${filesTotal} · Câu ${currentSeq}/${totalEntries || "?"}`;
+    } else if (state.generationStatus === "done") {
+      els.progressSub.textContent = "Hoàn tất";
+    } else if (state.generationStatus === "stopped") {
+      els.progressSub.textContent = "Đã dừng";
+    } else if (state.generationStatus === "error") {
+      els.progressSub.textContent = "Có lỗi";
+    } else if (state.generationStatus === "loading") {
+      els.progressSub.textContent = "Đang load model";
+    } else {
+      els.progressSub.textContent = "Chờ bắt đầu";
+    }
+
+    if (Array.isArray(progress.log)) {
+      progress.log.slice(state.lastLogLength).forEach((entry) => addLog(entry.msg, entry.level));
+      state.lastLogLength = progress.log.length;
+    }
+
+    updateGenerateButton();
+    updateVoiceModeControl();
+    updateTtsModelControl();
+  }
+
+  function setModelStatus(status) {
+    if (status.voice_mode) {
+      applyVoiceMode(status.voice_mode, false);
+    }
+    if (status.tts_model_id) {
+      state.ttsModelId = status.tts_model_id;
+      if (Array.isArray(status.tts_models)) {
+        renderTtsModels(status.tts_models, status.tts_model_id);
+      } else if (els.ttsModelSelect) {
+        els.ttsModelSelect.value = status.tts_model_id;
+      }
+    }
+
+    if (status.loading) {
+      setPill(els.pillModel, els.pillModelVal, "busy", "Loading");
+      els.btnLoadModel.disabled = true;
+    } else if (status.loaded || status.model_loaded) {
+      setPill(els.pillModel, els.pillModelVal, "ok", "Loaded");
+      els.btnLoadModel.disabled = true;
+    } else if (status.error) {
+      setPill(els.pillModel, els.pillModelVal, "err", "Lỗi");
+      els.btnLoadModel.disabled = false;
+    } else {
+      setPill(els.pillModel, els.pillModelVal, "", "Chưa load");
+      els.btnLoadModel.disabled = false;
+    }
+    const activeDevice = status.active_device || status.device || "";
+    const preferredDevice = status.preferred_device || activeDevice;
+    const deviceLabel = preferredDevice === "cuda" && activeDevice === "cpu"
+      ? "CPU fallback"
+      : (activeDevice || "—").toUpperCase();
+    const deviceState = status.gpu_preflight_status === "failed" ? "warn" : (activeDevice ? "ok" : "");
+    setPill(els.pillDevice, els.pillDeviceVal, deviceState, deviceLabel);
+
+    if (status.gpu_preflight_status === "failed" && status.gpu_error) {
+      const warningKey = `${status.gpu_preflight_status}:${status.gpu_error}`;
+      if (state.lastGpuWarning !== warningKey) {
+        state.lastGpuWarning = warningKey;
+        addLog(`GPU fallback sang CPU: ${status.gpu_error}`, "warning");
+      }
+    }
+    updateTtsModelControl();
+  }
+
+  function applyVoiceMode(mode, logChange = true) {
+    const normalized = mode === "quality" ? "quality" : "fast";
+    if (state.voiceMode === normalized && !logChange) {
+      updateVoiceModeControl();
+      return;
+    }
+
+    state.voiceMode = normalized;
+    updateVoiceModeControl();
+
+    if (logChange) {
+      const message = normalized === "quality"
+        ? "Voice mode: Quality (nfe_step 48, chậm hơn khoảng 50%)."
+        : "Voice mode: Fast (nfe_step 32).";
+      addLog(message, "accent");
+    }
+  }
+
+  function updateVoiceModeControl() {
+    if (!els.voiceModeControl) return;
+    const generating = state.generationStatus === "generating";
+    els.voiceModeControl.querySelectorAll("[data-voice-mode]").forEach((button) => {
+      const active = button.dataset.voiceMode === state.voiceMode;
+      button.classList.toggle("active", active);
+      button.disabled = generating;
+    });
+  }
+
+  function renderTtsModels(models, activeModel) {
+    state.ttsModels = Array.isArray(models) ? models : [];
+    state.ttsModelId = activeModel || state.ttsModelId || "vi_f5";
+    if (!els.ttsModelSelect) return;
+
+    els.ttsModelSelect.innerHTML = "";
+    state.ttsModels.forEach((model) => {
+      const option = document.createElement("option");
+      option.value = model.id;
+      option.textContent = model.available ? model.label : `${model.label} (chưa cài)`;
+      option.disabled = !model.available;
+      option.title = model.description || model.label;
+      els.ttsModelSelect.appendChild(option);
+    });
+
+    els.ttsModelSelect.value = state.ttsModelId;
+    updateTtsModelControl();
+  }
+
+  function updateTtsModelControl() {
+    if (!els.ttsModelSelect) return;
+    const busy = state.generationStatus === "generating" || els.pillModel.classList.contains("busy");
+    els.ttsModelSelect.disabled = busy;
+  }
+
+  async function setTtsModel(modelId) {
+    if (!modelId || modelId === state.ttsModelId) return;
+
+    const selected = state.ttsModels.find((model) => model.id === modelId);
+    if (selected && !selected.available) {
+      els.ttsModelSelect.value = state.ttsModelId;
+      toast(`${selected.label} chưa khả dụng.`, "warn");
+      addLog(`${selected.label} chưa khả dụng: ${selected.description || "chưa có adapter/checkpoint."}`, "warning");
+      return;
+    }
+
+    try {
+      els.ttsModelSelect.disabled = true;
+      const data = await api("/api/tts-models", {
+        method: "POST",
+        body: { model_id: modelId },
+      });
+      renderTtsModels(data.models || state.ttsModels, data.active_model || modelId);
+      setModelStatus(data.status || {});
+      toast(`Đã chọn ${selected?.label || modelId}.`, "ok");
+      addLog(`Model TTS: ${selected?.label || modelId}.`, "accent");
+      await loadModel();
+    } catch (error) {
+      els.ttsModelSelect.value = state.ttsModelId;
+      toast(error.message, "err");
+      addLog(error.message, "error");
+    } finally {
+      updateTtsModelControl();
+    }
+  }
+
+  function getStoredVoiceMode() {
+    try {
+      const value = window.localStorage.getItem("viTtsVoiceMode");
+      return value === "quality" || value === "fast" ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function storeVoiceMode(mode) {
+    try {
+      window.localStorage.setItem("viTtsVoiceMode", mode);
+    } catch {
+      // Ignore storage failures; runtime mode still applies.
+    }
+  }
+
+  async function setVoiceMode(mode) {
+    const normalized = mode === "quality" ? "quality" : "fast";
+    if (normalized === state.voiceMode) return;
+
+    try {
+      applyVoiceMode(normalized, false);
+      const data = await api("/api/voice-mode", {
+        method: "POST",
+        body: { voice_mode: normalized },
+      });
+      applyVoiceMode(data.voice_mode || normalized, true);
+      storeVoiceMode(state.voiceMode);
+      toast(`Đã chọn ${state.voiceMode === "quality" ? "Quality" : "Fast"}.`, "ok");
+    } catch (error) {
+      const status = await api("/api/model/status").catch(() => null);
+      if (status?.voice_mode) applyVoiceMode(status.voice_mode, false);
+      toast(error.message, "err");
+      addLog(error.message, "error");
+    }
+  }
+
+  async function loadInitialState() {
+    try {
+      const [health, model, parser, reference, voiceMode, ttsModels, folders, files] = await Promise.all([
+        api("/api/health"),
+        api("/api/model/status"),
+        api("/api/srt/backend"),
+        api("/api/reference"),
+        api("/api/voice-mode"),
+        api("/api/tts-models"),
+        api("/api/folders"),
+        api("/api/files"),
+      ]);
+
+      setModelStatus({ ...health, ...model });
+      renderTtsModels(ttsModels.models || model.tts_models || [], ttsModels.active_model || model.tts_model_id || "vi_f5");
+      applyVoiceMode(voiceMode.voice_mode || model.voice_mode || "fast", false);
+      setPill(els.pillParser, els.pillParserVal, parser.backend === "cpp" ? "ok" : "", (parser.backend || "python").toUpperCase());
+      state.reference = reference;
+      state.folders = folders.folders || [];
+      renderFolders();
+      setFiles(files.files || [], false);
+      addLog("Vi-TTS Studio sẵn sàng.", "success");
+      if (model.voice_mode === "fast" && !state.voiceModeLogged) {
+        state.voiceModeLogged = true;
+        addLog("Fast voice đang dùng reference mặc định; không cần cấu hình giọng mẫu để bắt đầu.", "accent");
+      }
+      const storedVoiceMode = getStoredVoiceMode();
+      if (storedVoiceMode && storedVoiceMode !== state.voiceMode) {
+        setVoiceMode(storedVoiceMode);
+      }
+      ensureModelLoading(model);
+    } catch (error) {
+      addLog(`Không thể tải trạng thái ban đầu: ${error.message}`, "error");
+      toast(error.message, "err");
+    }
+  }
+
+  function bindEvents() {
+    els.btnAddFolder.addEventListener("click", addFolder);
+    els.inputFolder.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") addFolder();
+    });
+
+    els.folderList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-remove-folder]");
+      if (button) removeFolder(Number(button.dataset.removeFolder));
+    });
+
+    els.btnScan.addEventListener("click", scanFolders);
+    els.fileList.addEventListener("click", (event) => {
+      const previewButton = event.target.closest("[data-preview]");
+      if (previewButton) {
+        event.stopPropagation();
+        previewFile(previewButton.dataset.preview);
+        return;
+      }
+
+      const row = event.target.closest("[data-toggle-file]");
+      if (!row) return;
+      const path = row.dataset.toggleFile;
+      state.selected.has(path) ? state.selected.delete(path) : state.selected.add(path);
+      renderFiles();
+    });
+
+    els.checkAll.addEventListener("change", () => {
+      state.selected = els.checkAll.checked ? new Set(state.files.map((file) => file.path)) : new Set();
+      renderFiles();
+    });
+
+    els.btnLoadModel.addEventListener("click", loadModel);
+    els.ttsModelSelect?.addEventListener("change", () => {
+      setTtsModel(els.ttsModelSelect.value);
+    });
+    els.voiceModeControl?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-voice-mode]");
+      if (!button || button.disabled) return;
+      setVoiceMode(button.dataset.voiceMode);
+    });
+    els.btnGenerate.addEventListener("click", startGeneration);
+    els.btnStop.addEventListener("click", stopGeneration);
+    els.btnClearLog.addEventListener("click", () => {
+      els.logContent.innerHTML = "";
+      state.lastLogLength = 0;
+    });
+
+    els.btnRefSettings.addEventListener("click", openReferenceModal);
+    els.btnCloseRef.addEventListener("click", closeReferenceModal);
+    els.btnCancelRef.addEventListener("click", closeReferenceModal);
+    els.btnSaveRef.addEventListener("click", saveReference);
+    els.btnClosePreview.addEventListener("click", closePreviewModal);
+
+    els.modalRef.addEventListener("click", (event) => {
+      if (event.target === els.modalRef) closeReferenceModal();
+    });
+    els.modalPreview.addEventListener("click", (event) => {
+      if (event.target === els.modalPreview) closePreviewModal();
+    });
+  }
+
+  async function addFolder() {
+    const path = els.inputFolder.value.trim();
+    if (!path) {
+      toast("Nhập đường dẫn thư mục trước.", "warn");
+      return;
+    }
+
+    try {
+      setLoading(els.btnAddFolder, true, "Đang thêm");
+      const data = await api("/api/folders", { method: "POST", body: { path } });
+      state.folders = data.folders || [];
+      els.inputFolder.value = "";
+      renderFolders();
+      toast("Đã thêm thư mục.", "ok");
+    } catch (error) {
+      toast(error.message, "err");
+      addLog(error.message, "error");
+    } finally {
+      setLoading(els.btnAddFolder, false);
+    }
+  }
+
+  async function removeFolder(index) {
+    try {
+      const data = await api(`/api/folders/${index}`, { method: "DELETE" });
+      state.folders = data.folders || [];
+      renderFolders();
+      await refreshFiles();
+      toast("Đã xóa thư mục.", "ok");
+    } catch (error) {
+      toast(error.message, "err");
+      addLog(error.message, "error");
+    }
+  }
+
+  async function scanFolders() {
+    try {
+      setLoading(els.btnScan, true, "Đang quét");
+      const data = await api("/api/scan", { method: "POST", body: {} });
+      setFiles(data.files || [], true);
+      addLog(`Quét xong: ${data.count || 0} file .srt`, "success");
+      (data.errors || []).forEach((item) => addLog(`${item.folder}: ${item.error}`, "warning"));
+      toast(`Tìm thấy ${data.count || 0} file SRT.`, "ok");
+    } catch (error) {
+      toast(error.message, "err");
+      addLog(error.message, "error");
+    } finally {
+      setLoading(els.btnScan, false);
+    }
+  }
+
+  async function refreshFiles() {
+    const data = await api("/api/files");
+    setFiles(data.files || [], false);
+  }
+
+  async function previewFile(path) {
+    const file = state.files.find((item) => item.path === path);
+    els.previewTitle.textContent = basename(path);
+    els.previewMeta.innerHTML = "";
+    els.previewList.innerHTML = '<div class="log-entry log-info">Đang tải preview...</div>';
+    els.modalPreview.style.display = "flex";
+
+    try {
+      const data = await api("/api/files/preview", { method: "POST", body: { path } });
+      els.previewMeta.innerHTML = `
+        <div>Tổng câu: <span>${data.total_entries}</span></div>
+        <div>Bỏ qua nhạc: <span>${data.skipped_music}</span></div>
+        <div>Encoding: <span>${escapeHtml(data.encoding)}</span></div>
+        ${file ? `<div>File: <span>${escapeHtml(file.relative_path || file.name)}</span></div>` : ""}`;
+
+      els.previewList.innerHTML = "";
+      if (!data.entries || !data.entries.length) {
+        els.previewList.innerHTML = '<div class="empty-hint"><p>Không có câu hợp lệ.</p></div>';
+        return;
+      }
+
+      data.entries.forEach((entry) => {
+        const row = document.createElement("div");
+        row.className = "preview-entry";
+        row.innerHTML = `
+          <div class="preview-seq">#${entry.seq}</div>
+          <div class="preview-time">${escapeHtml(entry.start)}<br>${escapeHtml(entry.end)}</div>
+          <div class="preview-text">${escapeHtml(entry.text)}</div>`;
+        els.previewList.appendChild(row);
+      });
+    } catch (error) {
+      els.previewList.innerHTML = `<div class="log-entry log-error">${escapeHtml(error.message)}</div>`;
+    }
+  }
+
+  function closePreviewModal() {
+    els.modalPreview.style.display = "none";
+  }
+
+  async function openReferenceModal() {
+    try {
+      state.reference = await api("/api/reference");
+    } catch (error) {
+      addLog(error.message, "warning");
+    }
+
+    els.refAudioPath.value = state.reference.ref_audio || "";
+    els.refText.value = state.reference.ref_text || "";
+    els.refStatus.className = `ref-status ${state.reference.exists ? "ok" : "err"}`;
+    els.refStatus.textContent = state.reference.exists ? "Reference audio tồn tại." : "Không tìm thấy reference audio.";
+    els.modalRef.style.display = "flex";
+  }
+
+  function closeReferenceModal() {
+    els.modalRef.style.display = "none";
+  }
+
+  async function saveReference() {
+    const ref_audio = els.refAudioPath.value.trim();
+    const ref_text = els.refText.value.trim();
+
+    try {
+      setLoading(els.btnSaveRef, true, "Đang lưu");
+      state.reference = await api("/api/reference", { method: "POST", body: { ref_audio, ref_text } });
+      els.refStatus.className = `ref-status ${state.reference.exists ? "ok" : "err"}`;
+      els.refStatus.textContent = state.reference.exists ? "Đã lưu reference audio." : "Đã lưu, nhưng file chưa tồn tại.";
+      toast("Đã lưu reference.", "ok");
+      window.setTimeout(closeReferenceModal, 500);
+    } catch (error) {
+      els.refStatus.className = "ref-status err";
+      els.refStatus.textContent = error.message;
+      toast(error.message, "err");
+    } finally {
+      setLoading(els.btnSaveRef, false);
+    }
+  }
+
+  async function loadModel() {
+    try {
+      setPill(els.pillModel, els.pillModelVal, "busy", "Loading");
+      els.btnLoadModel.disabled = true;
+      addLog("Đang load model...", "accent");
+      const data = await api("/api/model/load", { method: "POST", body: {} });
+      const status = await api("/api/model/status");
+      setModelStatus(status);
+      if (data.status === "already_loaded" || status.loaded) {
+        toast("Model đã được load.", "ok");
+        addLog("Model đã sẵn sàng.", "success");
+      } else {
+        toast("Model đang tự động load trong nền.", "ok");
+        startModelStatusPolling();
+      }
+    } catch (error) {
+      setPill(els.pillModel, els.pillModelVal, "err", "Lỗi");
+      toast(error.message, "err");
+      addLog(error.message, "error");
+    } finally {
+      if (!els.pillModel.classList.contains("busy")) {
+        els.btnLoadModel.disabled = false;
+      }
+    }
+  }
+
+  async function ensureModelLoading(modelStatus) {
+    if (modelStatus.loaded || modelStatus.model_loaded) {
+      return;
+    }
+
+    if (modelStatus.loading) {
+      addLog("Model đang được load tự động...", "accent");
+      startModelStatusPolling();
+      return;
+    }
+
+    addLog("Tự động load model khi mở ứng dụng...", "accent");
+    await loadModel();
+  }
+
+  function startModelStatusPolling() {
+    if (state.modelStatusTimer) return;
+    state.modelStatusTimer = window.setInterval(async () => {
+      try {
+        const status = await api("/api/model/status");
+        setModelStatus(status);
+
+        if (status.loaded || status.model_loaded) {
+          stopModelStatusPolling();
+          toast("Model đã sẵn sàng.", "ok");
+          addLog("Model đã sẵn sàng.", "success");
+        } else if (!status.loading && status.error) {
+          stopModelStatusPolling();
+          toast(status.error, "err");
+          addLog(status.error, "error");
+        }
+      } catch (error) {
+        addLog(`Kiểm tra model lỗi: ${error.message}`, "warning");
+      }
+    }, 2500);
+  }
+
+  function stopModelStatusPolling() {
+    if (!state.modelStatusTimer) return;
+    window.clearInterval(state.modelStatusTimer);
+    state.modelStatusTimer = null;
+  }
+
+  async function startGeneration() {
+    if (!state.selected.size) {
+      toast("Chọn ít nhất một file SRT.", "warn");
+      return;
+    }
+
+    try {
+      const paths = [...state.selected];
+      state.generationStatus = "generating";
+      state.lastLogLength = 0;
+      updateGenerateButton();
+      addLog(`Bắt đầu tạo speech cho ${paths.length} file.`, "accent");
+      const data = await api("/api/generate", {
+        method: "POST",
+        body: {
+          paths,
+          ref_audio: state.reference.ref_audio || undefined,
+          ref_text: state.reference.ref_text || undefined,
+        },
+      });
+      toast(`Đã bắt đầu ${data.files_count || paths.length} file.`, "ok");
+      startPolling();
+    } catch (error) {
+      state.generationStatus = "idle";
+      updateGenerateButton();
+      toast(error.message, "err");
+      addLog(error.message, "error");
+    }
+  }
+
+  async function stopGeneration() {
+    try {
+      const data = await api("/api/generate/stop", { method: "POST", body: {} });
+      toast(data.status === "not_running" ? "Không có tiến trình đang chạy." : "Đã gửi yêu cầu dừng.", "warn");
+    } catch (error) {
+      toast(error.message, "err");
+      addLog(error.message, "error");
+    }
+  }
+
+  function initSocket() {
+    if (!window.io) {
+      addLog("Socket.IO CDN chưa sẵn sàng, dùng polling.", "warning");
+      startPolling();
+      return;
+    }
+
+    state.socket = window.io({ transports: ["websocket", "polling"], reconnectionAttempts: 10 });
+    state.socket.on("connect", () => {
+      addLog("Đã kết nối WebSocket.", "success");
+      stopPolling();
+    });
+    state.socket.on("disconnect", () => {
+      addLog("Mất WebSocket, chuyển sang polling.", "warning");
+      startPolling();
+    });
+    state.socket.on("connect_error", () => startPolling());
+    state.socket.on("status", applyProgress);
+    state.socket.on("progress", applyProgress);
+    state.socket.on("generation_done", (payload) => {
+      state.generationStatus = payload.status || "done";
+      updateGenerateButton();
+      refreshFiles().catch(() => {});
+      toast(payload.status === "error" ? "Generation lỗi." : "Generation hoàn tất.", payload.status === "error" ? "err" : "ok");
+    });
+  }
+
+  function startPolling() {
+    if (state.pollingTimer) return;
+    state.pollingTimer = window.setInterval(async () => {
+      try {
+        applyProgress(await api("/api/generate/status"));
+      } catch (error) {
+        addLog(`Polling lỗi: ${error.message}`, "warning");
+      }
+    }, 1500);
+  }
+
+  function stopPolling() {
+    if (!state.pollingTimer) return;
+    window.clearInterval(state.pollingTimer);
+    state.pollingTimer = null;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    bindEvents();
+    loadInitialState();
+    initSocket();
+    updateGenerateButton();
+  });
+})();
