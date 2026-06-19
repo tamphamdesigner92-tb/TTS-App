@@ -192,9 +192,10 @@ def parse_srt(filepath: str) -> ParseResult:
         raise FileNotFoundError(f"Không tìm thấy file: {filepath}")
 
     if _cpp_lib is not None:
-        return _parse_srt_cpp(str(path))
+        result = _parse_srt_cpp(str(path))
     else:
-        return _parse_srt_python(str(path))
+        result = _parse_srt_python(str(path))
+    return _filter_entries_without_letters(result)
 
 
 def clean_text(text: str) -> str:
@@ -301,11 +302,13 @@ _SKIP_PATTERNS: List[re.Pattern] = [
 _HTML_TAG_RE   = re.compile(r'<[^>]+>')
 _FORMAT_TAG_RE = re.compile(r'\{[^}]+\}')
 _MULTI_SPACE   = re.compile(r'\s{2,}')
+_LEADING_DIALOGUE_MARKER_RE = re.compile(r'^\s*(?:>>\s*)+')
 
 
 def _clean_text_python(text: str) -> str:
     text = _HTML_TAG_RE.sub('', text)
     text = _FORMAT_TAG_RE.sub('', text)
+    text = _LEADING_DIALOGUE_MARKER_RE.sub('', text)
     text = _MULTI_SPACE.sub(' ', text)
     return text.strip()
 
@@ -316,6 +319,46 @@ def _is_music_marker_python(text: str) -> bool:
         if pattern.match(stripped):
             return True
     return False
+
+
+def _contains_letter(text: str) -> bool:
+    return any(ch.isalpha() for ch in text)
+
+
+def _filter_entries_without_letters(result: ParseResult) -> ParseResult:
+    entries: List[SrtEntry] = []
+    skipped_no_letters = 0
+
+    for entry in result.entries:
+        if not _contains_letter(entry.text):
+            skipped_no_letters += 1
+            continue
+        entries.append(SrtEntry(
+            srt_index=entry.srt_index,
+            seq=len(entries) + 1,
+            start_ms=entry.start_ms,
+            end_ms=entry.end_ms,
+            text=entry.text,
+            raw_text=entry.raw_text,
+        ))
+
+    if skipped_no_letters == 0:
+        return result
+
+    logger.info(
+        "[%s] skip %s cau khong co chu cai",
+        Path(result.filepath).name,
+        skipped_no_letters,
+    )
+    return ParseResult(
+        filepath=result.filepath,
+        entries=entries,
+        total_blocks=result.total_blocks,
+        skipped_music=result.skipped_music,
+        skipped_empty=result.skipped_empty + skipped_no_letters,
+        encoding=result.encoding,
+        backend=result.backend,
+    )
 
 
 def _read_srt_file(path: Path) -> Tuple[str, str]:

@@ -10,9 +10,14 @@ Cung cáº¥p:
 import sys
 import os
 import atexit
+import json
 import logging
 import signal
+import subprocess
 import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Optional
 
@@ -30,7 +35,7 @@ for _stream in (sys.stdout, sys.stderr):
 from file_scanner  import scan_for_srt_files, validate_folder
 from srt_processor import parse_srt, get_output_path, reload_cpp_lib, _BACKEND
 from tts_engine    import engine as tts_engine
-from audio_merger  import merge_srt_audio
+from audio_merger  import merge_srt_audio, get_merged_output_path
 
 # â”€â”€â”€ Logging â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 logging.basicConfig(
@@ -54,6 +59,11 @@ def _write_pid_file() -> None:
 
 
 def _cleanup_server_runtime() -> None:
+    try:
+        state.shutdown_cancel.set()
+        state.shutdown_deadline = None
+    except Exception:
+        pass
     try:
         tts_engine.unload()
     except Exception:
@@ -107,6 +117,10 @@ class AppState:
         self.generation_running : bool       = False
         self.stop_event         = threading.Event()
         self.generation_thread  : Optional[threading.Thread] = None
+        self.shutdown_after_done: bool       = False
+        self.shutdown_cancel    = threading.Event()
+        self.shutdown_thread    : Optional[threading.Thread] = None
+        self.shutdown_deadline  : Optional[float] = None
 
         # Progress Ä‘Æ°á»£c chia sáº» vá»›i frontend qua WebSocket
         self.progress : Dict = self._default_progress()
@@ -123,8 +137,12 @@ class AppState:
             "files_total"   : 0,
             "total_generated": 0,
             "total_failed"  : 0,
+            "total_skipped" : 0,
+            "parallel_files": config.TTS_PARALLEL_FILES,
+            "active_files"  : [],
             "errors"        : [],
             "log"           : [],
+            "shutdown"      : self.shutdown_snapshot(),
         }
 
     def reset_progress(self):
@@ -145,10 +163,72 @@ class AppState:
                 self.progress["log"].pop(0)
         getattr(logger, level, logger.info)(msg)
 
+    def update_progress(self, **values):
+        with self._lock:
+            self.progress.update(values)
+
+    def add_error(self, msg: str):
+        with self._lock:
+            self.progress["errors"].append(msg)
+
+    def set_active_file(self, path: str, **values):
+        with self._lock:
+            active = list(self.progress.get("active_files") or [])
+            found = False
+            for item in active:
+                if item.get("path") == path:
+                    item.update(values)
+                    found = True
+                    break
+            if not found:
+                item = {"path": path}
+                item.update(values)
+                active.append(item)
+            self.progress["active_files"] = active
+            if active:
+                first = active[0]
+                self.progress["current_file"] = first.get("name", "")
+                self.progress["current_seq"] = first.get("seq", 0)
+                self.progress["total_entries"] = first.get("total_entries", 0)
+
+    def remove_active_file(self, path: str):
+        with self._lock:
+            active = [
+                item for item in (self.progress.get("active_files") or [])
+                if item.get("path") != path
+            ]
+            self.progress["active_files"] = active
+            if active:
+                first = active[0]
+                self.progress["current_file"] = first.get("name", "")
+                self.progress["current_seq"] = first.get("seq", 0)
+                self.progress["total_entries"] = first.get("total_entries", 0)
+            else:
+                self.progress["current_file"] = ""
+                self.progress["current_seq"] = 0
+                self.progress["total_entries"] = 0
+
     def snapshot(self) -> Dict:
         """Tráº£ vá» báº£n copy cá»§a progress Ä‘á»ƒ gá»­i qua socket."""
         with self._lock:
-            return dict(self.progress)
+            snapshot = dict(self.progress)
+            snapshot["active_files"] = [dict(item) for item in self.progress.get("active_files", [])]
+            snapshot["shutdown"] = self.shutdown_snapshot()
+            return snapshot
+
+    def shutdown_snapshot(self) -> Dict:
+        active = bool(
+            self.shutdown_deadline
+            and not self.shutdown_cancel.is_set()
+            and time.time() < self.shutdown_deadline
+        )
+        remaining = max(0, int(round((self.shutdown_deadline or 0) - time.time()))) if active else 0
+        return {
+            "enabled": self.shutdown_after_done,
+            "countdown_active": active,
+            "remaining_seconds": remaining,
+            "deadline": self.shutdown_deadline,
+        }
 
 
 state = AppState()
@@ -214,6 +294,181 @@ def on_disconnect():
 def _push_progress():
     """Gá»­i snapshot progress tá»›i táº¥t cáº£ clients Ä‘ang káº¿t ná»‘i."""
     socketio.emit("progress", state.snapshot())
+
+
+def _start_shutdown_countdown(delay_seconds: int = 30) -> str:
+    if delay_seconds <= 0:
+        delay_seconds = 30
+
+    if state.shutdown_thread and state.shutdown_thread.is_alive():
+        return "already_counting"
+
+    state.shutdown_cancel.clear()
+    state.shutdown_deadline = time.time() + delay_seconds
+    state.shutdown_thread = threading.Thread(
+        target=_shutdown_countdown_worker,
+        args=(delay_seconds,),
+        daemon=True,
+        name="TTS-ShutdownCountdown",
+    )
+    state.shutdown_thread.start()
+    state.log(f"Máy tính sẽ tự động tắt sau {delay_seconds} giây. Có thể hủy trong thời gian đếm ngược.", "warning")
+    _push_progress()
+    return "counting"
+
+
+def _cancel_shutdown_countdown() -> str:
+    if not state.shutdown_thread or not state.shutdown_thread.is_alive():
+        state.shutdown_cancel.set()
+        state.shutdown_deadline = None
+        _push_progress()
+        return "not_running"
+
+    state.shutdown_cancel.set()
+    state.shutdown_deadline = None
+    state.log("Đã hủy tự động tắt máy.", "warning")
+    _push_progress()
+    return "cancelled"
+
+
+def _shutdown_countdown_worker(delay_seconds: int) -> None:
+    for remaining in range(delay_seconds, 0, -1):
+        if state.shutdown_cancel.wait(timeout=1):
+            state.shutdown_deadline = None
+            _push_progress()
+            return
+        if remaining <= 10 or remaining % 5 == 0:
+            _push_progress()
+
+    if state.shutdown_cancel.is_set():
+        state.shutdown_deadline = None
+        _push_progress()
+        return
+
+    state.log("Đang gửi lệnh tắt máy tính...", "warning")
+    _push_progress()
+    try:
+        _run_system_shutdown()
+    except Exception as exc:
+        state.shutdown_deadline = None
+        state.log(f"Không thể tắt máy tự động: {exc}", "error")
+        _push_progress()
+
+
+def _run_system_shutdown() -> None:
+    if sys.platform.startswith("win"):
+        subprocess.Popen(["shutdown", "/s", "/t", "0"], close_fds=True)
+    elif sys.platform == "darwin":
+        subprocess.Popen(["osascript", "-e", 'tell app "System Events" to shut down'], close_fds=True)
+    else:
+        subprocess.Popen(["shutdown", "-h", "now"], close_fds=True)
+
+
+def _is_srt_completed(srt_path: str) -> bool:
+    full_audio = get_merged_output_path(srt_path)
+    try:
+        return full_audio.exists() and full_audio.stat().st_size > 0
+    except OSError:
+        return False
+
+
+def _now_local() -> datetime:
+    return datetime.now().astimezone()
+
+
+def _resolve_parallel_files(value=None) -> int:
+    if value is None:
+        requested = config.TTS_PARALLEL_FILES
+    else:
+        try:
+            requested = int(value)
+        except (TypeError, ValueError):
+            requested = config.TTS_PARALLEL_FILES
+    return max(1, min(config.TTS_MAX_PARALLEL_FILES, requested))
+
+
+def _is_cuda_oom(exc: Exception) -> bool:
+    text = str(exc).lower()
+    return "cuda" in text and ("out of memory" in text or "oom" in text)
+
+
+def _is_model_runtime_error(exc: Exception) -> bool:
+    text = str(exc).lower()
+    return "llama_decode returned -1" in text or "llama_decode" in text
+
+
+def _make_report_path(start_time: datetime) -> Path:
+    config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    return config.REPORTS_DIR / f"tts_report_{start_time.strftime('%Y%m%d_%H%M%S')}"
+
+
+def _write_generation_report(report: Dict) -> Dict:
+    base_path = _make_report_path(report["started_at_dt"])
+    public_report = dict(report)
+    public_report.pop("started_at_dt", None)
+    json_path = base_path.with_suffix(".json")
+    md_path = base_path.with_suffix(".md")
+
+    json_path.write_text(
+        json.dumps(public_report, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    md_path.write_text(_format_generation_report_markdown(public_report), encoding="utf-8")
+    return {
+        "json_path": str(json_path),
+        "markdown_path": str(md_path),
+    }
+
+
+def _format_generation_report_markdown(report: Dict) -> str:
+    summary = report.get("summary", {})
+    shutdown = report.get("shutdown", {})
+    lines = [
+        "# Vi-TTS Studio Report",
+        "",
+        f"- Trạng thái: {report.get('status')}",
+        f"- Bắt đầu: {report.get('started_at')}",
+        f"- Kết thúc: {report.get('ended_at')}",
+        f"- Thời lượng xử lý: {report.get('duration_seconds')} giây",
+        f"- Model: {report.get('tts_model_label')} ({report.get('tts_model_id')})",
+        f"- Voice mode: {report.get('voice_mode')}",
+        f"- Timing mode: {report.get('timing_mode')}",
+        f"- Số file xử lý: {summary.get('processed_files', 0)}",
+        f"- Số file bỏ qua vì đã TTS: {summary.get('skipped_completed_files', 0)}",
+        f"- Số câu đã tạo: {summary.get('generated_sentences', 0)}",
+        f"- Số lỗi: {summary.get('failed_items', 0)}",
+        f"- Tự động tắt máy: {'Có' if shutdown.get('enabled') else 'Không'}",
+        f"- Thời điểm tắt máy dự kiến: {shutdown.get('scheduled_at') or 'Không có'}",
+        "",
+        "## File đã xử lý",
+    ]
+
+    files = report.get("files", [])
+    if files:
+        for item in files:
+            lines.extend([
+                f"- `{item.get('relative_path') or item.get('path')}`",
+                f"  - Câu hợp lệ: {item.get('entry_count', 0)}",
+                f"  - Câu đã tạo: {item.get('generated_count', 0)}",
+                f"  - Output: `{item.get('output_path') or ''}`",
+            ])
+    else:
+        lines.append("- Không có file nào cần xử lý.")
+
+    lines.extend(["", "## File đã bỏ qua"])
+    skipped = report.get("skipped_files", [])
+    if skipped:
+        for item in skipped:
+            lines.append(f"- `{item.get('relative_path') or item.get('path')}` -> `{item.get('output_path')}`")
+    else:
+        lines.append("- Không có.")
+
+    errors = report.get("errors", [])
+    if errors:
+        lines.extend(["", "## Lỗi"])
+        lines.extend(f"- {error}" for error in errors)
+
+    return "\n".join(lines) + "\n"
 
 
 # â”€â”€â”€ Routes: Frontend â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -444,6 +699,53 @@ def set_voice_mode():
     return jsonify({"voice_mode": config.VOICE_MODE})
 
 
+@app.route("/api/timing-mode", methods=["GET"])
+def get_timing_mode():
+    return jsonify({
+        "timing_mode": config.TIMING_MODE,
+        "auto_fit_max_speed": config.AUTO_FIT_MAX_SPEED,
+        "auto_fit_max_gap_seconds": config.AUTO_FIT_MAX_GAP_SECONDS,
+        "tail_silence_seconds": config.TAIL_SILENCE_SECONDS,
+        "modes": [
+            {
+                "value": "auto_fit",
+                "label": "Auto Fit",
+                "description": "TÄƒng tá»‘c cÃ¢u dÃ i tá»‘i Ä‘a 1.45x; náº¿u váº«n tráº¡n timestamp thÃ¬ giá»¯ Ä‘á»§ cÃ¢u vÃ  Ä‘áº©y cÃ¢u sau lÃ¹i tá»‘i Ä‘a 0.2s gap.",
+            },
+            {
+                "value": "dynamic_shift",
+                "label": "Shift",
+                "description": "KhÃ´ng cáº¯t cÃ¢u dÃ i; Ä‘áº©y cÃ¢u sau lÃ¹i Ä‘á»ƒ trÃ¡nh overlap.",
+            },
+            {
+                "value": "fixed_duration",
+                "label": "Fixed duration",
+                "description": "Giá»¯ timestamp SRT gá»‘c vÃ  trim audio dÃ i hÆ¡n thá»i lÆ°á»£ng subtitle.",
+            },
+        ],
+    })
+
+
+@app.route("/api/timing-mode", methods=["POST"])
+def set_timing_mode():
+    if state.generation_running:
+        return jsonify({"error": "KhÃ´ng thá»ƒ Ä‘á»•i timing mode khi Ä‘ang generate."}), 409
+
+    data = request.get_json(force=True) or {}
+    mode = str(data.get("timing_mode", "")).strip().lower()
+    if mode not in config.VALID_TIMING_MODES:
+        return jsonify({"error": "timing_mode khÃ´ng há»£p lá»‡. Chá»n 'auto_fit', 'dynamic_shift' hoáº·c 'fixed_duration'."}), 400
+
+    config.TIMING_MODE = mode
+    logger.info("ÄÃ£ Ä‘á»•i timing mode: %s", mode)
+    return jsonify({
+        "timing_mode": config.TIMING_MODE,
+        "auto_fit_max_speed": config.AUTO_FIT_MAX_SPEED,
+        "auto_fit_max_gap_seconds": config.AUTO_FIT_MAX_GAP_SECONDS,
+        "tail_silence_seconds": config.TAIL_SILENCE_SECONDS,
+    })
+
+
 # â”€â”€â”€ Routes: SRT Parser â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @app.route("/api/srt/backend", methods=["GET"])
@@ -556,13 +858,12 @@ def start_generation():
     if state.generation_running:
         return jsonify({"error": "Äang cÃ³ tiáº¿n trÃ¬nh cháº¡y. Dá»«ng trÆ°á»›c khi báº¯t Ä‘áº§u láº¡i."}), 409
 
-    if not tts_engine.is_loaded:
-        return jsonify({"error": "Model chÆ°a Ä‘Æ°á»£c load. Gá»i /api/model/load trÆ°á»›c."}), 400
-
     data           = request.get_json(force=True) or {}
     selected_paths = data.get("paths")    # None = táº¥t cáº£
     ref_audio      = data.get("ref_audio") or None
     ref_text       = data.get("ref_text")  or None
+    shutdown_after_done = bool(data.get("shutdown_after_done"))
+    parallel_files = _resolve_parallel_files(data.get("parallel_files"))
 
     # XÃ¡c Ä‘á»‹nh danh sÃ¡ch file cáº§n xá»­ lÃ½
     if selected_paths:
@@ -574,27 +875,49 @@ def start_generation():
     if not files_to_process:
         return jsonify({"error": "KhÃ´ng cÃ³ file nÃ o Ä‘á»ƒ xá»­ lÃ½. HÃ£y scan folder trÆ°á»›c."}), 400
 
+    skipped_completed = [f for f in files_to_process if _is_srt_completed(f["path"])]
+    files_to_process = [f for f in files_to_process if not _is_srt_completed(f["path"])]
+
+    if files_to_process and not tts_engine.is_loaded:
+        return jsonify({"error": "Model chÆ°a Ä‘Æ°á»£c load. Gá»i /api/model/load trÆ°á»›c."}), 400
+
     # Khá»Ÿi táº¡o state
+    _cancel_shutdown_countdown()
     state.stop_event.clear()
+    state.shutdown_after_done = shutdown_after_done
     state.reset_progress()
     state.progress.update({
         "status"     : "generating",
         "files_total": len(files_to_process),
+        "total_skipped": len(skipped_completed),
+        "parallel_files": parallel_files,
     })
     state.generation_running = True
+    inference_limit = tts_engine.configure_parallelism(parallel_files)
+    logger.info("Parallel files=%s, inference concurrency=%s", parallel_files, inference_limit)
 
     # Cháº¡y trong thread riÃªng Ä‘á»ƒ khÃ´ng block HTTP response
     t = threading.Thread(
         target = _generation_worker,
-        args   = (files_to_process, ref_audio, ref_text),
+        args   = (files_to_process, ref_audio, ref_text, skipped_completed, parallel_files),
         daemon = True,
         name   = "TTS-GenerationWorker",
     )
     state.generation_thread = t
     t.start()
 
-    logger.info(f"Báº¯t Ä‘áº§u generation: {len(files_to_process)} file .srt")
-    return jsonify({"status": "started", "files_count": len(files_to_process)})
+    logger.info(
+        "Báº¯t Ä‘áº§u generation: %s file .srt, skip %s file Ä‘Ã£ hoÃ n thÃ nh",
+        len(files_to_process),
+        len(skipped_completed),
+    )
+    return jsonify({
+        "status": "started",
+        "files_count": len(files_to_process),
+        "skipped_completed": len(skipped_completed),
+        "shutdown_after_done": state.shutdown_after_done,
+        "parallel_files": parallel_files,
+    })
 
 
 @app.route("/api/generate/stop", methods=["POST"])
@@ -615,161 +938,467 @@ def generation_status():
     return jsonify(state.snapshot())
 
 
+@app.route("/api/shutdown/status", methods=["GET"])
+def shutdown_status():
+    return jsonify(state.shutdown_snapshot())
+
+
+@app.route("/api/shutdown/settings", methods=["POST"])
+def set_shutdown_settings():
+    data = request.get_json(force=True) or {}
+    enabled = bool(data.get("shutdown_after_done"))
+    state.shutdown_after_done = enabled
+    if not enabled:
+        _cancel_shutdown_countdown()
+    else:
+        _push_progress()
+    state.log(
+        "Da bat tu dong tat may sau khi TTS hoan tat." if enabled else "Da tat tu dong tat may sau khi TTS hoan tat.",
+        "accent",
+    )
+    _push_progress()
+    return jsonify(state.shutdown_snapshot())
+
+
+@app.route("/api/shutdown/cancel", methods=["POST"])
+def cancel_shutdown():
+    return jsonify({
+        "status": _cancel_shutdown_countdown(),
+        "shutdown": state.shutdown_snapshot(),
+    })
+
+
 # â”€â”€â”€ Background Worker â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+def _new_file_report(srt_info: Dict, started_at: datetime) -> Dict:
+    srt_name = srt_info["name"]
+    return {
+        "path": srt_info["path"],
+        "relative_path": srt_info.get("relative_path") or srt_name,
+        "name": srt_name,
+        "status": "processing",
+        "started_at": started_at.isoformat(timespec="seconds"),
+        "ended_at": None,
+        "entry_count": 0,
+        "generated_count": 0,
+        "failed_count": 0,
+        "skipped_music": 0,
+        "output_path": "",
+        "merge": None,
+        "errors": [],
+    }
+
+
+def _increment_generation_totals(shared_counts: Dict, counts_lock: threading.Lock, generated: int = 0, failed: int = 0):
+    with counts_lock:
+        shared_counts["generated"] += generated
+        shared_counts["failed"] += failed
+        state.update_progress(
+            total_generated=shared_counts["generated"],
+            total_failed=shared_counts["failed"],
+        )
+
+
+def _process_srt_file(
+    file_idx: int,
+    total_files: int,
+    srt_info: Dict,
+    ref_audio: Optional[str],
+    ref_text: Optional[str],
+    shared_counts: Dict,
+    counts_lock: threading.Lock,
+) -> Dict:
+    srt_path = srt_info["path"]
+    srt_name = srt_info["name"]
+    file_started_at = _now_local()
+    file_generated = 0
+    file_failed = 0
+    file_report = _new_file_report(srt_info, file_started_at)
+    prefix = f"[{srt_name}]"
+
+    if state.stop_event.is_set():
+        file_report.update({
+            "status": "stopped",
+            "ended_at": _now_local().isoformat(timespec="seconds"),
+        })
+        return file_report
+
+    state.set_active_file(
+        srt_path,
+        name=srt_name,
+        relative_path=srt_info.get("relative_path") or srt_name,
+        seq=0,
+        total_entries=0,
+        generated_count=0,
+        failed_count=0,
+        status="parsing",
+    )
+    state.log(f"{prefix} File {file_idx + 1}/{total_files}: dang xu ly {srt_info.get('relative_path') or srt_name}")
+    _push_progress()
+
+    try:
+        result = parse_srt(srt_path)
+    except Exception as e:
+        msg = f"{prefix} Khong parse duoc: {e}"
+        state.add_error(msg)
+        state.log(msg, "error")
+        file_report["status"] = "parse_error"
+        file_report["errors"].append(msg)
+        file_report["ended_at"] = _now_local().isoformat(timespec="seconds")
+        state.remove_active_file(srt_path)
+        _push_progress()
+        return file_report
+
+    if result.entry_count == 0:
+        state.log(f"{prefix} Khong co cau hop le.", "warning")
+        file_report.update({
+            "status": "empty",
+            "entry_count": 0,
+            "skipped_music": result.skipped_music,
+            "ended_at": _now_local().isoformat(timespec="seconds"),
+        })
+        state.remove_active_file(srt_path)
+        _push_progress()
+        return file_report
+
+    file_report["entry_count"] = result.entry_count
+    file_report["skipped_music"] = result.skipped_music
+    state.set_active_file(
+        srt_path,
+        seq=0,
+        total_entries=result.entry_count,
+        generated_count=0,
+        failed_count=0,
+        status="generating",
+    )
+    state.log(f"{prefix} {result.entry_count} cau, bo qua {result.skipped_music} music marker")
+    _push_progress()
+
+    auto_fit_count = 0
+    max_speed_factor = 1.0
+    propagated_shift_count = 0
+    max_propagated_shift_ms = 0
+    overflow_count = 0
+    max_overflow_ms = 0
+    auto_fit_placements: Dict[int, Dict] = {}
+    propagated_start_ms: Optional[int] = None
+    auto_fit_gap_ms = int(round(config.AUTO_FIT_MAX_GAP_SECONDS * 1000))
+
+    for entry in result.entries:
+        if state.stop_event.is_set():
+            break
+
+        state.set_active_file(
+            srt_path,
+            seq=entry.seq,
+            total_entries=result.entry_count,
+            generated_count=file_generated,
+            failed_count=file_failed,
+            status="generating",
+        )
+        preview = entry.text[:55] + "..." if len(entry.text) > 55 else entry.text
+        state.log(f"{prefix} [{entry.seq:03d}/{result.entry_count:03d}] {preview}")
+        _push_progress()
+
+        output_path = get_output_path(srt_path, entry.seq)
+
+        try:
+            audio, sr = tts_engine.synthesize(
+                text=entry.text,
+                ref_audio=ref_audio,
+                ref_text=ref_text,
+                duration_s=(entry.duration_ms / 1000.0) if config.TIMING_MODE == "fixed_duration" else None,
+            )
+            if config.TIMING_MODE == "auto_fit":
+                original_duration_ms = int(round((len(audio) / float(sr)) * 1000.0)) if sr else 0
+                actual_start_ms = entry.start_ms
+                if propagated_start_ms is not None:
+                    actual_start_ms = max(entry.start_ms, propagated_start_ms)
+                shift_ms = max(0, actual_start_ms - entry.start_ms)
+                available_s = (entry.end_ms - actual_start_ms) / 1000.0
+                audio, fit_info = tts_engine.fit_audio_to_duration(
+                    audio,
+                    sr,
+                    available_s,
+                    trim_over_cap=False,
+                )
+                final_duration_ms = int(round((len(audio) / float(sr)) * 1000.0)) if sr else 0
+                actual_end_ms = actual_start_ms + final_duration_ms
+                overflow_ms = max(0, actual_end_ms - entry.end_ms)
+
+                auto_fit_placements[entry.seq] = {
+                    "seq": entry.seq,
+                    "srt_start_ms": entry.start_ms,
+                    "srt_end_ms": entry.end_ms,
+                    "original_duration_s": round(original_duration_ms / 1000.0, 3),
+                    "final_duration_s": round(final_duration_ms / 1000.0, 3),
+                    "actual_start_ms": actual_start_ms,
+                    "actual_end_ms": actual_end_ms,
+                    "available_duration_s": round(max(0.0, available_s), 3),
+                    "speed_factor": fit_info.get("speed_factor", 1.0),
+                    "effective_speed_factor": fit_info.get("effective_speed_factor", 1.0),
+                    "fit_applied": bool(fit_info.get("applied")),
+                    "shift_ms": shift_ms,
+                    "overflow_ms": overflow_ms,
+                    "method": fit_info.get("method", "none"),
+                }
+
+                if fit_info["applied"]:
+                    auto_fit_count += 1
+                    max_speed_factor = max(max_speed_factor, float(fit_info["effective_speed_factor"]))
+                if shift_ms > 0:
+                    propagated_shift_count += 1
+                    max_propagated_shift_ms = max(max_propagated_shift_ms, shift_ms)
+                if overflow_ms > 0:
+                    overflow_count += 1
+                    max_overflow_ms = max(max_overflow_ms, overflow_ms)
+                    propagated_start_ms = actual_end_ms + auto_fit_gap_ms
+                else:
+                    propagated_start_ms = None
+
+                if fit_info["applied"] or shift_ms > 0 or overflow_ms > 0:
+                    state.log(
+                        f"{prefix} Auto-fit {fit_info['original_duration_s']}s -> "
+                        f"{fit_info.get('final_duration_s', 0)}s, "
+                        f"speed {fit_info['effective_speed_factor']}x, "
+                        f"shift {shift_ms}ms, overflow {overflow_ms}ms "
+                        f"({fit_info['method']})",
+                        "warning" if overflow_ms else "accent",
+                    )
+            tts_engine.save_wav(audio, sr, str(output_path))
+
+            duration = round(len(audio) / sr, 2)
+            state.log(f"{prefix} OK {output_path.name} ({duration}s)")
+            file_generated += 1
+            _increment_generation_totals(shared_counts, counts_lock, generated=1)
+
+        except Exception as e:
+            msg = f"{prefix} Loi cau {entry.seq}: {e}"
+            if _is_cuda_oom(e):
+                msg = f"{msg}. CUDA OOM: giam TTS_PARALLEL_FILES xuong 1 neu loi lap lai."
+            elif _is_model_runtime_error(e):
+                msg = (
+                    f"{msg}. Model runtime/thread-safety error: VieNeu inference da duoc serialize; "
+                    "neu loi lap lai hay giam TTS_PARALLEL_FILES xuong 1."
+                )
+            state.add_error(msg)
+            state.log(msg, "error")
+            file_failed += 1
+            file_report["errors"].append(msg)
+            _increment_generation_totals(shared_counts, counts_lock, failed=1)
+
+        state.set_active_file(
+            srt_path,
+            seq=entry.seq,
+            total_entries=result.entry_count,
+            generated_count=file_generated,
+            failed_count=file_failed,
+            status="generating",
+        )
+        _push_progress()
+
+    if not state.stop_event.is_set():
+        try:
+            state.set_active_file(srt_path, status="merging")
+            _push_progress()
+            merge_info = merge_srt_audio(
+                srt_path,
+                result.entries,
+                placements=auto_fit_placements if config.TIMING_MODE == "auto_fit" else None,
+            )
+            merge_info["auto_fit_count"] = max(auto_fit_count, int(merge_info.get("auto_fit_count") or 0))
+            merge_info["max_speed_factor"] = max(round(max_speed_factor, 3), float(merge_info.get("max_speed_factor") or 1.0))
+            merge_info["propagated_shift_count"] = max(propagated_shift_count, int(merge_info.get("propagated_shift_count") or 0))
+            merge_info["max_propagated_shift_ms"] = max(max_propagated_shift_ms, int(merge_info.get("max_propagated_shift_ms") or 0))
+            merge_info["overflow_count"] = max(overflow_count, int(merge_info.get("overflow_count") or 0))
+            merge_info["max_overflow_ms"] = max(max_overflow_ms, int(merge_info.get("max_overflow_ms") or 0))
+            state.log(f"{prefix} Ghep full audio: {Path(merge_info['output_path']).name} ({merge_info['duration_s']}s)")
+            file_report["output_path"] = merge_info.get("output_path", "")
+            file_report["merge"] = merge_info
+            if config.TIMING_MODE == "auto_fit" and (
+                merge_info["auto_fit_count"]
+                or merge_info["propagated_shift_count"]
+                or merge_info["overflow_count"]
+            ):
+                state.log(
+                    f"{prefix} Auto-fit {merge_info['auto_fit_count']} cau, "
+                    f"max speed {merge_info['max_speed_factor']}x, "
+                    f"shift {merge_info['propagated_shift_count']} cau "
+                    f"(max {merge_info['max_propagated_shift_ms']}ms), "
+                    f"overflow {merge_info['overflow_count']} cau "
+                    f"(max {merge_info['max_overflow_ms']}ms).",
+                    "warning" if merge_info["overflow_count"] else "accent",
+                )
+            if merge_info["deleted_count"]:
+                state.log(f"{prefix} Da xoa {merge_info['deleted_count']} WAV cau nho.")
+            if merge_info["delete_error_count"]:
+                state.log(f"{prefix} Khong xoa duoc {merge_info['delete_error_count']} WAV cau nho.", "warning")
+            if merge_info["missing_count"]:
+                state.log(f"{prefix} Thieu {merge_info['missing_count']} WAV cau khi ghep.", "warning")
+            if merge_info["trimmed_count"]:
+                state.log(f"{prefix} Trim {merge_info['trimmed_count']} cau dai hon timestamp.", "warning")
+            if merge_info.get("shifted_count"):
+                state.log(
+                    f"{prefix} Da dich {merge_info['shifted_count']} cau, "
+                    f"max shift {merge_info.get('max_shift_ms', 0)}ms.",
+                    "warning",
+                )
+        except Exception as e:
+            msg = f"{prefix} Loi ghep full audio: {e}"
+            state.add_error(msg)
+            state.log(msg, "error")
+            file_failed += 1
+            file_report["errors"].append(msg)
+            _increment_generation_totals(shared_counts, counts_lock, failed=1)
+
+    file_report["status"] = "stopped" if state.stop_event.is_set() else ("error" if file_report["errors"] else "done")
+    file_report["generated_count"] = file_generated
+    file_report["failed_count"] = file_failed
+    file_report["ended_at"] = _now_local().isoformat(timespec="seconds")
+    state.remove_active_file(srt_path)
+    state.log(f"{prefix} Xong: {file_report['status']}")
+    _push_progress()
+    return file_report
+
 
 def _generation_worker(
     files     : List[Dict],
     ref_audio : Optional[str],
     ref_text  : Optional[str],
+    skipped_completed: Optional[List[Dict]] = None,
+    parallel_files: int = 1,
 ):
     """
-    Worker cháº¡y trong thread ná»n.
-    Xá»­ lÃ½ tá»«ng file .srt â†’ parse â†’ TTS tá»«ng cÃ¢u â†’ lÆ°u WAV.
-    Gá»­i progress qua WebSocket sau má»—i cÃ¢u.
+    Background worker. Runs multiple .srt files concurrently, while each file
+    still synthesizes its entries sequentially.
     """
-    total_generated = 0
-    total_failed    = 0
+    skipped_completed = skipped_completed or []
+    parallel_files = _resolve_parallel_files(parallel_files)
+    started_at = _now_local()
+    file_reports: List[Dict] = []
+    shared_counts = {"generated": 0, "failed": 0}
+    counts_lock = threading.Lock()
+    files_done = 0
+    skipped_reports = [
+        {
+            "path": item.get("path"),
+            "relative_path": item.get("relative_path") or item.get("name"),
+            "output_path": str(get_merged_output_path(item.get("path", ""))),
+            "reason": "completed_full_audio_exists",
+        }
+        for item in skipped_completed
+    ]
 
     try:
-        for file_idx, srt_info in enumerate(files):
-
-            # â”€â”€ Kiá»ƒm tra stop â”€â”€
-            if state.stop_event.is_set():
-                state.log("â¹ ÄÃ£ dá»«ng theo yÃªu cáº§u.", "warning")
-                break
-
-            srt_path = srt_info["path"]
-            srt_name = srt_info["name"]
-
-            state.progress.update({
-                "current_file"  : srt_name,
-                "current_seq"   : 0,
-                "total_entries" : 0,
-            })
-            state.log(f"ðŸ“‚ [{file_idx+1}/{len(files)}] Äang xá»­ lÃ½: {srt_info['relative_path']}")
+        if skipped_reports:
+            state.log(f"Bo qua {len(skipped_reports)} file da co full audio.", "accent")
             _push_progress()
 
-            # â”€â”€ Parse SRT â”€â”€
-            try:
-                result = parse_srt(srt_path)
-            except Exception as e:
-                msg = f"  âœ— KhÃ´ng parse Ä‘Æ°á»£c {srt_name}: {e}"
-                state.progress["errors"].append(msg)
-                state.log(msg, "error")
-                _push_progress()
-                continue
-
-            if result.entry_count == 0:
-                state.log(f"  âš  KhÃ´ng cÃ³ cÃ¢u há»£p lá»‡ trong {srt_name}.", "warning")
-                state.progress["files_done"] = file_idx + 1
-                _push_progress()
-                continue
-
-            state.progress["total_entries"] = result.entry_count
-            state.log(
-                f"  â„¹ {result.entry_count} cÃ¢u, "
-                f"bá» qua {result.skipped_music} [Ã‚M NHáº C]"
-            )
+        if state.stop_event.is_set():
+            state.log("Da dung theo yeu cau.", "warning")
+        else:
+            state.log(f"Chay song song toi da {parallel_files} file .srt.", "accent")
             _push_progress()
+            with ThreadPoolExecutor(max_workers=parallel_files, thread_name_prefix="TTS-SRT") as executor:
+                future_to_index = {
+                    executor.submit(
+                        _process_srt_file,
+                        file_idx,
+                        len(files),
+                        srt_info,
+                        ref_audio,
+                        ref_text,
+                        shared_counts,
+                        counts_lock,
+                    ): file_idx
+                    for file_idx, srt_info in enumerate(files)
+                }
+                for future in as_completed(future_to_index):
+                    try:
+                        file_report = future.result()
+                    except Exception as exc:
+                        file_idx = future_to_index[future]
+                        srt_info = files[file_idx]
+                        msg = f"[{srt_info.get('name')}] Loi worker: {exc}"
+                        logger.exception(msg)
+                        state.add_error(msg)
+                        state.log(msg, "error")
+                        _increment_generation_totals(shared_counts, counts_lock, failed=1)
+                        file_report = _new_file_report(srt_info, started_at)
+                        file_report.update({
+                            "status": "error",
+                            "ended_at": _now_local().isoformat(timespec="seconds"),
+                            "failed_count": 1,
+                            "errors": [msg],
+                        })
+                    file_reports.append(file_report)
+                    files_done += 1
+                    state.update_progress(files_done=files_done)
+                    _push_progress()
 
-            # â”€â”€ Tá»•ng há»£p tá»«ng cÃ¢u â”€â”€
-            for entry in result.entries:
-
-                if state.stop_event.is_set():
-                    break
-
-                state.progress["current_seq"] = entry.seq
-
-                preview = entry.text[:55] + "â€¦" if len(entry.text) > 55 else entry.text
-                state.log(f"  ðŸ”Š [{entry.seq:03d}/{result.entry_count:03d}] {preview}")
-                _push_progress()
-
-                output_path = get_output_path(srt_path, entry.seq)
-
-                try:
-                    audio, sr = tts_engine.synthesize(
-                        text      = entry.text,
-                        ref_audio = ref_audio,
-                        ref_text  = ref_text,
-                    )
-                    tts_engine.save_wav(audio, sr, str(output_path))
-
-                    duration = round(len(audio) / sr, 2)
-                    state.log(f"    âœ“ {output_path.name}  ({duration}s)")
-                    total_generated += 1
-
-                except Exception as e:
-                    msg = f"    âœ— Lá»—i cÃ¢u {entry.seq} â€” {e}"
-                    state.progress["errors"].append(msg)
-                    state.log(msg, "error")
-                    total_failed += 1
-
-                state.progress.update({
-                    "total_generated": total_generated,
-                    "total_failed"   : total_failed,
-                })
-                _push_progress()
-
-            # â”€â”€ Xong 1 file â”€â”€
-            if not state.stop_event.is_set():
-                try:
-                    merge_info = merge_srt_audio(srt_path, result.entries)
-                    state.log(
-                        f"  ðŸ”— GhÃ©p full audio: {Path(merge_info['output_path']).name} "
-                        f"({merge_info['duration_s']}s)"
-                    )
-                    if merge_info["deleted_count"]:
-                        state.log(f"    ðŸ§¹ ÄÃ£ xÃ³a {merge_info['deleted_count']} WAV cÃ¢u nhá».")
-                    if merge_info["delete_error_count"]:
-                        state.log(
-                            f"    âš  KhÃ´ng xÃ³a Ä‘Æ°á»£c {merge_info['delete_error_count']} WAV cÃ¢u nhá».",
-                            "warning",
-                        )
-                    if merge_info["missing_count"]:
-                        state.log(
-                            f"    âš  Thiáº¿u {merge_info['missing_count']} WAV cÃ¢u khi ghÃ©p.",
-                            "warning",
-                        )
-                    if merge_info["trimmed_count"]:
-                        state.log(
-                            f"    âš  Trim {merge_info['trimmed_count']} cÃ¢u dÃ i hÆ¡n timestamp.",
-                            "warning",
-                        )
-                except Exception as e:
-                    msg = f"    âœ— Lá»—i ghÃ©p full audio cho {srt_name}: {e}"
-                    state.progress["errors"].append(msg)
-                    state.log(msg, "error")
-                    total_failed += 1
-                state.progress.update({
-                    "total_failed": total_failed,
-                })
-                _push_progress()
-
-            state.progress["files_done"] = file_idx + 1
-            state.log(f"  âœ… Xong: {srt_name}")
-            _push_progress()
-
-        # â”€â”€ Káº¿t thÃºc toÃ n bá»™ â”€â”€
         final_status = "stopped" if state.stop_event.is_set() else "done"
-        state.progress["status"] = final_status
+        state.update_progress(status=final_status, active_files=[])
+        ended_at = _now_local()
+        shutdown_scheduled_at = None
+        if final_status == "done" and state.shutdown_after_done:
+            shutdown_scheduled_at = datetime.fromtimestamp(
+                time.time() + 30,
+                tz=ended_at.tzinfo,
+            ).isoformat(timespec="seconds")
+        report = {
+            "started_at_dt": started_at,
+            "started_at": started_at.isoformat(timespec="seconds"),
+            "ended_at": ended_at.isoformat(timespec="seconds"),
+            "duration_seconds": round((ended_at - started_at).total_seconds(), 2),
+            "status": final_status,
+            "tts_model_id": config.ACTIVE_TTS_MODEL,
+            "tts_model_label": config.get_tts_model()["label"],
+            "voice_mode": config.VOICE_MODE,
+            "timing_mode": config.TIMING_MODE,
+            "parallel_files": parallel_files,
+            "shutdown": {
+                "enabled": bool(state.shutdown_after_done),
+                "countdown_seconds": 30 if final_status == "done" and state.shutdown_after_done else 0,
+                "scheduled_at": shutdown_scheduled_at,
+            },
+            "summary": {
+                "processed_files": len(files),
+                "skipped_completed_files": len(skipped_reports),
+                "generated_sentences": shared_counts["generated"],
+                "failed_items": shared_counts["failed"],
+            },
+            "files": sorted(file_reports, key=lambda item: item.get("relative_path") or item.get("path") or ""),
+            "skipped_files": skipped_reports,
+            "errors": list(state.snapshot().get("errors", [])),
+        }
+        try:
+            report_paths = _write_generation_report(report)
+            state.log(f"Da tao bao cao: {Path(report_paths['markdown_path']).name}", "success")
+            state.update_progress(report=report_paths)
+        except Exception as report_exc:
+            state.log(f"Khong the tao bao cao TTS: {report_exc}", "error")
         state.log(
-            f"\nðŸ HoÃ n táº¥t ({final_status}). "
-            f"ÄÃ£ táº¡o: {total_generated} file, Lá»—i: {total_failed}."
+            f"\nHoan tat ({final_status}). "
+            f"Da tao: {shared_counts['generated']} cau, "
+            f"Bo qua: {len(skipped_reports)}, Loi: {shared_counts['failed']}."
         )
         socketio.emit("generation_done", {
-            "status"   : final_status,
-            "generated": total_generated,
-            "failed"   : total_failed,
+            "status": final_status,
+            "generated": shared_counts["generated"],
+            "failed": shared_counts["failed"],
         })
+        if final_status == "done" and state.shutdown_after_done:
+            _start_shutdown_countdown(30)
 
     except Exception as e:
-        logger.exception(f"Lá»—i nghiÃªm trá»ng trong generation worker: {e}")
-        state.progress["status"] = "error"
-        state.progress["errors"].append(str(e))
+        logger.exception(f"Loi nghiem trong trong generation worker: {e}")
+        state.update_progress(status="error")
+        state.add_error(str(e))
         socketio.emit("generation_done", {"status": "error", "error": str(e)})
 
     finally:
         state.generation_running = False
+        state.update_progress(active_files=[], current_file="", current_seq=0, total_entries=0)
         _push_progress()
 
 

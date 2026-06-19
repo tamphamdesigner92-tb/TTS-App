@@ -54,6 +54,11 @@
         <button type="button" class="segment active" data-voice-mode="fast" title="Nhanh, nfe_step 32, dùng reference mặc định">Fast</button>
         <button type="button" class="segment" data-voice-mode="quality" title="Chất lượng cao hơn, nfe_step 48, chậm hơn khoảng 50%">Quality</button>
       </div>
+      <div class="segmented-control" id="timing-mode-control" aria-label="Timing mode">
+        <button type="button" class="segment active" data-timing-mode="auto_fit" title="Tăng tốc câu dài tối đa 1.45x; nếu vẫn quá dài thì đẩy câu sau lùi lại">Auto Fit</button>
+        <button type="button" class="segment" data-timing-mode="fixed_duration" title="Giữ timestamp SRT và trim câu dài hơn duration">Fixed</button>
+        <button type="button" class="segment" data-timing-mode="dynamic_shift" title="Không cắt câu dài, đẩy câu sau lùi nếu cần">Shift</button>
+      </div>
       <button class="icon-btn" id="btn-ref-settings" title="Cài đặt Reference Audio">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
@@ -183,6 +188,19 @@
             <div class="progress-bar-fill" id="progress-bar"></div>
           </div>
           <div class="progress-sub" id="progress-sub">Chờ bắt đầu</div>
+        </div>
+
+        <label class="shutdown-option">
+          <input type="checkbox" id="shutdown-after-done" />
+          <span>Tự động tắt máy sau khi hoàn thành TTS</span>
+        </label>
+
+        <div class="shutdown-countdown" id="shutdown-countdown" hidden>
+          <div>
+            <span class="shutdown-title">Sắp tắt máy</span>
+            <span class="shutdown-sub">Còn <strong id="shutdown-seconds">30</strong> giây</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btn-cancel-shutdown">Hủy tắt máy</button>
         </div>
 
         <!-- Action buttons -->

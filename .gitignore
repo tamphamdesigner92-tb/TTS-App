@@ -31,6 +31,10 @@ tts_output/
 **/tts_output/
 *.tmp.wav
 
+# Generated TTS reports
+vi-tts-app/reports/
+vi-tts-app/backend/reports/
+
 # Large model/checkpoint artifacts
 vi-tts-app/models/*.pt
 vi-tts-app/models/*.pth

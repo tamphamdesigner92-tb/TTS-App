@@ -1,0 +1,18 @@
+Tôi đã sử dụng mô hình VieNeu-TTS (v2) để TTS. Ứng dụng đôi khi tạo Speech hơi lỗi là tạo hụt câu. Tức là một câu nói không được nói hết đã bị ngắt và chuyển sang câu khác. 
+
+Tôi nghĩ rằng, có thể do thời gian không đủ nên câu bị ngắt.
+
+Nguyên nhân gốc rễ:
+1. Giới hạn cứng từ thời gian của SRT (Timestamp Constraint)
+Hệ thống xử lý của bạn tạo ra các file WAV nhỏ theo từng câu phụ đề, sau đó dùng module audio_merger.py để ghép nối các đoạn này dựa trên mốc thời gian (timestamp) của file SRT.
+2. Thuật toán ước lượng độ dài văn bản (Character-to-Duration Ratio)
+Trong file utils_infer.py, hệ thống có đoạn tính toán số lượng ký tự tối đa cho mỗi batch dựa trên độ dài audio và tốc độ (speed). Mô hình F5-TTS gốc được huấn luyện chủ yếu trên tiếng Anh và tiếng Trung. Khi áp dụng sang mô hình tiếng Việt như vieneu_v2, tỷ lệ ký tự/giây (hoặc từ/giây) của tiếng Việt có sự khác biệt lớn. Nếu thuật toán chunk văn bản ước lượng sai, nó sẽ nhồi nhét quá nhiều chữ vào một khoảng thời gian quá ngắn.
+
+Kế hoạch giải quyết vấn đề:
+Cấu hình lại Backend (Can thiệp mã nguồn)Nếu bạn muốn ứng dụng tự động xử lý thông minh mà không cần sửa thủ công từng file SRT, hãy thực hiện các bước tối ưu hóa sau trong mã nguồn:
+1. Cấu hình lại cơ chế ghép nối của audio_merger.py
+Mở file audio_merger.py (hoặc logic merger trong backend) và chuyển từ cơ chế Cắt cứng (Strict Truncation) sang Đẩy dịch thời gian (Dynamic Time Shifting).
+2. Tắt giới hạn fix_duration khi xử lý SRT
+Kiểm tra file cấu hình nâng cao hoặc hàm gọi inference từ file SRT sang infer_process. Đảm bảo tham số fix_duration được đặt thành None thay vì gán bằng khoảng thời gian của đoạn phụ đề. Hãy để mô hình tự quyết định thời lượng cần thiết dựa trên độ dài thực tế của văn bản tiếng Việt.
+3. Thêm phần đệm im lặng (Padding Silence) vào cuối mỗi chunk textTrước khi đưa văn bản của từng dòng phụ đề vào mô hình tạo âm thanh, bạn có thể cấu hình backend tự động cộng thêm một khoảng lặng nhỏ (khoảng 0.2 - 0.3 giây) bằng cách chèn ký tự khoảng trống hoặc cấu hình trực tiếp vào hàm sinh spectrogam, giúp từ cuối cùng của câu có đủ thời gian "ngân" hết âm mà không bị ngắt đột ngột.
+

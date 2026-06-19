@@ -615,6 +615,56 @@ body {
   font-family: var(--font-mono);
 }
 
+.shutdown-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.shutdown-option input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+}
+
+.shutdown-countdown {
+  margin: 10px 16px 0;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid rgba(249,115,22,0.45);
+  border-radius: var(--radius-s);
+  background: rgba(249,115,22,0.08);
+}
+.shutdown-countdown[hidden] {
+  display: none;
+}
+.shutdown-title,
+.shutdown-sub {
+  display: block;
+}
+.shutdown-title {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+}
+.shutdown-sub {
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+.shutdown-sub strong {
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
 /* Action buttons */
 .action-btns {
   display: grid;

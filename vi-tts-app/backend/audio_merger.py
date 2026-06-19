@@ -27,8 +27,14 @@ def merge_srt_audio(
     sample_rate: int = config.SAMPLE_RATE,
     require_all: bool = True,
     cleanup_sentence_wavs: bool = True,
+    timing_mode: str | None = None,
+    placements: dict[int, dict] | None = None,
 ) -> dict:
     entry_list = list(entries)
+    mode = timing_mode or config.TIMING_MODE
+    if mode not in config.VALID_TIMING_MODES:
+        mode = "auto_fit"
+    placement_by_seq = placements or {}
     output_path = get_merged_output_path(srt_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -40,13 +46,30 @@ def merge_srt_audio(
     if require_all and missing:
         raise FileNotFoundError(f"Missing {len(missing)} generated WAV files before merge.")
 
-    timeline_samples = _timeline_length_samples(srt_path, entry_list, sample_rate)
+    timeline_samples = _timeline_length_samples(
+        srt_path,
+        entry_list,
+        sample_rate,
+        mode,
+        placement_by_seq,
+    )
     if timeline_samples <= 0:
         raise ValueError("No generated WAV files found to merge.")
 
     canvas = np.zeros(timeline_samples, dtype=np.float32)
     merged_count = 0
     trimmed = []
+    shifted_count = 0
+    max_shift_ms = 0
+    auto_fit_metrics = _auto_fit_metrics(placement_by_seq.values()) if mode == "auto_fit" else {}
+    auto_fit_count = int(auto_fit_metrics.get("auto_fit_count", 0))
+    max_speed_factor = float(auto_fit_metrics.get("max_speed_factor", 1.0))
+    propagated_shift_count = int(auto_fit_metrics.get("propagated_shift_count", 0))
+    max_propagated_shift_ms = int(auto_fit_metrics.get("max_propagated_shift_ms", 0))
+    overflow_count = int(auto_fit_metrics.get("overflow_count", 0))
+    max_overflow_ms = int(auto_fit_metrics.get("max_overflow_ms", 0))
+    over_cap_trimmed_count = 0
+    cursor = 0
 
     for entry in entry_list:
         wav_path = get_output_path(srt_path, entry.seq)
@@ -57,17 +80,31 @@ def merge_srt_audio(
         if sr != sample_rate:
             audio = _resample_linear(audio, sr, sample_rate)
 
-        max_len = max(0, _ms_to_samples(entry.duration_ms, sample_rate))
-        if max_len and len(audio) > max_len:
-            audio = _fade_tail(audio[:max_len], sample_rate)
-            trimmed.append(entry.seq)
+        if mode == "fixed_duration":
+            max_len = max(0, _ms_to_samples(entry.duration_ms, sample_rate))
+            if max_len and len(audio) > max_len:
+                audio = _fade_tail(audio[:max_len], sample_rate)
+                trimmed.append(entry.seq)
+            start = _ms_to_samples(entry.start_ms, sample_rate)
+        elif mode == "auto_fit":
+            placement = placement_by_seq.get(entry.seq) or {}
+            start_ms = _as_int(placement.get("actual_start_ms"), entry.start_ms)
+            start = _ms_to_samples(start_ms, sample_rate)
+        else:
+            original_start = _ms_to_samples(entry.start_ms, sample_rate)
+            start = max(original_start, cursor)
+            shift_ms = _samples_to_ms(start - original_start, sample_rate)
+            if shift_ms > 0:
+                shifted_count += 1
+                max_shift_ms = max(max_shift_ms, shift_ms)
 
-        start = _ms_to_samples(entry.start_ms, sample_rate)
         end = start + len(audio)
         if end > len(canvas):
             canvas = np.pad(canvas, (0, end - len(canvas)))
 
         canvas[start:end] += audio
+        if mode == "dynamic_shift":
+            cursor = end
         merged_count += 1
 
     if merged_count == 0:
@@ -88,9 +125,19 @@ def merge_srt_audio(
 
     return {
         "output_path": str(output_path),
+        "timing_mode": mode,
         "merged_count": merged_count,
         "missing_count": len(missing),
         "trimmed_count": len(trimmed),
+        "shifted_count": shifted_count,
+        "max_shift_ms": max_shift_ms,
+        "auto_fit_count": auto_fit_count,
+        "max_speed_factor": max_speed_factor,
+        "over_cap_trimmed_count": over_cap_trimmed_count,
+        "propagated_shift_count": propagated_shift_count,
+        "max_propagated_shift_ms": max_propagated_shift_ms,
+        "overflow_count": overflow_count,
+        "max_overflow_ms": max_overflow_ms,
         "deleted_count": len(deleted),
         "delete_error_count": len(delete_errors),
         "missing": missing,
@@ -119,8 +166,16 @@ def _delete_sentence_wavs(srt_path: str, entries: list[SrtEntry]) -> tuple[list[
     return deleted, errors
 
 
-def _timeline_length_samples(srt_path: str, entries: list[SrtEntry], sample_rate: int) -> int:
+def _timeline_length_samples(
+    srt_path: str,
+    entries: list[SrtEntry],
+    sample_rate: int,
+    timing_mode: str = "dynamic_shift",
+    placements: dict[int, dict] | None = None,
+) -> int:
     max_samples = 0
+    cursor = 0
+    placement_by_seq = placements or {}
     for entry in entries:
         wav_path = get_output_path(srt_path, entry.seq)
         end_from_srt = _ms_to_samples(entry.end_ms, sample_rate)
@@ -130,11 +185,18 @@ def _timeline_length_samples(srt_path: str, entries: list[SrtEntry], sample_rate
                 import soundfile as sf
 
                 info = sf.info(str(wav_path))
-                entry_len = min(
-                    int(info.frames),
-                    _ms_to_samples(entry.duration_ms, sample_rate),
-                )
-                max_samples = max(max_samples, _ms_to_samples(entry.start_ms, sample_rate) + entry_len)
+                entry_len = int(info.frames)
+                if timing_mode == "fixed_duration":
+                    entry_len = min(entry_len, _ms_to_samples(entry.duration_ms, sample_rate))
+                    start = _ms_to_samples(entry.start_ms, sample_rate)
+                elif timing_mode == "auto_fit":
+                    placement = placement_by_seq.get(entry.seq) or {}
+                    start_ms = _as_int(placement.get("actual_start_ms"), entry.start_ms)
+                    start = _ms_to_samples(start_ms, sample_rate)
+                else:
+                    start = max(_ms_to_samples(entry.start_ms, sample_rate), cursor)
+                    cursor = start + entry_len
+                max_samples = max(max_samples, start + entry_len)
             except Exception:
                 logger.warning("Could not inspect WAV before merge: %s", wav_path)
     return max_samples
@@ -170,3 +232,48 @@ def _fade_tail(audio: np.ndarray, sample_rate: int) -> np.ndarray:
 
 def _ms_to_samples(value_ms: int, sample_rate: int) -> int:
     return int(round((max(0, value_ms) / 1000.0) * sample_rate))
+
+
+def _samples_to_ms(value_samples: int, sample_rate: int) -> int:
+    return int(round((max(0, value_samples) / float(sample_rate)) * 1000.0))
+
+
+def _as_int(value, default: int) -> int:
+    try:
+        return int(round(float(value)))
+    except (TypeError, ValueError):
+        return int(default)
+
+
+def _auto_fit_metrics(placements: Iterable[dict]) -> dict:
+    auto_fit_count = 0
+    max_speed_factor = 1.0
+    propagated_shift_count = 0
+    max_propagated_shift_ms = 0
+    overflow_count = 0
+    max_overflow_ms = 0
+
+    for placement in placements:
+        if placement.get("fit_applied"):
+            auto_fit_count += 1
+        try:
+            max_speed_factor = max(max_speed_factor, float(placement.get("effective_speed_factor") or 1.0))
+        except (TypeError, ValueError):
+            pass
+        shift_ms = _as_int(placement.get("shift_ms"), 0)
+        if shift_ms > 0:
+            propagated_shift_count += 1
+            max_propagated_shift_ms = max(max_propagated_shift_ms, shift_ms)
+        overflow_ms = _as_int(placement.get("overflow_ms"), 0)
+        if overflow_ms > 0:
+            overflow_count += 1
+            max_overflow_ms = max(max_overflow_ms, overflow_ms)
+
+    return {
+        "auto_fit_count": auto_fit_count,
+        "max_speed_factor": round(max_speed_factor, 3),
+        "propagated_shift_count": propagated_shift_count,
+        "max_propagated_shift_ms": max_propagated_shift_ms,
+        "overflow_count": overflow_count,
+        "max_overflow_ms": max_overflow_ms,
+    }

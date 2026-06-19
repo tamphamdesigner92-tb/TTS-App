@@ -7,7 +7,8 @@
     selected: new Set(),
     reference: { ref_audio: "", ref_text: "", exists: false },
     voiceMode: "fast",
-    ttsModelId: "vi_f5",
+    timingMode: "auto_fit",
+    ttsModelId: "vieneu_v2",
     ttsModels: [],
     generationStatus: "idle",
     pollingTimer: null,
@@ -16,6 +17,11 @@
     lastLogLength: 0,
     lastGpuWarning: "",
     voiceModeLogged: false,
+    timingModeLogged: false,
+    shutdownAfterDone: false,
+    socketDisconnectedLogged: false,
+    socketConnectErrorLogged: false,
+    pollingFetchErrorLogged: false,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -28,6 +34,7 @@
     pillParserVal: $("pill-parser-val"),
     ttsModelSelect: $("tts-model-select"),
     voiceModeControl: $("voice-mode-control"),
+    timingModeControl: $("timing-mode-control"),
     btnRefSettings: $("btn-ref-settings"),
     btnLoadModel: $("btn-load-model"),
     folderList: $("folder-list"),
@@ -50,6 +57,10 @@
     progressPct: $("progress-pct"),
     progressBar: $("progress-bar"),
     progressSub: $("progress-sub"),
+    shutdownAfterDone: $("shutdown-after-done"),
+    shutdownCountdown: $("shutdown-countdown"),
+    shutdownSeconds: $("shutdown-seconds"),
+    btnCancelShutdown: $("btn-cancel-shutdown"),
     btnGenerate: $("btn-generate"),
     btnStop: $("btn-stop"),
     btnClearLog: $("btn-clear-log"),
@@ -217,6 +228,7 @@
               <span>${escapeHtml(file.relative_path || file.parent || "")}</span>
               <span class="file-meta-sep">•</span>
               <span>${formatBytes(file.size_bytes)}</span>
+              ${file.completed ? `<span class="file-wavs-badge">Đã TTS</span>` : ""}
               ${file.existing_wavs ? `<span class="file-wavs-badge">${file.existing_wavs} WAV</span>` : ""}
             </div>
           </div>
@@ -247,6 +259,28 @@
     els.btnGenerate.disabled = generating || state.selected.size === 0;
     els.btnGenerate.classList.toggle("running", generating);
     els.btnStop.disabled = !generating;
+    if (els.shutdownAfterDone) {
+      els.shutdownAfterDone.disabled = false;
+    }
+  }
+
+  function applyShutdownStatus(shutdown) {
+    if (!shutdown) return;
+    const active = Boolean(shutdown.countdown_active);
+    const remaining = Math.max(0, Number(shutdown.remaining_seconds || 0));
+    state.shutdownAfterDone = Boolean(shutdown.enabled);
+    if (els.shutdownAfterDone) {
+      els.shutdownAfterDone.checked = state.shutdownAfterDone;
+    }
+    if (els.shutdownCountdown) {
+      els.shutdownCountdown.hidden = !active;
+    }
+    if (els.shutdownSeconds) {
+      els.shutdownSeconds.textContent = String(remaining || 0);
+    }
+    if (els.btnCancelShutdown) {
+      els.btnCancelShutdown.disabled = !active;
+    }
   }
 
   function setFiles(files, selectAll = false) {
@@ -291,15 +325,20 @@
       progress.log.slice(state.lastLogLength).forEach((entry) => addLog(entry.msg, entry.level));
       state.lastLogLength = progress.log.length;
     }
+    applyShutdownStatus(progress.shutdown);
 
     updateGenerateButton();
     updateVoiceModeControl();
+    updateTimingModeControl();
     updateTtsModelControl();
   }
 
   function setModelStatus(status) {
     if (status.voice_mode) {
       applyVoiceMode(status.voice_mode, false);
+    }
+    if (status.timing_mode) {
+      applyTimingMode(status.timing_mode, false);
     }
     if (status.tts_model_id) {
       state.ttsModelId = status.tts_model_id;
@@ -369,9 +408,45 @@
     });
   }
 
+  function applyTimingMode(mode, logChange = true) {
+    const normalized = normalizeTimingMode(mode);
+    if (state.timingMode === normalized && !logChange) {
+      updateTimingModeControl();
+      return;
+    }
+
+    state.timingMode = normalized;
+    updateTimingModeControl();
+
+    if (logChange) {
+      const message = normalized === "fixed_duration"
+        ? "Timing: Fixed duration (giữ timestamp SRT, có thể trim câu dài)."
+        : normalized === "dynamic_shift"
+          ? "Timing: Shift (không cắt câu dài, tự đẩy timeline)."
+          : "Timing: Auto Fit (tăng tốc câu dài, nếu cần sẽ đẩy câu sau lùi lại).";
+      addLog(message, "accent");
+    }
+  }
+
+  function normalizeTimingMode(mode) {
+    if (mode === "fixed_duration") return "fixed_duration";
+    if (mode === "dynamic_shift") return "dynamic_shift";
+    return "auto_fit";
+  }
+
+  function updateTimingModeControl() {
+    if (!els.timingModeControl) return;
+    const generating = state.generationStatus === "generating";
+    els.timingModeControl.querySelectorAll("[data-timing-mode]").forEach((button) => {
+      const active = button.dataset.timingMode === state.timingMode;
+      button.classList.toggle("active", active);
+      button.disabled = generating;
+    });
+  }
+
   function renderTtsModels(models, activeModel) {
     state.ttsModels = Array.isArray(models) ? models : [];
-    state.ttsModelId = activeModel || state.ttsModelId || "vi_f5";
+    state.ttsModelId = activeModel || state.ttsModelId || "vieneu_v2";
     if (!els.ttsModelSelect) return;
 
     els.ttsModelSelect.innerHTML = "";
@@ -442,6 +517,66 @@
     }
   }
 
+  function getStoredTimingMode() {
+    try {
+      const value = window.localStorage.getItem("viTtsTimingMode");
+      return ["auto_fit", "fixed_duration", "dynamic_shift"].includes(value) ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function storeTimingMode(mode) {
+    try {
+      window.localStorage.setItem("viTtsTimingMode", mode);
+    } catch {
+      // Ignore storage failures; runtime mode still applies.
+    }
+  }
+
+  function getStoredShutdownAfterDone() {
+    try {
+      return window.localStorage.getItem("viTtsShutdownAfterDone") === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function storeShutdownAfterDone(enabled) {
+    try {
+      window.localStorage.setItem("viTtsShutdownAfterDone", enabled ? "1" : "0");
+    } catch {
+      // Ignore storage failures; current checkbox state still applies.
+    }
+  }
+
+  async function setShutdownAfterDone(enabled) {
+    const previous = state.shutdownAfterDone;
+    state.shutdownAfterDone = Boolean(enabled);
+    if (els.shutdownAfterDone) els.shutdownAfterDone.checked = state.shutdownAfterDone;
+    storeShutdownAfterDone(state.shutdownAfterDone);
+
+    try {
+      const shutdown = await api("/api/shutdown/settings", {
+        method: "POST",
+        body: { shutdown_after_done: state.shutdownAfterDone },
+      });
+      applyShutdownStatus(shutdown);
+      addLog(
+        state.shutdownAfterDone
+          ? "Se tu dong tat may sau khi TTS hoan tat."
+          : "Da tat tuy chon tu dong tat may.",
+        "accent",
+      );
+    } catch (error) {
+      state.shutdownAfterDone = previous;
+      if (els.shutdownAfterDone) els.shutdownAfterDone.checked = previous;
+      storeShutdownAfterDone(previous);
+      toast(error.message, "err");
+      addLog(error.message, "error");
+    }
+  }
+
   async function setVoiceMode(mode) {
     const normalized = mode === "quality" ? "quality" : "fast";
     if (normalized === state.voiceMode) return;
@@ -463,22 +598,54 @@
     }
   }
 
+  async function setTimingMode(mode) {
+    const normalized = normalizeTimingMode(mode);
+    if (normalized === state.timingMode) return;
+
+    try {
+      applyTimingMode(normalized, false);
+      const data = await api("/api/timing-mode", {
+        method: "POST",
+        body: { timing_mode: normalized },
+      });
+      applyTimingMode(data.timing_mode || normalized, true);
+      storeTimingMode(state.timingMode);
+      const label = state.timingMode === "fixed_duration"
+        ? "Fixed duration"
+        : state.timingMode === "dynamic_shift"
+          ? "Shift"
+          : "Auto Fit";
+      toast(`Đã chọn ${label}.`, "ok");
+    } catch (error) {
+      const status = await api("/api/model/status").catch(() => null);
+      if (status?.timing_mode) applyTimingMode(status.timing_mode, false);
+      toast(error.message, "err");
+      addLog(error.message, "error");
+    }
+  }
+
   async function loadInitialState() {
     try {
-      const [health, model, parser, reference, voiceMode, ttsModels, folders, files] = await Promise.all([
+      const [health, model, parser, reference, voiceMode, timingMode, shutdownStatus, ttsModels, folders, files] = await Promise.all([
         api("/api/health"),
         api("/api/model/status"),
         api("/api/srt/backend"),
         api("/api/reference"),
         api("/api/voice-mode"),
+        api("/api/timing-mode"),
+        api("/api/shutdown/status"),
         api("/api/tts-models"),
         api("/api/folders"),
         api("/api/files"),
       ]);
 
       setModelStatus({ ...health, ...model });
-      renderTtsModels(ttsModels.models || model.tts_models || [], ttsModels.active_model || model.tts_model_id || "vi_f5");
+      renderTtsModels(ttsModels.models || model.tts_models || [], ttsModels.active_model || model.tts_model_id || "vieneu_v2");
       applyVoiceMode(voiceMode.voice_mode || model.voice_mode || "fast", false);
+      applyTimingMode(timingMode.timing_mode || model.timing_mode || "auto_fit", false);
+      state.shutdownAfterDone = getStoredShutdownAfterDone();
+      if (els.shutdownAfterDone) els.shutdownAfterDone.checked = state.shutdownAfterDone;
+      applyShutdownStatus(shutdownStatus);
       setPill(els.pillParser, els.pillParserVal, parser.backend === "cpp" ? "ok" : "", (parser.backend || "python").toUpperCase());
       state.reference = reference;
       state.folders = folders.folders || [];
@@ -492,6 +659,10 @@
       const storedVoiceMode = getStoredVoiceMode();
       if (storedVoiceMode && storedVoiceMode !== state.voiceMode) {
         setVoiceMode(storedVoiceMode);
+      }
+      const storedTimingMode = getStoredTimingMode();
+      if (storedTimingMode && storedTimingMode !== state.timingMode) {
+        setTimingMode(storedTimingMode);
       }
       ensureModelLoading(model);
     } catch (error) {
@@ -541,8 +712,26 @@
       if (!button || button.disabled) return;
       setVoiceMode(button.dataset.voiceMode);
     });
+    els.timingModeControl?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-timing-mode]");
+      if (!button || button.disabled) return;
+      setTimingMode(button.dataset.timingMode);
+    });
     els.btnGenerate.addEventListener("click", startGeneration);
     els.btnStop.addEventListener("click", stopGeneration);
+    els.shutdownAfterDone?.addEventListener("change", () => {
+      state.shutdownAfterDone = Boolean(els.shutdownAfterDone.checked);
+      storeShutdownAfterDone(state.shutdownAfterDone);
+      setShutdownAfterDone(state.shutdownAfterDone);
+      return;
+      addLog(
+        state.shutdownAfterDone
+          ? "Sẽ tự động tắt máy sau khi TTS hoàn tất."
+          : "Đã tắt tùy chọn tự động tắt máy.",
+        "accent",
+      );
+    });
+    els.btnCancelShutdown?.addEventListener("click", cancelShutdown);
     els.btnClearLog.addEventListener("click", () => {
       els.logContent.innerHTML = "";
       state.lastLogLength = 0;
@@ -782,9 +971,16 @@
           paths,
           ref_audio: state.reference.ref_audio || undefined,
           ref_text: state.reference.ref_text || undefined,
+          shutdown_after_done: state.shutdownAfterDone,
         },
       });
-      toast(`Đã bắt đầu ${data.files_count || paths.length} file.`, "ok");
+      const skipped = Number(data.skipped_completed || 0);
+      toast(
+        skipped
+          ? `Bắt đầu ${data.files_count || 0} file, bỏ qua ${skipped} file đã TTS.`
+          : `Đã bắt đầu ${data.files_count || paths.length} file.`,
+        "ok",
+      );
       startPolling();
     } catch (error) {
       state.generationStatus = "idle";
@@ -804,7 +1000,19 @@
     }
   }
 
-  function initSocket() {
+  async function cancelShutdown() {
+    try {
+      const data = await api("/api/shutdown/cancel", { method: "POST", body: {} });
+      applyShutdownStatus(data.shutdown);
+      toast(data.status === "cancelled" ? "Đã hủy tắt máy." : "Không có countdown tắt máy.", "warn");
+      addLog(data.status === "cancelled" ? "Đã hủy tắt máy." : "Không có countdown tắt máy đang chạy.", "warning");
+    } catch (error) {
+      toast(error.message, "err");
+      addLog(error.message, "error");
+    }
+  }
+
+  function initSocketLegacy() {
     if (!window.io) {
       addLog("Socket.IO CDN chưa sẵn sàng, dùng polling.", "warning");
       startPolling();
@@ -831,13 +1039,73 @@
     });
   }
 
-  function startPolling() {
+  function initSocket() {
+    if (!window.io) {
+      addLog("Socket.IO CDN chua san sang, dung polling.", "warning");
+      startPolling();
+      return;
+    }
+
+    state.socket = window.io({ transports: ["websocket", "polling"], reconnectionAttempts: 10 });
+    state.socket.on("connect", () => {
+      state.socketDisconnectedLogged = false;
+      state.socketConnectErrorLogged = false;
+      state.pollingFetchErrorLogged = false;
+      addLog("Da ket noi WebSocket.", "success");
+      stopPolling();
+    });
+    state.socket.on("disconnect", (reason) => {
+      if (!state.socketDisconnectedLogged) {
+        state.socketDisconnectedLogged = true;
+        addLog(`Mat WebSocket (${reason || "disconnect"}), chuyen sang polling.`, "warning");
+      }
+      startPolling();
+    });
+    state.socket.on("connect_error", (error) => {
+      if (!state.socketConnectErrorLogged) {
+        state.socketConnectErrorLogged = true;
+        addLog(`Khong ket noi duoc WebSocket: ${error?.message || "connect_error"}. Dang dung polling.`, "warning");
+      }
+      startPolling();
+    });
+    state.socket.on("status", applyProgress);
+    state.socket.on("progress", applyProgress);
+    state.socket.on("generation_done", (payload) => {
+      state.generationStatus = payload.status || "done";
+      updateGenerateButton();
+      refreshFiles().catch(() => {});
+      toast(payload.status === "error" ? "Generation loi." : "Generation hoan tat.", payload.status === "error" ? "err" : "ok");
+    });
+  }
+
+  function startPollingLegacy() {
     if (state.pollingTimer) return;
     state.pollingTimer = window.setInterval(async () => {
       try {
         applyProgress(await api("/api/generate/status"));
       } catch (error) {
         addLog(`Polling lỗi: ${error.message}`, "warning");
+      }
+    }, 1500);
+  }
+
+  function startPolling() {
+    if (state.pollingTimer) return;
+    state.pollingTimer = window.setInterval(async () => {
+      try {
+        applyProgress(await api("/api/generate/status"));
+        if (state.pollingFetchErrorLogged) {
+          state.pollingFetchErrorLogged = false;
+          addLog("Da ket noi lai backend qua polling.", "success");
+        }
+      } catch (error) {
+        const message = error.message === "Failed to fetch"
+          ? "Khong ket noi duoc backend, dang thu lai..."
+          : `Polling loi: ${error.message}`;
+        if (!state.pollingFetchErrorLogged) {
+          state.pollingFetchErrorLogged = true;
+          addLog(message, "warning");
+        }
       }
     }, 1500);
   }

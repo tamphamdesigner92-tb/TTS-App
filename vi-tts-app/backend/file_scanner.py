@@ -58,6 +58,8 @@ def _build_file_info(srt_file: Path, root: Path, stat: os.stat_result) -> Dict:
 
     # Xác định các file output WAV đã tồn tại (từ lần chạy trước)
     existing_wavs = _count_existing_wavs(srt_file)
+    full_audio_path = _full_audio_path(srt_file)
+    completed = full_audio_path.exists() and full_audio_path.stat().st_size > 0
 
     return {
         "path":          str(srt_file),
@@ -67,6 +69,8 @@ def _build_file_info(srt_file: Path, root: Path, stat: os.stat_result) -> Dict:
         "relative_path": str(rel_path),
         "size_bytes":    stat.st_size,
         "existing_wavs": existing_wavs,           # số WAV đã được tạo trước
+        "completed":     completed,
+        "full_audio_path": str(full_audio_path) if completed else "",
     }
 
 
@@ -79,6 +83,10 @@ def _count_existing_wavs(srt_file: Path) -> int:
     # Tìm file theo pattern: <stem>_001.wav, <stem>_002.wav, ...
     pattern = re.compile(rf"^{re.escape(stem)}_\d{{3}}\.wav$", re.IGNORECASE)
     return sum(1 for wav in parent.glob(f"{stem}_*.wav") if pattern.match(wav.name))
+
+
+def _full_audio_path(srt_file: Path) -> Path:
+    return srt_file.parent / config.OUTPUT_SUBDIR / f"{srt_file.stem}{config.MERGED_OUTPUT_SUFFIX}.wav"
 
 
 def validate_folder(path: str) -> Dict:

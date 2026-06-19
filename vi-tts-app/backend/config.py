@@ -33,6 +33,18 @@ DEVICE = os.environ.get("TTS_DEVICE", "cuda")
 GPU_PREFLIGHT_ENABLED = os.environ.get("TTS_GPU_PREFLIGHT", "1").lower() not in {"0", "false", "no"}
 GPU_PREFLIGHT_TIMEOUT = int(os.environ.get("TTS_GPU_PREFLIGHT_TIMEOUT", "90"))
 
+# Parallel TTS generation. Files can run in parallel, while sentences inside
+# each .srt file stay sequential.
+TTS_MAX_PARALLEL_FILES = max(1, int(os.environ.get("TTS_MAX_PARALLEL_FILES", "4")))
+_default_parallel_files = 2 if DEVICE.lower() == "cuda" else 1
+TTS_PARALLEL_FILES = max(
+    1,
+    min(
+        TTS_MAX_PARALLEL_FILES,
+        int(os.environ.get("TTS_PARALLEL_FILES", str(_default_parallel_files))),
+    ),
+)
+
 # ─── Đường dẫn Model Vi-F5-TTS ────────────────────────────────────────────────
 # Checkpoint .pt — bỏ trống ("") để dùng model mặc định từ HuggingFace
 MODEL_NAME = os.environ.get("TTS_MODEL_NAME", "F5TTS_Base")
@@ -44,8 +56,8 @@ MODEL_VOCAB = str(MODEL_DIR / "vocab.txt")
 # HuggingFace repo fallback khi checkpoint local chưa có
 HF_REPO_ID = "dangvansam/vi-f5-tts"
 
-# TTS model selector. Only Vi-F5 is wired in this codebase right now.
-ACTIVE_TTS_MODEL = os.environ.get("TTS_ACTIVE_MODEL", "vi_f5")
+# TTS model selector.
+ACTIVE_TTS_MODEL = os.environ.get("TTS_ACTIVE_MODEL", "vieneu_v2")
 VIENEU_MODE = os.environ.get("VIENEU_MODE", "standard")
 VIENEU_EMOTION = os.environ.get("VIENEU_EMOTION", "natural")
 VIENEU_BACKBONE_REPO = os.environ.get("VIENEU_BACKBONE_REPO", "pnnbao-ump/VieNeu-TTS-v2")
@@ -98,6 +110,13 @@ DEFAULT_REF_TEXT  = "Dưới bóng hoàng hôn buông lơi bên triền đê v�
 # ─── Tham số chất lượng TTS ──────────────────────────────────────────────────
 # Tăng NFE_STEP để chất lượng cao hơn (nhưng chậm hơn). Mặc định 32.
 VOICE_MODE = os.environ.get("TTS_VOICE_MODE", "fast").lower()
+TIMING_MODE = os.environ.get("TTS_TIMING_MODE", "auto_fit").lower()
+VALID_TIMING_MODES = {"auto_fit", "dynamic_shift", "fixed_duration"}
+if TIMING_MODE not in VALID_TIMING_MODES:
+    TIMING_MODE = "auto_fit"
+AUTO_FIT_MAX_SPEED = float(os.environ.get("TTS_AUTO_FIT_MAX_SPEED", "1.45"))
+AUTO_FIT_MAX_GAP_SECONDS = float(os.environ.get("TTS_AUTO_FIT_MAX_GAP_SECONDS", "0.2"))
+TAIL_SILENCE_SECONDS = float(os.environ.get("TTS_TAIL_SILENCE_SECONDS", "0.25"))
 
 NFE_STEP            = 32
 QUALITY_NFE_STEP    = int(os.environ.get("TTS_QUALITY_NFE_STEP", "48"))
@@ -115,6 +134,7 @@ SAMPLE_RATE   = 24000   # Hz — F5-TTS xuất 24kHz
 OUTPUT_FORMAT = "WAV"
 OUTPUT_SUBDIR = "tts_output"
 MERGED_OUTPUT_SUFFIX = "_full"
+REPORTS_DIR = PROJECT_DIR / "reports"
 
 # ─── Giới hạn xử lý ──────────────────────────────────────────────────────────
 # Số câu tối đa preview khi xem trước file .srt

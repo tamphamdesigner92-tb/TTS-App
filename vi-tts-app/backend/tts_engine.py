@@ -6,8 +6,10 @@ from __future__ import annotations
 
 import logging
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import types
 import math
@@ -27,7 +29,9 @@ class ViF5TTSEngine:
 
     def __init__(self):
         self._model = None
-        self._lock = threading.Lock()
+        self._model_lock = threading.Lock()
+        self._inference_semaphore = threading.BoundedSemaphore(config.TTS_PARALLEL_FILES)
+        self._parallel_inference_limit = config.TTS_PARALLEL_FILES
         self.is_loaded = False
         self.preferred_device = config.DEVICE
         self.device = "cpu"
@@ -39,39 +43,41 @@ class ViF5TTSEngine:
 
     def load(self) -> bool:
         """Load the model once, preferring CUDA only after an isolated preflight."""
-        if self.is_loaded:
-            logger.info("Model is already loaded; skipping.")
-            return True
+        with self._model_lock:
+            if self.is_loaded:
+                logger.info("Model is already loaded; skipping.")
+                return True
 
-        model_info = config.get_tts_model()
-        self.tts_model_id = model_info["id"]
-        if not model_info.get("available"):
-            self.load_error = f"{model_info['label']} is not available: {model_info['description']}"
-            logger.error(self.load_error)
-            return False
-
-        self.preferred_device = config.DEVICE
-        self.device = self._resolve_runtime_device(self.preferred_device) if model_info.get("backend") == "f5_tts" else self._resolve_device(self.preferred_device)
-        logger.info("Using TTS device: %s (preferred: %s)", self.device, self.preferred_device)
-
-        try:
-            self._model = self._load_backend_model(model_info)
-
-            self.is_loaded = True
-            self.load_error = None
+            model_info = config.get_tts_model()
             self.tts_model_id = model_info["id"]
-            logger.info("%s loaded successfully.", model_info["label"])
-            return True
-        except Exception as exc:
-            self.load_error = str(exc)
-            logger.exception("Model load failed: %s", exc)
-            return False
+            if not model_info.get("available"):
+                self.load_error = f"{model_info['label']} is not available: {model_info['description']}"
+                logger.error(self.load_error)
+                return False
+
+            self.preferred_device = config.DEVICE
+            self.device = self._resolve_runtime_device(self.preferred_device) if model_info.get("backend") == "f5_tts" else self._resolve_device(self.preferred_device)
+            logger.info("Using TTS device: %s (preferred: %s)", self.device, self.preferred_device)
+
+            try:
+                self._model = self._load_backend_model(model_info)
+
+                self.is_loaded = True
+                self.load_error = None
+                self.tts_model_id = model_info["id"]
+                logger.info("%s loaded successfully.", model_info["label"])
+                return True
+            except Exception as exc:
+                self.load_error = str(exc)
+                logger.exception("Model load failed: %s", exc)
+                return False
 
     def synthesize(
         self,
         text: str,
         ref_audio: Optional[str] = None,
         ref_text: Optional[str] = None,
+        duration_s: Optional[float] = None,
     ) -> Tuple[np.ndarray, int]:
         """Synthesize Vietnamese speech from text."""
         if not self.is_loaded:
@@ -91,13 +97,14 @@ class ViF5TTSEngine:
             self._validate_ref_audio(active_ref_audio)
         preset = self._voice_preset()
 
-        with self._lock:
+        with self._inference_semaphore:
             try:
                 return self._synthesize_backend(
                     text=text.strip(),
                     ref_audio=active_ref_audio,
                     ref_text=active_ref_text,
                     preset=preset,
+                    duration_s=duration_s,
                 )
             except Exception as exc:
                 preview = text[:60] + "..." if len(text) > 60 else text
@@ -113,9 +120,132 @@ class ViF5TTSEngine:
         sf.write(str(out), audio, sample_rate, format="WAV", subtype="PCM_16")
         logger.debug("Saved %s (%.2fs)", out, len(audio) / sample_rate)
 
+    def fit_audio_to_duration(
+        self,
+        audio: np.ndarray,
+        sample_rate: int,
+        target_duration_s: float,
+        trim_over_cap: bool = True,
+    ) -> tuple[np.ndarray, dict]:
+        """Speed up long utterances to fit an SRT duration."""
+        audio = np.asarray(audio, dtype=np.float32)
+        target_duration = max(0.0, float(target_duration_s))
+        target_samples = int(round(target_duration * sample_rate))
+        original_samples = len(audio)
+        original_duration = original_samples / float(sample_rate) if sample_rate else 0.0
+        info = {
+            "applied": False,
+            "method": "none",
+            "original_duration_s": round(original_duration, 3),
+            "target_duration_s": round(target_duration, 3),
+            "speed_factor": 1.0,
+            "effective_speed_factor": 1.0,
+            "over_cap_trimmed": False,
+            "final_duration_s": round(original_duration, 3),
+        }
+
+        if original_samples == 0:
+            return audio, info
+
+        if target_samples > 0 and original_samples <= target_samples:
+            return audio, info
+
+        max_speed = max(1.0, float(config.AUTO_FIT_MAX_SPEED))
+        if target_samples <= 0:
+            required_speed = max_speed
+            over_cap = True
+        else:
+            required_speed = original_samples / float(target_samples)
+            over_cap = required_speed > max_speed
+        effective_speed = min(required_speed, max_speed)
+        info.update({
+            "applied": True,
+            "speed_factor": round(required_speed, 3),
+            "effective_speed_factor": round(effective_speed, 3),
+        })
+
+        fitted = self._speed_up_audio(audio, sample_rate, effective_speed)
+        if trim_over_cap and target_samples > 0 and len(fitted) > target_samples:
+            fitted = self._fade_tail(fitted[:target_samples], sample_rate)
+            info["over_cap_trimmed"] = over_cap
+
+        info["method"] = getattr(self, "_last_fit_method", "fallback")
+        info["final_duration_s"] = round(len(fitted) / float(sample_rate), 3)
+        return fitted.astype(np.float32, copy=False), info
+
+    def _speed_up_audio(self, audio: np.ndarray, sample_rate: int, speed_factor: float) -> np.ndarray:
+        if speed_factor <= 1.001:
+            self._last_fit_method = "none"
+            return audio
+
+        if shutil.which("ffmpeg"):
+            try:
+                stretched = self._speed_up_audio_ffmpeg(audio, sample_rate, speed_factor)
+                self._last_fit_method = "ffmpeg"
+                return stretched
+            except Exception as exc:
+                logger.warning("FFmpeg auto-fit failed; using scipy fallback: %s", exc)
+
+        self._last_fit_method = "scipy_resample"
+        target_len = max(1, int(round(len(audio) / speed_factor)))
+        from scipy.signal import resample
+
+        return resample(audio, target_len).astype(np.float32)
+
+    def _speed_up_audio_ffmpeg(self, audio: np.ndarray, sample_rate: int, speed_factor: float) -> np.ndarray:
+        import soundfile as sf
+
+        with tempfile.TemporaryDirectory(prefix="vi_tts_fit_") as tmp:
+            tmp_dir = Path(tmp)
+            in_path = tmp_dir / "input.wav"
+            out_path = tmp_dir / "output.wav"
+            sf.write(str(in_path), audio, sample_rate, format="WAV", subtype="PCM_16")
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-hide_banner",
+                    "-loglevel",
+                    "error",
+                    "-i",
+                    str(in_path),
+                    "-filter:a",
+                    f"atempo={speed_factor:.6f}",
+                    str(out_path),
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
+            )
+            fitted, sr = sf.read(str(out_path), dtype="float32", always_2d=False)
+            if getattr(fitted, "ndim", 1) == 2:
+                fitted = np.mean(fitted, axis=1)
+            if int(sr) != int(sample_rate):
+                fitted = self._resample_linear(np.asarray(fitted, dtype=np.float32), int(sr), int(sample_rate))
+            return np.asarray(fitted, dtype=np.float32)
+
+    @staticmethod
+    def _fade_tail(audio: np.ndarray, sample_rate: int) -> np.ndarray:
+        if len(audio) == 0:
+            return audio
+        fade_len = min(len(audio), max(1, int(sample_rate * 0.02)))
+        audio = audio.copy()
+        audio[-fade_len:] *= np.linspace(1.0, 0.0, fade_len, dtype=np.float32)
+        return audio
+
+    @staticmethod
+    def _resample_linear(audio: np.ndarray, source_sr: int, target_sr: int) -> np.ndarray:
+        if source_sr == target_sr or len(audio) == 0:
+            return audio.astype(np.float32, copy=False)
+        duration = len(audio) / float(source_sr)
+        target_len = max(1, int(round(duration * target_sr)))
+        source_x = np.linspace(0.0, duration, num=len(audio), endpoint=False)
+        target_x = np.linspace(0.0, duration, num=target_len, endpoint=False)
+        return np.interp(target_x, source_x, audio).astype(np.float32)
+
     def unload(self) -> None:
         """Unload the current model so another model can be selected."""
-        with self._lock:
+        with self._model_lock:
             self._model = None
             self.is_loaded = False
             self.load_error = None
@@ -132,6 +262,28 @@ class ViF5TTSEngine:
             except Exception:
                 pass
 
+    def set_parallel_inference_limit(self, limit: int) -> None:
+        """Set the maximum number of concurrent inference calls."""
+        limit = max(1, int(limit or 1))
+        if limit == self._parallel_inference_limit:
+            return
+        self._inference_semaphore = threading.BoundedSemaphore(limit)
+        self._parallel_inference_limit = limit
+
+    def configure_parallelism(self, requested_limit: int) -> int:
+        """Configure safe inference concurrency for the active TTS backend."""
+        requested_limit = max(1, int(requested_limit or 1))
+        backend = config.get_tts_model().get("backend")
+        limit = requested_limit
+        if backend == "vieneu_tts":
+            limit = 1
+            if requested_limit > 1:
+                logger.warning("VieNeu-TTS is not thread-safe; inference concurrency forced to 1.")
+        elif self.device != "cuda":
+            limit = 1
+        self.set_parallel_inference_limit(limit)
+        return limit
+
     def get_status(self) -> dict:
         """Return model and runtime status for the frontend."""
         model_info = config.get_tts_model()
@@ -143,8 +295,13 @@ class ViF5TTSEngine:
             "gpu_available": self.gpu_available,
             "gpu_preflight_status": self.gpu_preflight_status,
             "gpu_error": self.gpu_error,
+            "parallel_inference_limit": self._parallel_inference_limit,
             "voice_mode": config.VOICE_MODE,
             "voice_preset": self._voice_preset(),
+            "timing_mode": config.TIMING_MODE,
+            "auto_fit_max_speed": config.AUTO_FIT_MAX_SPEED,
+            "auto_fit_max_gap_seconds": config.AUTO_FIT_MAX_GAP_SECONDS,
+            "tail_silence_seconds": config.TAIL_SILENCE_SECONDS,
             "tts_model_id": config.ACTIVE_TTS_MODEL,
             "tts_model_label": model_info["label"],
             "tts_model_backend": model_info["backend"],
@@ -218,6 +375,7 @@ class ViF5TTSEngine:
         ref_audio: str,
         ref_text: str,
         preset: dict,
+        duration_s: Optional[float] = None,
     ) -> Tuple[np.ndarray, int]:
         backend = config.get_tts_model().get("backend")
         if backend == "f5_tts":
@@ -230,7 +388,7 @@ class ViF5TTSEngine:
                 cfg_strength=preset["cfg_strength"],
                 nfe_step=preset["nfe_step"],
                 speed=preset["speed"],
-                fix_duration=None,
+                fix_duration=duration_s if config.TIMING_MODE == "fixed_duration" else None,
             )
             return np.asarray(wav, dtype=np.float32), int(sr)
 
@@ -245,11 +403,16 @@ class ViF5TTSEngine:
                 text=text,
                 voice=voice,
                 max_chars=256,
+                silence_p=config.TAIL_SILENCE_SECONDS,
                 temperature=0.8 if config.VOICE_MODE == "quality" else 0.7,
                 top_k=50,
             )
             sample_rate = int(getattr(self._model, "sample_rate", config.SAMPLE_RATE))
-            return np.asarray(wav, dtype=np.float32), sample_rate
+            wav = np.asarray(wav, dtype=np.float32)
+            tail_samples = max(0, int(round(sample_rate * config.TAIL_SILENCE_SECONDS)))
+            if tail_samples:
+                wav = np.concatenate([wav, np.zeros(tail_samples, dtype=np.float32)])
+            return wav, sample_rate
 
         if backend == "vits":
             self._install_audio_io_shim()
