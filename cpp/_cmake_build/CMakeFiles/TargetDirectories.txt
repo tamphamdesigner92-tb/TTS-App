@@ -1,0 +1,7 @@
+E:/Dev/Web App/Web/TTS/vi-tts-app/cpp/_cmake_build/CMakeFiles/srt_parser.dir
+E:/Dev/Web App/Web/TTS/vi-tts-app/cpp/_cmake_build/CMakeFiles/edit_cache.dir
+E:/Dev/Web App/Web/TTS/vi-tts-app/cpp/_cmake_build/CMakeFiles/rebuild_cache.dir
+E:/Dev/Web App/Web/TTS/vi-tts-app/cpp/_cmake_build/CMakeFiles/list_install_components.dir
+E:/Dev/Web App/Web/TTS/vi-tts-app/cpp/_cmake_build/CMakeFiles/install.dir
+E:/Dev/Web App/Web/TTS/vi-tts-app/cpp/_cmake_build/CMakeFiles/install/local.dir
+E:/Dev/Web App/Web/TTS/vi-tts-app/cpp/_cmake_build/CMakeFiles/install/strip.dir

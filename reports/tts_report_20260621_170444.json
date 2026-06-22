@@ -1,0 +1,653 @@
+{
+  "started_at": "2026-06-21T17:04:44+07:00",
+  "ended_at": "2026-06-21T17:18:30+07:00",
+  "duration_seconds": 826.26,
+  "status": "done",
+  "tts_model_id": "vieneu_v2",
+  "tts_model_label": "VieNeu-TTS (v2)",
+  "voice_mode": "quality",
+  "timing_mode": "auto_fit",
+  "parallel_files": 2,
+  "shutdown": {
+    "enabled": true,
+    "countdown_seconds": 30,
+    "scheduled_at": "2026-06-21T17:19:00+07:00",
+    "target_at": "2026-06-21T17:20:00+07:00"
+  },
+  "summary": {
+    "processed_files": 4,
+    "skipped_completed_files": 47,
+    "generated_sentences": 187,
+    "failed_items": 0
+  },
+  "files": [
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\02_01_font-versus-typeface.vi.srt",
+      "relative_path": "2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\02_01_font-versus-typeface.vi.srt",
+      "name": "02_01_font-versus-typeface.vi.srt",
+      "status": "done",
+      "started_at": "2026-06-21T17:04:44+07:00",
+      "ended_at": "2026-06-21T17:13:45+07:00",
+      "entry_count": 65,
+      "generated_count": 65,
+      "failed_count": 0,
+      "skipped_music": 1,
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_full.wav",
+      "merge": {
+        "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_full.wav",
+        "timing_mode": "auto_fit",
+        "merged_count": 65,
+        "missing_count": 0,
+        "trimmed_count": 0,
+        "shifted_count": 0,
+        "max_shift_ms": 0,
+        "auto_fit_count": 33,
+        "max_speed_factor": 1.45,
+        "over_cap_trimmed_count": 0,
+        "propagated_shift_count": 6,
+        "max_propagated_shift_ms": 2226,
+        "overflow_count": 11,
+        "max_overflow_ms": 2026,
+        "deleted_count": 65,
+        "delete_error_count": 0,
+        "missing": [],
+        "trimmed": [],
+        "deleted": [
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_001.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_002.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_003.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_004.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_005.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_006.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_007.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_008.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_009.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_010.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_011.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_012.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_013.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_014.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_015.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_016.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_017.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_018.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_019.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_020.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_021.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_022.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_023.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_024.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_025.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_026.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_027.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_028.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_029.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_030.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_031.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_032.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_033.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_034.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_035.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_036.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_037.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_038.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_039.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_040.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_041.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_042.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_043.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_044.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_045.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_046.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_047.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_048.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_049.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_050.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_051.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_052.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_053.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_054.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_055.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_056.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_057.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_058.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_059.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_060.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_061.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_062.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_063.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_064.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\02_what-is-type\\tts_output\\02_01_font-versus-typeface.vi_065.wav"
+        ],
+        "delete_errors": [],
+        "duration_s": 272.48,
+        "sample_rate": 24000
+      },
+      "errors": []
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\03_01_stroke-and-proportion.vi.srt",
+      "relative_path": "2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\03_01_stroke-and-proportion.vi.srt",
+      "name": "03_01_stroke-and-proportion.vi.srt",
+      "status": "done",
+      "started_at": "2026-06-21T17:04:44+07:00",
+      "ended_at": "2026-06-21T17:13:25+07:00",
+      "entry_count": 60,
+      "generated_count": 60,
+      "failed_count": 0,
+      "skipped_music": 0,
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_full.wav",
+      "merge": {
+        "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_full.wav",
+        "timing_mode": "auto_fit",
+        "merged_count": 60,
+        "missing_count": 0,
+        "trimmed_count": 0,
+        "shifted_count": 0,
+        "max_shift_ms": 0,
+        "auto_fit_count": 41,
+        "max_speed_factor": 1.45,
+        "over_cap_trimmed_count": 0,
+        "propagated_shift_count": 6,
+        "max_propagated_shift_ms": 2728,
+        "overflow_count": 9,
+        "max_overflow_ms": 2542,
+        "deleted_count": 60,
+        "delete_error_count": 0,
+        "missing": [],
+        "trimmed": [],
+        "deleted": [
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_001.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_002.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_003.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_004.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_005.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_006.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_007.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_008.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_009.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_010.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_011.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_012.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_013.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_014.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_015.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_016.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_017.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_018.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_019.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_020.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_021.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_022.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_023.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_024.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_025.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_026.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_027.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_028.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_029.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_030.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_031.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_032.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_033.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_034.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_035.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_036.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_037.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_038.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_039.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_040.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_041.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_042.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_043.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_044.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_045.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_046.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_047.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_048.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_049.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_050.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_051.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_052.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_053.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_054.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_055.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_056.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_057.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_058.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_059.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\03_describing-and-measuring-type\\tts_output\\03_01_stroke-and-proportion.vi_060.wav"
+        ],
+        "delete_errors": [],
+        "duration_s": 236.34,
+        "sample_rate": 24000
+      },
+      "errors": []
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\01_02_typefaces-and-their-stories.vi.srt",
+      "relative_path": "2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\01_02_typefaces-and-their-stories.vi.srt",
+      "name": "01_02_typefaces-and-their-stories.vi.srt",
+      "status": "done",
+      "started_at": "2026-06-21T17:13:46+07:00",
+      "ended_at": "2026-06-21T17:18:30+07:00",
+      "entry_count": 33,
+      "generated_count": 33,
+      "failed_count": 0,
+      "skipped_music": 1,
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_full.wav",
+      "merge": {
+        "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_full.wav",
+        "timing_mode": "auto_fit",
+        "merged_count": 33,
+        "missing_count": 0,
+        "trimmed_count": 0,
+        "shifted_count": 0,
+        "max_shift_ms": 0,
+        "auto_fit_count": 24,
+        "max_speed_factor": 1.45,
+        "over_cap_trimmed_count": 0,
+        "propagated_shift_count": 7,
+        "max_propagated_shift_ms": 1301,
+        "overflow_count": 11,
+        "max_overflow_ms": 1101,
+        "deleted_count": 33,
+        "delete_error_count": 0,
+        "missing": [],
+        "trimmed": [],
+        "deleted": [
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_001.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_002.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_003.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_004.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_005.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_006.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_007.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_008.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_009.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_010.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_011.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_012.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_013.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_014.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_015.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_016.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_017.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_018.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_019.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_020.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_021.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_022.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_023.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_024.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_025.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_026.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_027.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_028.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_029.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_030.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_031.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_032.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\01_from-humanism-to-rationalism\\tts_output\\01_02_typefaces-and-their-stories.vi_033.wav"
+        ],
+        "delete_errors": [],
+        "duration_s": 138.78,
+        "sample_rate": 24000
+      },
+      "errors": []
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\04_02_why-peer-review.vi.srt",
+      "relative_path": "2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\04_02_why-peer-review.vi.srt",
+      "name": "04_02_why-peer-review.vi.srt",
+      "status": "done",
+      "started_at": "2026-06-21T17:13:46+07:00",
+      "ended_at": "2026-06-21T17:18:05+07:00",
+      "entry_count": 29,
+      "generated_count": 29,
+      "failed_count": 0,
+      "skipped_music": 1,
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_full.wav",
+      "merge": {
+        "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_full.wav",
+        "timing_mode": "auto_fit",
+        "merged_count": 29,
+        "missing_count": 0,
+        "trimmed_count": 0,
+        "shifted_count": 0,
+        "max_shift_ms": 0,
+        "auto_fit_count": 12,
+        "max_speed_factor": 1.39,
+        "over_cap_trimmed_count": 0,
+        "propagated_shift_count": 0,
+        "max_propagated_shift_ms": 0,
+        "overflow_count": 0,
+        "max_overflow_ms": 0,
+        "deleted_count": 29,
+        "delete_error_count": 0,
+        "missing": [],
+        "trimmed": [],
+        "deleted": [
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_001.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_002.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_003.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_004.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_005.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_006.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_007.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_008.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_009.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_010.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_011.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_012.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_013.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_014.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_015.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_016.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_017.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_018.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_019.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_020.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_021.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_022.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_023.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_024.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_025.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_026.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_027.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_028.wav",
+          "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\02_week-2-typefaces-and-their-stories\\04_how-peer-review-works\\tts_output\\04_02_why-peer-review.vi_029.wav"
+        ],
+        "delete_errors": [],
+        "duration_s": 115.06,
+        "sample_rate": 24000
+      },
+      "errors": []
+    }
+  ],
+  "skipped_files": [
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\01_course-overview\\01_course-information\\01_01_course-welcome.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\01_course-overview\\01_course-information\\01_01_course-welcome.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\01_course-overview\\01_course-information\\tts_output\\01_01_course-welcome.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\01_images-and-denotation\\01_01_introduction-to-imagemaking.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\01_images-and-denotation\\01_01_introduction-to-imagemaking.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\01_images-and-denotation\\tts_output\\01_01_introduction-to-imagemaking.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\01_images-and-denotation\\01_02_denotative-imagemaking-1.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\01_images-and-denotation\\01_02_denotative-imagemaking-1.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\01_images-and-denotation\\tts_output\\01_02_denotative-imagemaking-1.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\01_images-and-denotation\\01_03_denotative-imagemaking-2.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\01_images-and-denotation\\01_03_denotative-imagemaking-2.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\01_images-and-denotation\\tts_output\\01_03_denotative-imagemaking-2.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\02_imagemaking-techniques\\02_01_techniques-of-imagemaking-1.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\02_imagemaking-techniques\\02_01_techniques-of-imagemaking-1.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\02_imagemaking-techniques\\tts_output\\02_01_techniques-of-imagemaking-1.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\02_imagemaking-techniques\\02_02_techniques-of-imagemaking-2.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\02_imagemaking-techniques\\02_02_techniques-of-imagemaking-2.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\02_imagemaking-techniques\\tts_output\\02_02_techniques-of-imagemaking-2.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\02_imagemaking-techniques\\02_03_techniques-of-imagemaking-3.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\02_imagemaking-techniques\\02_03_techniques-of-imagemaking-3.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\02_imagemaking-techniques\\tts_output\\02_03_techniques-of-imagemaking-3.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\02_imagemaking-techniques\\02_04_process-generation-iteration.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\02_imagemaking-techniques\\02_04_process-generation-iteration.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\02_imagemaking-techniques\\tts_output\\02_04_process-generation-iteration.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\03_imagemaking-demos\\03_01_imagemaking-demo-1-printing-with-an-object.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\03_imagemaking-demos\\03_01_imagemaking-demo-1-printing-with-an-object.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\03_imagemaking-demos\\tts_output\\03_01_imagemaking-demo-1-printing-with-an-object.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\03_imagemaking-demos\\03_02_imagemaking-demo-2-duct-tape-prints.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\03_imagemaking-demos\\03_02_imagemaking-demo-2-duct-tape-prints.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\03_imagemaking-demos\\tts_output\\03_02_imagemaking-demo-2-duct-tape-prints.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\03_imagemaking-demos\\03_03_imagemaking-demo-3-improvised-light-table.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\03_imagemaking-demos\\03_03_imagemaking-demo-3-improvised-light-table.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\03_imagemaking-demos\\tts_output\\03_03_imagemaking-demo-3-improvised-light-table.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\04_images-and-connotation\\04_01_connotative-imagemaking-1.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\04_images-and-connotation\\04_01_connotative-imagemaking-1.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\04_images-and-connotation\\tts_output\\04_01_connotative-imagemaking-1.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\04_images-and-connotation\\04_02_connotative-imagemaking-2.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\04_images-and-connotation\\04_02_connotative-imagemaking-2.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\02_week-1-fundamentals-of-imagemaking\\04_images-and-connotation\\tts_output\\04_02_connotative-imagemaking-2.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\01_intro-and-overview\\01_01_introduction-to-typography.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\01_intro-and-overview\\01_01_introduction-to-typography.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\01_intro-and-overview\\tts_output\\01_01_introduction-to-typography.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\02_the-lexicon-of-letters\\02_01_the-anatomy-of-letters.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\02_the-lexicon-of-letters\\02_01_the-anatomy-of-letters.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\02_the-lexicon-of-letters\\tts_output\\02_01_the-anatomy-of-letters.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\02_the-lexicon-of-letters\\02_02_words-and-spacing.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\02_the-lexicon-of-letters\\02_02_words-and-spacing.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\02_the-lexicon-of-letters\\tts_output\\02_02_words-and-spacing.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\02_the-lexicon-of-letters\\02_03_type-size-the-point-system.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\02_the-lexicon-of-letters\\02_03_type-size-the-point-system.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\02_the-lexicon-of-letters\\tts_output\\02_03_type-size-the-point-system.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\02_the-lexicon-of-letters\\02_04_typesetting-text.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\02_the-lexicon-of-letters\\02_04_typesetting-text.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\02_the-lexicon-of-letters\\tts_output\\02_04_typesetting-text.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\03_how-to-choose-a-typeface\\03_01_typefaces-fonts-and-type-families.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\03_how-to-choose-a-typeface\\03_01_typefaces-fonts-and-type-families.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\03_how-to-choose-a-typeface\\tts_output\\03_01_typefaces-fonts-and-type-families.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\03_how-to-choose-a-typeface\\03_02_typeface-categories.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\03_how-to-choose-a-typeface\\03_02_typeface-categories.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\03_how-to-choose-a-typeface\\tts_output\\03_02_typeface-categories.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\04_how-to-read-typography\\04_01_denotation-in-type.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\04_how-to-read-typography\\04_01_denotation-in-type.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\04_how-to-read-typography\\tts_output\\04_01_denotation-in-type.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\04_how-to-read-typography\\04_02_connotation-in-type.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\04_how-to-read-typography\\04_02_connotation-in-type.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\04_how-to-read-typography\\tts_output\\04_02_connotation-in-type.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\05_how-to-use-a-typeface\\05_01_looking-at-letterforms.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\05_how-to-use-a-typeface\\05_01_looking-at-letterforms.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\05_how-to-use-a-typeface\\tts_output\\05_01_looking-at-letterforms.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\05_how-to-use-a-typeface\\05_02_experimenting-with-letterforms.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\05_how-to-use-a-typeface\\05_02_experimenting-with-letterforms.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\05_how-to-use-a-typeface\\tts_output\\05_02_experimenting-with-letterforms.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\05_how-to-use-a-typeface\\05_03_typographic-composition.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\05_how-to-use-a-typeface\\05_03_typographic-composition.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\03_week-2-fundamentals-of-typography\\05_how-to-use-a-typeface\\tts_output\\05_03_typographic-composition.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\01_intro-and-overview\\01_01_introduction-to-shape-color.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\01_intro-and-overview\\01_01_introduction-to-shape-color.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\01_intro-and-overview\\tts_output\\01_01_introduction-to-shape-color.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_01_graphic-shapes.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_01_graphic-shapes.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\tts_output\\02_01_graphic-shapes.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_02_visual-contrast.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_02_visual-contrast.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\tts_output\\02_02_visual-contrast.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_03_marks-icons-and-symbols.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_03_marks-icons-and-symbols.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\tts_output\\02_03_marks-icons-and-symbols.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_04_negative-positive-figure-ground.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_04_negative-positive-figure-ground.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\tts_output\\02_04_negative-positive-figure-ground.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_05_working-with-color.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_05_working-with-color.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\tts_output\\02_05_working-with-color.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_06_the-color-wheel.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_06_the-color-wheel.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\tts_output\\02_06_the-color-wheel.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_07_mixing-color-paint-print-and-screen.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\02_07_mixing-color-paint-print-and-screen.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\02_shape-and-color\\tts_output\\02_07_mixing-color-paint-print-and-screen.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\03_rhythm-and-pattern\\03_01_rhythm-and-pattern-1.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\03_rhythm-and-pattern\\03_01_rhythm-and-pattern-1.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\03_rhythm-and-pattern\\tts_output\\03_01_rhythm-and-pattern-1.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\03_rhythm-and-pattern\\03_02_rhythm-and-pattern-2.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\03_rhythm-and-pattern\\03_02_rhythm-and-pattern-2.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\04_week-3-fundamentals-of-shape-and-color\\03_rhythm-and-pattern\\tts_output\\03_02_rhythm-and-pattern-2.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\01_intro-and-overview\\01_01_introduction-to-composition.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\01_intro-and-overview\\01_01_introduction-to-composition.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\01_intro-and-overview\\tts_output\\01_01_introduction-to-composition.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\01_intro-and-overview\\01_02_principles-of-composition.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\01_intro-and-overview\\01_02_principles-of-composition.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\01_intro-and-overview\\tts_output\\01_02_principles-of-composition.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\02_01_visual-contrasts.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\02_01_visual-contrasts.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\tts_output\\02_01_visual-contrasts.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\02_02_single-contrasts.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\02_02_single-contrasts.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\tts_output\\02_02_single-contrasts.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\02_03_multiple-contrasts.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\02_03_multiple-contrasts.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\tts_output\\02_03_multiple-contrasts.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\02_04_type-contrasts.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\02_04_type-contrasts.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\tts_output\\02_04_type-contrasts.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\02_05_image-contrasts.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\02_05_image-contrasts.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\02_all-about-contrast\\tts_output\\02_05_image-contrasts.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\03_working-with-images\\03_01_composition-in-a-single-image.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\03_working-with-images\\03_01_composition-in-a-single-image.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\03_working-with-images\\tts_output\\03_01_composition-in-a-single-image.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\03_working-with-images\\03_02_cropping-and-hierarchy.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\03_working-with-images\\03_02_cropping-and-hierarchy.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\03_working-with-images\\tts_output\\03_02_cropping-and-hierarchy.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\04_putting-it-all-together\\04_01_composition-in-context.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\04_putting-it-all-together\\04_01_composition-in-context.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\05_week-4-fundamentals-of-composition\\04_putting-it-all-together\\tts_output\\04_01_composition-in-context.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\06_continuing-your-graphic-design-studies\\02_conclusion\\02_01_conclusion.vi.srt",
+      "relative_path": "1. Fundamentals of Graphic Design\\06_continuing-your-graphic-design-studies\\02_conclusion\\02_01_conclusion.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\1. Fundamentals of Graphic Design\\06_continuing-your-graphic-design-studies\\02_conclusion\\tts_output\\02_01_conclusion.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\01_intro-and-overview\\01_01_course-welcome.vi.srt",
+      "relative_path": "2. Introduction to Typography\\01_week-1-talking-type\\01_intro-and-overview\\01_01_course-welcome.vi.srt",
+      "output_path": "G:\\Art courses\\2. Graphic Design Specialization\\2. Introduction to Typography\\01_week-1-talking-type\\01_intro-and-overview\\tts_output\\01_01_course-welcome.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    }
+  ],
+  "errors": []
+}

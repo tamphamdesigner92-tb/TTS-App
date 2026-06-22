@@ -1,0 +1,5 @@
+Load C++ DLL thất bại (E:\Dev\Web App\Web\TTS\vi-tts-app\backend\srt_parser.dll): Could not find module 'E:\Dev\Web App\Web\TTS\vi-tts-app\backend\srt_parser.dll' (or one of its dependencies). Try using the full path with constructor syntax. — fallback Python
+E:\Dev\Web App\Web\TTS\venv\Lib\site-packages\huggingface_hub\utils\_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+llama_context: n_ctx_per_seq (2048) < n_ctx_train (4096) -- the full capacity of the model will not be utilized

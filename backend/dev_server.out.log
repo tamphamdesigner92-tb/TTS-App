@@ -1,0 +1,1385 @@
+2026-06-21 17:00:23,245 [INFO    ] __main__: ============================================================
+2026-06-21 17:00:23,245 [INFO    ] __main__:   Vi-TTS Studio â€” Local Web App
+2026-06-21 17:00:23,245 [INFO    ] __main__:   http://localhost:5000
+2026-06-21 17:00:23,246 [INFO    ] __main__: ============================================================
+2026-06-21 17:00:23,247 [INFO    ] __main__: Äang load VieNeu-TTS (v2) (startup)...
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-06-21 17:00:23,263 [INFO    ] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-06-21 17:00:23,264 [INFO    ] werkzeug: [33mPress CTRL+C to quit[0m
+2026-06-21 17:00:26,317 [INFO    ] tts_engine: Using TTS device: cuda (preferred: cuda)
+2026-06-21 17:00:26,322 [INFO    ] tts_engine: Loading VieNeu-TTS mode=standard device=cuda
+2026-06-21 17:00:26,613 [INFO    ] Vieneu.Standard: Loading backbone from: pnnbao-ump/VieNeu-TTS-v2 on cuda ...
+2026-06-21 17:00:26,925 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:00:26] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:00:27,237 [INFO    ] httpx: HTTP Request: GET https://huggingface.co/api/models/pnnbao-ump/VieNeu-TTS-v2 "HTTP/1.1 200 OK"
+2026-06-21 17:00:27,521 [INFO    ] httpx: HTTP Request: GET https://huggingface.co/api/models/pnnbao-ump/VieNeu-TTS-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-06-21 17:00:27,801 [INFO    ] httpx: HTTP Request: HEAD https://huggingface.co/pnnbao-ump/VieNeu-TTS-v2/resolve/main/VieNeu-TTS-v2-Q4-K-M.gguf "HTTP/1.1 302 Found"
+2026-06-21 17:00:27,802 [WARNING ] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-06-21 17:00:28,132 [INFO    ] Vieneu: 📦 Loading codec from: neuphonic/neucodec-onnx-decoder-int8 on cpu ...
+2026-06-21 17:00:28,405 [INFO    ] httpx: HTTP Request: HEAD https://huggingface.co/neuphonic/neucodec-onnx-decoder-int8/resolve/main/model.onnx "HTTP/1.1 302 Found"
+2026-06-21 17:00:29,501 [INFO    ] httpx: HTTP Request: HEAD https://huggingface.co/pnnbao-ump/VieNeu-TTS-v2/resolve/main/voices.json "HTTP/1.1 307 Temporary Redirect"
+2026-06-21 17:00:29,510 [INFO    ] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/pnnbao-ump/VieNeu-TTS-v2/b62b1cbddec67cb1d26ac602965d39f0a7faddf2/voices.json "HTTP/1.1 200 OK"
+2026-06-21 17:00:29,514 [INFO    ] Vieneu: 📢 Loaded 7 voices from voices.json
+2026-06-21 17:00:29,515 [INFO    ] Vieneu.Standard: 🔥 Warming up standard model...
+2026-06-21 17:00:31,001 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:00:31] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:00:35,019 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:00:35] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:00:39,042 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:00:39] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:00:43,057 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:00:43] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:00:47,073 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:00:47] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:00:51,090 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:00:51] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:00:55,110 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:00:55] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:00:59,133 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:00:59] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:01:03,143 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:01:03] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:01:07,152 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:01:07] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:01:11,297 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:01:11] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:01:12,584 [INFO    ] Vieneu.Standard:    ✅ Warmup complete
+2026-06-21 17:01:12,588 [INFO    ] tts_engine: VieNeu-TTS (v2) loaded successfully.
+2026-06-21 17:01:12,595 [INFO    ] __main__: Load model thÃ nh cÃ´ng.
+2026-06-21 17:01:15,312 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:01:15] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:01:29,733 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:01:29] "GET /api/health HTTP/1.1" 200 -
+2026-06-21 17:01:29,841 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:01:29] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:01:43,070 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:01:43] "[31m[1mPOST /api/test-tts HTTP/1.1[0m" 400 -
+2026-06-21 17:01:57,566 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:01:57] "POST /api/test-tts HTTP/1.1" 200 -
+2026-06-21 17:02:09,518 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:09] "GET /api/health HTTP/1.1" 200 -
+2026-06-21 17:02:47,102 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:47] "[36mGET / HTTP/1.1[0m" 304 -
+2026-06-21 17:02:47,136 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:47] "[36mGET /app.js HTTP/1.1[0m" 304 -
+2026-06-21 17:02:47,201 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:47] "[36mGET /style.css HTTP/1.1[0m" 304 -
+2026-06-21 17:02:47,600 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:47] "GET /api/health HTTP/1.1" 200 -
+2026-06-21 17:02:47,601 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:47] "GET /api/model/status HTTP/1.1" 200 -
+2026-06-21 17:02:47,609 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:47] "GET /api/srt/backend HTTP/1.1" 200 -
+2026-06-21 17:02:47,613 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:47] "GET /api/reference HTTP/1.1" 200 -
+2026-06-21 17:02:47,616 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:47] "GET /api/voice-mode HTTP/1.1" 200 -
+2026-06-21 17:02:47,627 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:47] "GET /api/tts-models HTTP/1.1" 200 -
+2026-06-21 17:02:47,917 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:47] "GET /api/timing-mode HTTP/1.1" 200 -
+2026-06-21 17:02:47,918 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:47] "GET /api/shutdown/status HTTP/1.1" 200 -
+2026-06-21 17:02:47,920 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:47] "GET /api/folders HTTP/1.1" 200 -
+2026-06-21 17:02:47,933 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:47] "GET /api/files HTTP/1.1" 200 -
+2026-06-21 17:02:48,249 [INFO    ] __main__: ÄÃ£ Ä‘á»•i voice mode: quality
+2026-06-21 17:02:48,252 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:02:48] "POST /api/voice-mode HTTP/1.1" 200 -
+2026-06-21 17:03:33,251 [INFO    ] __main__: ThÃªm folder: G:\Art courses\2. Graphic Design Specialization
+2026-06-21 17:03:33,256 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:03:33] "POST /api/folders HTTP/1.1" 200 -
+2026-06-21 17:03:35,183 [INFO    ] file_scanner: Quét xong: tìm thấy 180 file .srt trong 'G:\Art courses\2. Graphic Design Specialization'
+2026-06-21 17:03:35,783 [INFO    ] srt_processor: [PY][01_01_course-welcome.vi.srt] 52 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:35,818 [INFO    ] srt_processor: [PY][01_05_meet-and-greet_Module 1 - Meet & Greet - Why peer review.srt] 0 câu, skip 0 nhạc, 1 trống | utf-8-sig
+2026-06-21 17:03:35,836 [INFO    ] srt_processor: [PY][01_01_introduction-to-imagemaking.vi.srt] 49 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:35,854 [INFO    ] srt_processor: [PY][01_02_denotative-imagemaking-1.vi.srt] 88 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:35,874 [INFO    ] srt_processor: [PY][01_03_denotative-imagemaking-2.vi.srt] 47 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:35,893 [INFO    ] srt_processor: [PY][02_01_techniques-of-imagemaking-1.vi.srt] 52 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:35,907 [INFO    ] srt_processor: [PY][02_02_techniques-of-imagemaking-2.vi.srt] 46 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:35,922 [INFO    ] srt_processor: [PY][02_03_techniques-of-imagemaking-3.vi.srt] 81 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:35,932 [INFO    ] srt_processor: [PY][02_04_process-generation-iteration.vi.srt] 78 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:35,973 [INFO    ] srt_processor: [PY][03_01_imagemaking-demo-1-printing-with-an-object.vi.srt] 87 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:35,985 [INFO    ] srt_processor: [PY][03_02_imagemaking-demo-2-duct-tape-prints.vi.srt] 36 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,003 [INFO    ] srt_processor: [PY][03_03_imagemaking-demo-3-improvised-light-table.vi.srt] 30 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,018 [INFO    ] srt_processor: [PY][04_01_connotative-imagemaking-1.vi.srt] 87 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,032 [INFO    ] srt_processor: [PY][04_02_connotative-imagemaking-2.vi.srt] 69 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,053 [INFO    ] srt_processor: [PY][01_01_introduction-to-typography.vi.srt] 17 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,072 [INFO    ] srt_processor: [PY][02_01_the-anatomy-of-letters.vi.srt] 49 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,091 [INFO    ] srt_processor: [PY][02_02_words-and-spacing.vi.srt] 42 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,108 [INFO    ] srt_processor: [PY][02_03_type-size-the-point-system.vi.srt] 56 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,124 [INFO    ] srt_processor: [PY][02_04_typesetting-text.vi.srt] 75 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,146 [INFO    ] srt_processor: [PY][03_01_typefaces-fonts-and-type-families.vi.srt] 75 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,160 [INFO    ] srt_processor: [PY][03_02_typeface-categories.vi.srt] 80 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,177 [INFO    ] srt_processor: [PY][04_01_denotation-in-type.vi.srt] 122 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,194 [INFO    ] srt_processor: [PY][04_02_connotation-in-type.vi.srt] 157 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,214 [INFO    ] srt_processor: [PY][05_01_looking-at-letterforms.vi.srt] 76 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,236 [INFO    ] srt_processor: [PY][05_02_experimenting-with-letterforms.vi.srt] 93 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,253 [INFO    ] srt_processor: [PY][05_03_typographic-composition.vi.srt] 73 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,274 [INFO    ] srt_processor: [PY][01_01_introduction-to-shape-color.vi.srt] 28 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,287 [INFO    ] srt_processor: [PY][02_01_graphic-shapes.vi.srt] 45 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,307 [INFO    ] srt_processor: [PY][02_02_visual-contrast.vi.srt] 82 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,327 [INFO    ] srt_processor: [PY][02_03_marks-icons-and-symbols.vi.srt] 53 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,343 [INFO    ] srt_processor: [PY][02_04_negative-positive-figure-ground.vi.srt] 124 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,364 [INFO    ] srt_processor: [PY][02_05_working-with-color.vi.srt] 75 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,382 [INFO    ] srt_processor: [PY][02_06_the-color-wheel.vi.srt] 67 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,407 [INFO    ] srt_processor: [PY][02_07_mixing-color-paint-print-and-screen.vi.srt] 98 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,423 [INFO    ] srt_processor: [PY][03_01_rhythm-and-pattern-1.vi.srt] 73 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,437 [INFO    ] srt_processor: [PY][03_02_rhythm-and-pattern-2.vi.srt] 129 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,475 [INFO    ] srt_processor: [PY][01_01_introduction-to-composition.vi.srt] 31 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,493 [INFO    ] srt_processor: [PY][01_02_principles-of-composition.vi.srt] 103 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,571 [INFO    ] srt_processor: [PY][02_01_visual-contrasts.vi.srt] 89 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,595 [INFO    ] srt_processor: [PY][02_02_single-contrasts.vi.srt] 39 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,612 [INFO    ] srt_processor: [PY][02_03_multiple-contrasts.vi.srt] 147 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,685 [INFO    ] srt_processor: [PY][02_04_type-contrasts.vi.srt] 66 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,717 [INFO    ] srt_processor: [PY][02_05_image-contrasts.vi.srt] 101 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,718 [INFO    ] srt_processor: [02_05_image-contrasts.vi.srt] skip 1 cau khong co chu cai
+2026-06-21 17:03:36,739 [INFO    ] srt_processor: [PY][03_01_composition-in-a-single-image.vi.srt] 88 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,786 [INFO    ] srt_processor: [PY][03_02_cropping-and-hierarchy.vi.srt] 162 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,813 [INFO    ] srt_processor: [PY][04_01_composition-in-context.vi.srt] 246 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,838 [INFO    ] srt_processor: [PY][02_01_conclusion.vi.srt] 18 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,840 [INFO    ] srt_processor: [PY][01_01_course-welcome.vi.srt] 42 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,863 [INFO    ] srt_processor: [PY][02_01_font-versus-typeface.vi.srt] 65 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,884 [INFO    ] srt_processor: [PY][03_01_stroke-and-proportion.vi.srt] 60 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,899 [INFO    ] srt_processor: [PY][03_02_type-anatomy.vi.srt] 40 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,911 [INFO    ] srt_processor: [PY][03_03_measuring-type.vi.srt] 43 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,928 [INFO    ] srt_processor: [PY][04_01_choosing-a-typeface.vi.srt] 60 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,949 [INFO    ] srt_processor: [PY][01_02_typefaces-and-their-stories.vi.srt] 33 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:36,986 [INFO    ] srt_processor: [PY][01_03_bembo-humanist-letters.vi.srt] 49 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,014 [INFO    ] srt_processor: [PY][01_04_didot-enlightened-refinement.vi.srt] 53 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,030 [INFO    ] srt_processor: [PY][02_01_clarendon-type-for-the-masses.vi.srt] 56 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,145 [INFO    ] srt_processor: [PY][02_02_futura-the-typographic-avant-garde.vi.srt] 53 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,173 [INFO    ] srt_processor: [PY][02_03_helvetica-international-modern.vi.srt] 51 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,189 [INFO    ] srt_processor: [PY][03_01_scala-sans-typographic-remix.vi.srt] 51 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,216 [INFO    ] srt_processor: [PY][04_02_why-peer-review.vi.srt] 29 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,241 [INFO    ] srt_processor: [PY][04_03_peer-review-tips.vi.srt] 67 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,254 [INFO    ] srt_processor: [PY][04_04_how-to-apply-feedback.vi.srt] 50 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,281 [INFO    ] srt_processor: [PY][01_01_working-with-type.vi.srt] 26 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,296 [INFO    ] srt_processor: [PY][01_02_typographic-space.vi.srt] 90 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,308 [INFO    ] srt_processor: [PY][01_03_page-space.vi.srt] 78 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,309 [INFO    ] srt_processor: [01_03_page-space.vi.srt] skip 1 cau khong co chu cai
+2026-06-21 17:03:37,329 [INFO    ] srt_processor: [PY][01_04_the-grid.vi.srt] 61 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,347 [INFO    ] srt_processor: [PY][02_01_creating-hierarchy.vi.srt] 49 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,370 [INFO    ] srt_processor: [PY][03_01_typographic-conventions.vi.srt] 85 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,379 [INFO    ] srt_processor: [PY][01_01_making-meaningful-type.vi.srt] 36 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,390 [INFO    ] srt_processor: [PY][01_02_typesetting-with-expression.vi.srt] 84 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,407 [INFO    ] srt_processor: [PY][01_03_beyond-typesetting.vi.srt] 68 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,430 [INFO    ] srt_processor: [PY][02_01_the-typographic-poster.vi.srt] 64 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,448 [INFO    ] srt_processor: [PY][01_01_course-welcome.vi.srt] 42 câu, skip 2 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,510 [INFO    ] srt_processor: [PY][02_01_practice.vi.srt] 22 câu, skip 2 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,531 [INFO    ] srt_processor: [PY][04_01_what-images-do.vi.srt] 42 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,549 [INFO    ] srt_processor: [PY][04_02_considering-the-book-in-a-graphic-design-context.vi.srt] 25 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,569 [INFO    ] srt_processor: [PY][01_01_making-methods-and-techniques.vi.srt] 26 câu, skip 2 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,588 [INFO    ] srt_processor: [PY][06_01_conversation-with-an-imagemaker-1.vi.srt] 57 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,605 [INFO    ] srt_processor: [PY][06_02_conversation-with-an-imagemaker-2.vi.srt] 44 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,624 [INFO    ] srt_processor: [PY][07_02_denotation-connotation.vi.srt] 43 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,636 [INFO    ] srt_processor: [PY][08_01_range-of-representation.vi.srt] 49 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,657 [INFO    ] srt_processor: [PY][01_01_composition-is-relational.vi.srt] 16 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,672 [INFO    ] srt_processor: [PY][02_01_about-hierarchy.vi.srt] 24 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,686 [INFO    ] srt_processor: [PY][02_02_scale.vi.srt] 42 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,707 [INFO    ] srt_processor: [PY][02_03_space.vi.srt] 61 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,726 [INFO    ] srt_processor: [PY][03_01_composition-figure-ground-from-introduction-to-imagemaking.vi.srt] 31 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,746 [INFO    ] srt_processor: [PY][03_02_narrative.vi.srt] 36 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,758 [INFO    ] srt_processor: [PY][04_02_simple-composition-creating-page-spreads.vi.srt] 64 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,772 [INFO    ] srt_processor: [PY][01_01_bookishness.vi.srt] 21 câu, skip 2 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,793 [INFO    ] srt_processor: [PY][02_02_lazy-mom-lazy-wow.vi.srt] 134 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,816 [INFO    ] srt_processor: [PY][02_03_katharina-pierini-sming-sming-books-night-moves.vi.srt] 151 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,833 [INFO    ] srt_processor: [PY][02_04_laura-owens-hey-what.vi.srt] 62 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,850 [INFO    ] srt_processor: [PY][02_05_laura-owens-new-work.vi.srt] 180 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,875 [INFO    ] srt_processor: [PY][02_06_bruno-munari-a-tale-of-three-little-birds.vi.srt] 109 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,890 [INFO    ] srt_processor: [PY][04_02_complex-composition-putting-your-book-together.vi.srt] 49 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,910 [INFO    ] srt_processor: [PY][06_05_two-simple-bookbinding-techniques-optional.vi.srt] 87 câu, skip 4 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,930 [INFO    ] srt_processor: [PY][01_01_course-introduction.vi.srt] 24 câu, skip 2 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,954 [INFO    ] srt_processor: [PY][02_01_introduction-to-early-mass-marketing.vi.srt] 16 câu, skip 2 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,979 [INFO    ] srt_processor: [PY][02_02_form-follows-function.vi.srt] 58 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:37,992 [INFO    ] srt_processor: [PY][02_03_a-democratization-of-choice.vi.srt] 35 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,010 [INFO    ] srt_processor: [PY][02_04_a-revival-of-styles.vi.srt] 58 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,030 [INFO    ] srt_processor: [PY][02_05_style-mash-up.vi.srt] 53 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,051 [INFO    ] srt_processor: [PY][03_01_an-exaggeration-of-type.vi.srt] 70 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,069 [INFO    ] srt_processor: [PY][04_01_branding.vi.srt] 74 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,091 [INFO    ] srt_processor: [PY][04_02_a-household-name.vi.srt] 50 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,128 [INFO    ] srt_processor: [PY][04_03_text-and-image.vi.srt] 75 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,145 [INFO    ] srt_processor: [PY][04_04_words-doing-the-work.vi.srt] 39 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,165 [INFO    ] srt_processor: [PY][01_01_introduction-to-the-bauhaus.vi.srt] 16 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,176 [INFO    ] srt_processor: [PY][02_01_founding-the-bauhaus.vi.srt] 68 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,278 [INFO    ] srt_processor: [PY][02_02_the-foundation-year.vi.srt] 93 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,296 [INFO    ] srt_processor: [PY][02_03_the-bauhaus-and-architecture.vi.srt] 54 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,311 [INFO    ] srt_processor: [PY][03_01_klee-schlemmer-albers.vi.srt] 61 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,330 [INFO    ] srt_processor: [PY][03_02_laszlo-moholy-nagy.vi.srt] 23 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,346 [INFO    ] srt_processor: [PY][03_03_herbert-bayer.vi.srt] 66 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,358 [INFO    ] srt_processor: [PY][04_01_color-image.vi.srt] 39 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,373 [INFO    ] srt_processor: [PY][04_02_textiles-ceramics.vi.srt] 22 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,394 [INFO    ] srt_processor: [PY][04_03_typography.vi.srt] 32 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,407 [INFO    ] srt_processor: [PY][04_04_publications.vi.srt] 39 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,428 [INFO    ] srt_processor: [PY][01_01_introduction-to-modernism-in-america.vi.srt] 15 câu, skip 2 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,449 [INFO    ] srt_processor: [PY][02_01_the-bauhaus-influence.vi.srt] 61 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,471 [INFO    ] srt_processor: [PY][02_02_a-symbolic-language.vi.srt] 56 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,487 [INFO    ] srt_processor: [PY][02_03_case-study-scope-magazine.vi.srt] 16 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,509 [INFO    ] srt_processor: [PY][02_04_developing-corporate-identities.vi.srt] 40 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,522 [INFO    ] srt_processor: [PY][03_01_a-new-subjectivity.vi.srt] 42 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,543 [INFO    ] srt_processor: [PY][03_02_case-study-fortune-magazine.vi.srt] 30 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,557 [INFO    ] srt_processor: [PY][04_01_play-and-humor.vi.srt] 62 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,573 [INFO    ] srt_processor: [PY][04_02_case-study-the-mechanized-mule-brochure.vi.srt] 20 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,590 [INFO    ] srt_processor: [PY][04_03_duality-simplicity.vi.srt] 57 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,614 [INFO    ] srt_processor: [PY][04_04_case-study-el-producto-cigars.vi.srt] 16 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,635 [INFO    ] srt_processor: [PY][04_05_rands-logo-designs.vi.srt] 45 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,654 [INFO    ] srt_processor: [PY][05_01_a-clear-identity.vi.srt] 44 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,670 [INFO    ] srt_processor: [PY][01_01_introduction-to-graphic-design-radicalism.vi.srt] 34 câu, skip 2 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,692 [INFO    ] srt_processor: [PY][02_01_the-objectivity-of-swiss-design.vi.srt] 79 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,705 [INFO    ] srt_processor: [PY][02_02_incorporating-abstraction.vi.srt] 20 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,735 [INFO    ] srt_processor: [PY][02_04_josef-mueller-brockmann.vi.srt] 65 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,755 [INFO    ] srt_processor: [PY][02_05_the-grid.vi.srt] 53 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,769 [INFO    ] srt_processor: [PY][02_06_emil-ruder.vi.srt] 13 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,789 [INFO    ] srt_processor: [PY][02_07_compositional-strategies.vi.srt] 25 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,809 [INFO    ] srt_processor: [PY][03_01_the-subjectivity-of-push-pin.vi.srt] 82 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,832 [INFO    ] srt_processor: [PY][03_02_milton-glaser.vi.srt] 65 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,851 [INFO    ] srt_processor: [PY][03_03_the-south.vi.srt] 33 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,867 [INFO    ] srt_processor: [PY][04_01_the-psychedelic-poster-and-looking-to-the-past.vi.srt] 105 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,888 [INFO    ] srt_processor: [PY][04_03_the-diggers.vi.srt] 77 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,906 [INFO    ] srt_processor: [PY][05_01_sister-coritas-aesthetics.vi.srt] 76 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,927 [INFO    ] srt_processor: [PY][05_02_sister-coritas-politics.vi.srt] 32 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,951 [INFO    ] srt_processor: [PY][01_01_course-welcome.vi.srt] 66 câu, skip 2 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,973 [INFO    ] srt_processor: [PY][01_06_example-submission-for-final-project.vi.srt] 340 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:38,994 [INFO    ] srt_processor: [PY][01_02_overview-of-project.vi.srt] 147 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,011 [INFO    ] srt_processor: [PY][01_03_invent-your-client.vi.srt] 37 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,029 [INFO    ] srt_processor: [PY][01_04_fake-your-history.vi.srt] 44 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,047 [INFO    ] srt_processor: [PY][01_05_unpack-your-adjectives.vi.srt] 52 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,071 [INFO    ] srt_processor: [PY][01_06_the-name-game.vi.srt] 112 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,093 [INFO    ] srt_processor: [PY][01_02_in-the-mood.vi.srt] 75 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,168 [INFO    ] srt_processor: [PY][01_03_developing-your-identity-manual.vi.srt] 26 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,176 [INFO    ] srt_processor: [PY][01_02_choosing-a-typeface.vi.srt] 60 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,195 [INFO    ] srt_processor: [PY][01_03_typographic-space.vi.srt] 90 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,214 [INFO    ] srt_processor: [PY][01_04_typesetting-with-expression.vi.srt] 84 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,232 [INFO    ] srt_processor: [PY][01_05_beyond-typesetting.vi.srt] 68 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,249 [INFO    ] srt_processor: [PY][02_01_shapes-of-letters-shapes-of-words.vi.srt] 79 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,264 [INFO    ] srt_processor: [PY][02_02_typographic-skeletons.vi.srt] 70 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,284 [INFO    ] srt_processor: [PY][02_03_customizing-letters.vi.srt] 70 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,299 [INFO    ] srt_processor: [PY][02_04_variations-and-refinement.vi.srt] 54 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,307 [INFO    ] srt_processor: [PY][01_02_marks-icons-and-symbols.vi.srt] 53 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,322 [INFO    ] srt_processor: [PY][01_03_working-with-color.vi.srt] 75 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,331 [INFO    ] srt_processor: [PY][01_04_creating-hierarchy.vi.srt] 49 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,339 [INFO    ] srt_processor: [PY][01_05_making-methods-and-techniques.vi.srt] 26 câu, skip 2 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,352 [INFO    ] srt_processor: [PY][01_06_range-of-representation.vi.srt] 49 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,372 [INFO    ] srt_processor: [PY][02_01_adding-color.vi.srt] 56 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,396 [INFO    ] srt_processor: [PY][02_02_adding-a-mark-icon.vi.srt] 94 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,420 [INFO    ] srt_processor: [PY][02_03_adding-a-secondary-typeface.vi.srt] 44 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,435 [INFO    ] srt_processor: [PY][02_04_adding-imagery.vi.srt] 35 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,455 [INFO    ] srt_processor: [PY][02_05_adding-a-secret-ingredient.vi.srt] 45 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,478 [INFO    ] srt_processor: [PY][01_02_brand-applications-and-mock-ups.vi.srt] 104 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,499 [INFO    ] srt_processor: [PY][01_02_principles-of-composition.vi.srt] 103 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,520 [INFO    ] srt_processor: [PY][01_03_page-space.vi.srt] 78 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,520 [INFO    ] srt_processor: [01_03_page-space.vi.srt] skip 1 cau khong co chu cai
+2026-06-21 17:03:39,536 [INFO    ] srt_processor: [PY][01_04_the-grid.vi.srt] 61 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,548 [INFO    ] srt_processor: [PY][01_05_simple-composition-creating-page-spreads.vi.srt] 64 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,563 [INFO    ] srt_processor: [PY][01_06_complex-composition-putting-your-book-together.vi.srt] 49 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,582 [INFO    ] srt_processor: [PY][02_01_brand-development-guide.vi.srt] 36 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:03:39,583 [INFO    ] __main__: QuÃ©t xong: 180 file .srt
+2026-06-21 17:03:39,586 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:03:39] "POST /api/scan HTTP/1.1" 200 -
+2026-06-21 17:03:39,902 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:03:39] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:03:43,393 [INFO    ] __main__: Da lap lich tat may luc 17:19.
+2026-06-21 17:03:43,395 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:03:43] "POST /api/shutdown/plan HTTP/1.1" 200 -
+2026-06-21 17:03:43,673 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:03:43] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:03:58,864 [WARNING ] __main__: Da huy lich tat may.
+2026-06-21 17:03:58,868 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:03:58] "POST /api/shutdown/plan HTTP/1.1" 200 -
+2026-06-21 17:03:59,236 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:03:59] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:03:59,944 [INFO    ] __main__: Da lap lich tat may luc 17:19.
+2026-06-21 17:03:59,944 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:03:59] "POST /api/shutdown/plan HTTP/1.1" 200 -
+2026-06-21 17:04:10,370 [INFO    ] __main__: Da lap lich tat may luc 17:40.
+2026-06-21 17:04:10,373 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:10] "POST /api/shutdown/plan HTTP/1.1" 200 -
+2026-06-21 17:04:10,958 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:10] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:04:28,471 [INFO    ] __main__: Da lap lich tat may luc 17:20.
+2026-06-21 17:04:28,474 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:28] "POST /api/shutdown/plan HTTP/1.1" 200 -
+2026-06-21 17:04:29,067 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:29] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:04:30,245 [WARNING ] __main__: Da huy lich tat may.
+2026-06-21 17:04:30,247 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:30] "POST /api/shutdown/plan HTTP/1.1" 200 -
+2026-06-21 17:04:30,914 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:30] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:04:31,421 [INFO    ] __main__: Da lap lich tat may luc 17:20.
+2026-06-21 17:04:31,422 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:31] "POST /api/shutdown/plan HTTP/1.1" 200 -
+2026-06-21 17:04:44,364 [WARNING ] tts_engine: VieNeu-TTS is not thread-safe; inference concurrency forced to 1.
+2026-06-21 17:04:44,367 [INFO    ] __main__: Parallel files=2, inference concurrency=1
+2026-06-21 17:04:44,370 [INFO    ] __main__: Bo qua 47 file da co full audio.
+2026-06-21 17:04:44,370 [INFO    ] __main__: Báº¯t Ä‘áº§u generation: 132 file .srt, skip 47 file Ä‘Ã£ hoÃ n thÃ nh
+2026-06-21 17:04:44,371 [INFO    ] __main__: Chay song song toi da 2 file .srt.
+2026-06-21 17:04:44,372 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:44] "POST /api/generate HTTP/1.1" 200 -
+2026-06-21 17:04:44,493 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] File 1/132: dang xu ly 2. Introduction to Typography\01_week-1-talking-type\02_what-is-type\02_01_font-versus-typeface.vi.srt
+2026-06-21 17:04:44,494 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] File 2/132: dang xu ly 2. Introduction to Typography\01_week-1-talking-type\03_describing-and-measuring-type\03_01_stroke-and-proportion.vi.srt
+2026-06-21 17:04:44,496 [INFO    ] srt_processor: [PY][02_01_font-versus-typeface.vi.srt] 65 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:04:44,498 [INFO    ] srt_processor: [PY][03_01_stroke-and-proportion.vi.srt] 60 câu, skip 0 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:04:44,498 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] 65 cau, bo qua 1 music marker
+2026-06-21 17:04:44,498 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] 60 cau, bo qua 0 music marker
+2026-06-21 17:04:44,499 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [001/065] Kiểu là tài liệu cơ bản của kiểu chữ.
+2026-06-21 17:04:44,499 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [001/060] Nó có thể mang tính hướng dẫn khi xem xét kỹ các chi ti...
+2026-06-21 17:04:45,964 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:45] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:04:47,768 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:04:48,767 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_001.wav (2.73s)
+2026-06-21 17:04:48,768 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [002/065] Nhưng chính xác thì loại là gì?
+2026-06-21 17:04:48,959 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:48] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:04:50,793 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:04:51,963 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:51] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:04:53,296 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.39s -> 4.111s, speed 1.063x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:04:53,323 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_001.wav (4.11s)
+2026-06-21 17:04:53,324 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [002/060] Nhưng loại thường được sử dụng ở quy mô nhỏ đến mức nhữ...
+2026-06-21 17:04:53,775 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:04:54,958 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:54] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:04:56,519 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 2.01s -> 1.754s, speed 1.134x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:04:56,549 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_002.wav (1.75s)
+2026-06-21 17:04:56,550 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [003/065] Hãy bắt đầu bằng cách sắp xếp hai thuật ngữ bị nhầm lẫn...
+2026-06-21 17:04:56,769 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:04:57,958 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:57] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:04:59,766 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:04:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:00,958 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:00] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:01,965 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_002.wav (4.49s)
+2026-06-21 17:05:01,966 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [003/060] Và điều thực sự xác định tính cách, giao diện,
+2026-06-21 17:05:02,788 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:03,958 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:03] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:05,769 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:06,957 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:06] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:07,148 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 4.31s -> 4.139s, speed 1.036x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:05:07,155 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_003.wav (4.14s)
+2026-06-21 17:05:07,156 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [004/065] phông chữ và kiểu chữ.
+2026-06-21 17:05:08,767 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:09,958 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:09] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:10,863 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_003.wav (3.05s)
+2026-06-21 17:05:10,866 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [004/060] kết cấu của một kiểu chữ trong việc sử dụng thực tế khô...
+2026-06-21 17:05:11,769 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:12,958 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:12] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:13,214 [WARNING ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 1.81s -> 1.232s, speed 1.45x, shift 0ms, overflow 132ms (ffmpeg)
+2026-06-21 17:05:13,232 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_004.wav (1.23s)
+2026-06-21 17:05:13,233 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [005/065] Điều này có vẻ giống như một sự khác biệt kén chọn, như...
+2026-06-21 17:05:14,769 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:15,959 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:15] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:17,761 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:18,624 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.51s -> 4.399s, speed 1.02x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:05:18,654 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_004.wav (4.4s)
+2026-06-21 17:05:18,655 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [005/060] một số phẩm chất tổng thể của nét vẽ và tỷ lệ.
+2026-06-21 17:05:18,957 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:18] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:20,765 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:21,962 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:21] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:23,773 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:24,959 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:24] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:26,644 [WARNING ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 6.79s -> 4.666s, speed 1.45x, shift 0ms, overflow 2026ms (ffmpeg)
+2026-06-21 17:05:26,653 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_005.wav (4.67s)
+2026-06-21 17:05:26,654 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [006/065] đó là một sự khác biệt thực sự phản ánh bản chất kép củ...
+2026-06-21 17:05:26,768 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:27,440 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:27] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:05:28,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:28] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:29,483 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:30,276 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_005.wav (2.93s)
+2026-06-21 17:05:30,279 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [006/060] Và những phẩm chất này là điều mà các nhà đánh máy chú ...
+2026-06-21 17:05:31,264 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:31] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:32,460 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:34,275 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:34] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:34,650 [WARNING ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 3.35s -> 2.301s, speed 1.45x, shift 2226ms, overflow 1227ms (ffmpeg)
+2026-06-21 17:05:34,681 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_006.wav (2.3s)
+2026-06-21 17:05:34,682 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [007/065] Một mặt, kiểu chữ là một thứ hữu hình, một
+2026-06-21 17:05:35,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:37,267 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:37] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:38,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:38,951 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 3.45s -> 3.349s, speed 1.024x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:05:38,960 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_006.wav (3.35s)
+2026-06-21 17:05:38,961 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [007/060] khi họ nhìn vào kiểu chữ.
+2026-06-21 17:05:40,268 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:40] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:41,460 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:43,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:43] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:43,317 [WARNING ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 3.89s -> 2.669s, speed 1.45x, shift 227ms, overflow 196ms (ffmpeg)
+2026-06-21 17:05:43,325 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_007.wav (2.67s)
+2026-06-21 17:05:43,326 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [008/065] bộ chuyển động gồm các biểu mẫu được thiết kế sẵn có th...
+2026-06-21 17:05:44,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:45,669 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 1.83s -> 1.72s, speed 1.052x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:05:45,697 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_007.wav (1.72s)
+2026-06-21 17:05:45,698 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [008/060] Vì vậy, trong video này, chúng ta sẽ xem xét một số phẩ...
+2026-06-21 17:05:46,280 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:46] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:47,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:49,262 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:49] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:50,460 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:51,562 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 5.25s -> 4.614s, speed 1.133x, shift 396ms, overflow 0ms (ffmpeg)
+2026-06-21 17:05:51,582 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_008.wav (4.61s)
+2026-06-21 17:05:51,583 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [009/065] Và mặt khác, đó là một cái gì đó ít hữu hình hơn, một t...
+2026-06-21 17:05:52,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:52] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:53,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:55,272 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:55] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:56,477 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:56,564 [WARNING ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.43s -> 3.045s, speed 1.45x, shift 0ms, overflow 295ms (ffmpeg)
+2026-06-21 17:05:56,583 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_008.wav (3.05s)
+2026-06-21 17:05:56,584 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [009/060] Các dạng của bảng chữ cái kiểu chữ xuất hiện từ chữ viế...
+2026-06-21 17:05:58,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:58] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:05:59,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:05:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:01,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:01] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:01,818 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_009.wav (4.83s)
+2026-06-21 17:06:01,819 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [010/065] thể được thể hiện và thể hiện lại ở nhiều kích cỡ và ở ...
+2026-06-21 17:06:02,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:04,265 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:04] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:05,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:07,261 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:07] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:07,308 [WARNING ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.65s -> 3.198s, speed 1.45x, shift 0ms, overflow 1718ms (ffmpeg)
+2026-06-21 17:06:07,336 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_009.wav (3.2s)
+2026-06-21 17:06:07,339 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [010/060] Vì vậy, các dòng tạo thành chữ cái được gọi là nét vẽ v...
+2026-06-21 17:06:08,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:10,280 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:10] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:11,443 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_010.wav (3.57s)
+2026-06-21 17:06:11,446 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [011/065] Hãy bắt đầu với hữu hình.
+2026-06-21 17:06:11,484 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:13,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:13] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:14,395 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:14] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:06:14,765 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:15,960 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:15] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:17,140 [WARNING ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.77s -> 3.28s, speed 1.45x, shift 1918ms, overflow 2528ms (ffmpeg)
+2026-06-21 17:06:17,173 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_010.wav (3.28s)
+2026-06-21 17:06:17,174 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [011/060] dựa trên các dấu thư pháp.
+2026-06-21 17:06:17,775 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:18,961 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:18] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:19,629 [WARNING ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 1.97s -> 1.344s, speed 1.45x, shift 0ms, overflow 142ms (ffmpeg)
+2026-06-21 17:06:19,635 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_011.wav (1.34s)
+2026-06-21 17:06:19,636 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [012/065] Một phông chữ ban đầu đề cập đến một bộ loại kim loại.
+2026-06-21 17:06:20,770 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:21,963 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:21] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:22,325 [WARNING ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 1.99s -> 1.364s, speed 1.45x, shift 2728ms, overflow 2542ms (ffmpeg)
+2026-06-21 17:06:22,396 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_011.wav (1.36s)
+2026-06-21 17:06:22,398 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [012/060] Ở một số kiểu khuôn mặt, bạn có thể thấy dòng dõi này k...
+2026-06-21 17:06:22,899 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:22] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:06:23,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:25,266 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:25] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:25,914 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_012.wav (3.19s)
+2026-06-21 17:06:25,916 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [013/065] Phông chữ này nằm trong một trường hợp công việc Califo...
+2026-06-21 17:06:26,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:28,261 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:28] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:29,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:30,540 [WARNING ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.03s -> 2.77s, speed 1.45x, shift 1672ms, overflow 388ms (ffmpeg)
+2026-06-21 17:06:30,569 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_012.wav (2.77s)
+2026-06-21 17:06:30,570 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [013/060] Ở những người khác, đột quỵ đã được trừu tượng hóa và h...
+2026-06-21 17:06:31,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:31] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:32,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:34,275 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:34] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:35,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:37,264 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:37] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:37,593 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 6.29s -> 4.627s, speed 1.356x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:06:37,629 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_013.wav (4.63s)
+2026-06-21 17:06:37,631 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [014/065] có các chữ cái và các yếu tố kiểu chữ khác được sắp xếp...
+2026-06-21 17:06:37,760 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:37] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:06:38,772 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:39,966 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:39] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:41,780 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:42,799 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.43s -> 3.502s, speed 1.259x, shift 588ms, overflow 0ms (ffmpeg)
+2026-06-21 17:06:42,827 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_013.wav (3.5s)
+2026-06-21 17:06:42,828 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [014/060] không còn bất kỳ bằng chứng rõ ràng nào về bàn tay con ...
+2026-06-21 17:06:42,960 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:42] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:44,770 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:45,962 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:45] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:47,778 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:48,119 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 4.29s -> 4.245s, speed 1.006x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:06:48,127 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_014.wav (4.24s)
+2026-06-21 17:06:48,128 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [015/065] sử dụng, không khác với cách các phím được sắp xếp trên...
+2026-06-21 17:06:48,963 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:48] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:50,774 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:51,960 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:51] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:52,337 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 3.51s -> 2.494s, speed 1.398x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:06:52,357 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_014.wav (2.49s)
+2026-06-21 17:06:52,358 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [015/060] Trọng lượng là độ dày của một nét, và điều
+2026-06-21 17:06:53,367 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:53] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:06:53,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:55,269 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:55] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:56,457 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:56,632 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_015.wav (3.79s)
+2026-06-21 17:06:56,633 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [016/065] Vì vậy, ví dụ, bạn có thể thấy rằng có một
+2026-06-21 17:06:58,278 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:58] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:06:59,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:06:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:01,155 [WARNING ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.01s -> 2.75s, speed 1.45x, shift 0ms, overflow 210ms (ffmpeg)
+2026-06-21 17:07:01,164 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_015.wav (2.75s)
+2026-06-21 17:07:01,165 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [016/060] này thay đổi giữa các kiểu chữ và cả trong các họ kiểu.
+2026-06-21 17:07:01,280 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:01] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:02,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:04,280 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:04] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:05,002 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 3.15s -> 2.743s, speed 1.141x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:07:05,012 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_016.wav (2.74s)
+2026-06-21 17:07:05,013 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [017/065] số lượng đặc biệt lớn các chữ e viết thường vì e là chữ...
+2026-06-21 17:07:05,457 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:07,269 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:07] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:08,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:08,781 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 3.21s -> 2.901s, speed 1.099x, shift 410ms, overflow 0ms (ffmpeg)
+2026-06-21 17:07:08,808 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_016.wav (2.9s)
+2026-06-21 17:07:08,809 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [017/060] Độ dày nét nét đóng góp vào màu sắc của loại, mức độ tố...
+2026-06-21 17:07:09,815 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:09] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:07:09,966 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:09] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:11,781 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:12,962 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:12] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:14,562 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_017.wav (4.97s)
+2026-06-21 17:07:14,565 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [018/065] Loại kim loại rõ ràng không thể được làm lớn hơn hoặc n...
+2026-06-21 17:07:14,781 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:15,961 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:15] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:16,841 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:16] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:07:17,474 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:19,270 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:19] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:19,628 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.25s -> 3.257s, speed 1.3x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:07:19,791 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_017.wav (3.26s)
+2026-06-21 17:07:19,792 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [018/060] sáng của nó khi được đặt trong văn bản.
+2026-06-21 17:07:20,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:22,278 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:22] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:23,456 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:25,250 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_018.wav (4.97s)
+2026-06-21 17:07:25,253 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [019/065] Vì vậy, một phông chữ loại kim loại chỉ là một kiểu thi...
+2026-06-21 17:07:25,263 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:25] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:26,457 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:28,159 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 2.27s -> 1.607s, speed 1.401x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:07:28,196 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_018.wav (1.61s)
+2026-06-21 17:07:28,197 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [019/060] Điều chế đột quỵ là độ dày của nét thay đổi ở các
+2026-06-21 17:07:28,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:28] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:29,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:31,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:31] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:32,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:33,015 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 4.33s -> 3.983s, speed 1.082x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:07:33,024 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_019.wav (3.98s)
+2026-06-21 17:07:33,025 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [020/065] với một trọng lượng ở một kích thước.
+2026-06-21 17:07:34,263 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:34] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:35,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:36,707 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_019.wav (3.23s)
+2026-06-21 17:07:36,708 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [020/060] phần khác nhau của chữ cái.
+2026-06-21 17:07:37,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:37] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:38,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:39,426 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 2.09s -> 1.643s, speed 1.259x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:07:39,444 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_020.wav (1.64s)
+2026-06-21 17:07:39,445 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [021/065] Đây là 12 điểm Bodoni đặc biệt đậm thường xuyên.
+2026-06-21 17:07:40,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:40] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:41,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:41,933 [WARNING ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 1.93s -> 1.313s, speed 1.45x, shift 0ms, overflow 223ms (ffmpeg)
+2026-06-21 17:07:41,966 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_020.wav (1.31s)
+2026-06-21 17:07:41,968 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [021/060] Trong thư pháp truyền thống, bút chổi được giữ ở một gó...
+2026-06-21 17:07:43,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:43] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:44,456 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:45,811 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 3.31s -> 2.744s, speed 1.199x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:07:45,884 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_021.wav (2.74s)
+2026-06-21 17:07:45,886 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [022/065] Loại di động như thế này lần đầu tiên được phát minh ở ...
+2026-06-21 17:07:46,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:46] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:47,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:48,605 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:48] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:07:48,962 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:48] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:50,434 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 3.93s -> 3.74s, speed 1.045x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:07:50,469 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_021.wav (3.74s)
+2026-06-21 17:07:50,471 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [022/060] các chữ cái được vẽ, tạo ra một nét với rất nhiều điều ...
+2026-06-21 17:07:50,777 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:51,962 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:51] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:53,793 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:54,967 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:54] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:56,659 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 5.57s -> 4.412s, speed 1.257x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:07:56,697 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_022.wav (4.41s)
+2026-06-21 17:07:56,700 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [023/065] một nhà phát minh tên là Bi Sheng.
+2026-06-21 17:07:56,806 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:56,826 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:56] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:07:57,962 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:57] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:07:59,767 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:07:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:00,963 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:00] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:01,633 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.35s -> 3.452s, speed 1.254x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:08:01,660 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_022.wav (3.45s)
+2026-06-21 17:08:01,662 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [023/060] Trong các kiểu chữ cơ học hơn,
+2026-06-21 17:08:02,777 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:03,965 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:03] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:04,185 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_023.wav (2.13s)
+2026-06-21 17:08:04,186 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [024/065] Nó được phát minh lại 400 năm sau đó ở Đức vào thế kỷ 1...
+2026-06-21 17:08:05,008 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:05] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:08:05,473 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:07,084 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 2.19s -> 1.638s, speed 1.327x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:08:07,114 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_023.wav (1.64s)
+2026-06-21 17:08:07,116 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [024/060] điều chế thường thực sự thấp nhưng mắt chúng ta đã quá ...
+2026-06-21 17:08:07,268 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:07] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:08,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:10,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:10] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:11,221 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_024.wav (3.77s)
+2026-06-21 17:08:11,223 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [025/065] bởi Johannes Gutenberg.
+2026-06-21 17:08:11,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:13,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:13] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:14,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:16,272 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:16] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:17,020 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 5.15s -> 4.78s, speed 1.073x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:08:17,064 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_024.wav (4.78s)
+2026-06-21 17:08:17,065 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [025/060] ngay cả các kiểu chữ có ít điều chế dễ nhận biết cũng t...
+2026-06-21 17:08:17,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:19,270 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:19] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:19,624 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 2.13s -> 1.702s, speed 1.238x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:08:19,655 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_025.wav (1.7s)
+2026-06-21 17:08:19,657 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [026/065] Gutenberg đã khắc các mẫu chữ của mình ở quy mô thực tế...
+2026-06-21 17:08:19,873 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:19] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:08:20,776 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:21,958 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:21] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:23,765 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:24,734 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_025.wav (4.43s)
+2026-06-21 17:08:24,736 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [026/060] Ví dụ, nếu chúng ta xoay chữ O trong phông chữ Futura,
+2026-06-21 17:08:24,970 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:24] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:26,769 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:27,957 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:27] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:29,767 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:30,200 [WARNING ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 4.91s -> 3.372s, speed 1.45x, shift 0ms, overflow 212ms (ffmpeg)
+2026-06-21 17:08:30,228 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_026.wav (3.37s)
+2026-06-21 17:08:30,229 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [027/065] sau đó đúc chúng vào hỗn hợp kim loại, chủ yếu là chì.
+2026-06-21 17:08:30,967 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:30] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:32,775 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:33,966 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:33] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:34,789 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.09s -> 4.049s, speed 1.005x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:08:34,811 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_026.wav (4.05s)
+2026-06-21 17:08:34,813 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [027/060] chúng ta thấy rằng nét vẽ trên thực tế mỏng hơn ở trên ...
+2026-06-21 17:08:35,344 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:35] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:08:35,478 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:36,968 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:36] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:38,779 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:39,112 [WARNING ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 3.79s -> 2.597s, speed 1.45x, shift 412ms, overflow 359ms (ffmpeg)
+2026-06-21 17:08:39,132 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_027.wav (2.6s)
+2026-06-21 17:08:39,133 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [028/065] Sau đó, anh sắp xếp các chữ cái được đúc thành
+2026-06-21 17:08:39,962 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:39] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:41,770 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:42,964 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:42] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:43,483 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:43] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:08:44,190 [WARNING ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.39s -> 3.015s, speed 1.45x, shift 0ms, overflow 195ms (ffmpeg)
+2026-06-21 17:08:44,211 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_027.wav (3.02s)
+2026-06-21 17:08:44,212 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [028/060] Trong văn bản, các kiểu chữ có nét điều chỉnh hơn như c...
+2026-06-21 17:08:44,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:46,280 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:46] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:47,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:48,009 [WARNING ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 3.31s -> 2.271s, speed 1.45x, shift 0ms, overflow 21ms (ffmpeg)
+2026-06-21 17:08:48,015 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_028.wav (2.27s)
+2026-06-21 17:08:48,016 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [029/065] từ và câu trong một cái khóa như thế này.
+2026-06-21 17:08:49,263 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:49] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:50,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:52,282 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:52] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:52,349 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_028.wav (3.79s)
+2026-06-21 17:08:52,351 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [029/060] xuất hiện lấp lánh trên trang.
+2026-06-21 17:08:53,468 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:55,278 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:55] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:55,797 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 2.93s -> 2.93s, speed 1.0x, shift 221ms, overflow 0ms (none)
+2026-06-21 17:08:55,852 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_029.wav (2.93s)
+2026-06-21 17:08:55,853 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [030/065] Mực chúng và ấn chúng vào giấy để tạo bản in.
+2026-06-21 17:08:56,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:58,265 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:58] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:08:58,411 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_029.wav (2.05s)
+2026-06-21 17:08:58,412 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [030/060] Và kiểu chữ không điều chế xuất hiện đồng đều hơn nhiều...
+2026-06-21 17:08:59,553 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:59] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:08:59,776 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:08:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:01,275 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:01] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:02,013 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 2.93s -> 2.682s, speed 1.085x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:09:02,046 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_030.wav (2.68s)
+2026-06-21 17:09:02,048 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [031/065] Đây là quá trình in chữ.
+2026-06-21 17:09:02,471 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:04,288 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:04] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:05,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:05,956 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 3.31s -> 2.538s, speed 1.298x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:09:06,103 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_030.wav (2.54s)
+2026-06-21 17:09:06,105 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [031/060] Việc điều chế một nét ngụ ý độ nghiêng hoặc trục đối vớ...
+2026-06-21 17:09:07,275 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:07] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:08,292 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_031.wav (1.75s)
+2026-06-21 17:09:08,294 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [032/065] Nó vẫn
+2026-06-21 17:09:08,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:10,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:10] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:11,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:13,070 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_031.wav (4.29s)
+2026-06-21 17:09:13,071 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [032/060] Trong nhiều kiểu chữ thư pháp hơn, trục này thường có g...
+2026-06-21 17:09:13,268 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:13] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:14,460 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:14,760 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_032.wav (1.13s)
+2026-06-21 17:09:14,761 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [033/065] là công nghệ chính để thiết lập và tái tạo kiểu từ phát...
+2026-06-21 17:09:16,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:16] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:17,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:19,258 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_032.wav (3.99s)
+2026-06-21 17:09:19,262 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [033/060] trong các kiểu chữ cơ học hơn, nó có xu hướng thẳng đứn...
+2026-06-21 17:09:19,266 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:19] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:20,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:22,280 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:22] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:23,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:25,272 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:25] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:26,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:27,935 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 7.43s -> 5.482s, speed 1.351x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:09:27,965 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_033.wav (5.48s)
+2026-06-21 17:09:27,967 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [034/065] Và thậm chí ngày nay, rất nhiều từ vựng chúng ta sử dụn...
+2026-06-21 17:09:28,267 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:28] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:29,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:31,266 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:31] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:32,060 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 3.35s -> 2.662s, speed 1.25x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:09:32,086 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_033.wav (2.66s)
+2026-06-21 17:09:32,088 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [034/060] Trong các kiểu chữ nhân văn, nét vẽ thường kết thúc bằn...
+2026-06-21 17:09:32,467 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:34,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:34] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:35,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:36,981 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_034.wav (4.39s)
+2026-06-21 17:09:36,985 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [035/065] tham chiếu đến công nghệ in chữ.
+2026-06-21 17:09:37,271 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:37] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:38,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:40,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:40] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:41,338 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_034.wav (3.73s)
+2026-06-21 17:09:41,340 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [035/060] dạng hình nêm nhỏ gọi là seraph Sự hiện diện hay vắng
+2026-06-21 17:09:41,467 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:43,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:43] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:44,280 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_035.wav (2.03s)
+2026-06-21 17:09:44,282 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [036/065] Trong những năm 1960 và 70, sắp chữ kim loại đã được th...
+2026-06-21 17:09:44,471 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:46,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:46] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:47,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:48,467 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_035.wav (3.81s)
+2026-06-21 17:09:48,470 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [036/060] mặt của serif chia tất cả các kiểu chữ thành các loại s...
+2026-06-21 17:09:49,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:49] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:50,467 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:52,305 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:52] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:53,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:55,261 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 5.65s -> 5.591s, speed 1.007x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:09:55,274 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:55] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:55,282 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_036.wav (5.59s)
+2026-06-21 17:09:55,284 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [037/065] Một phông chữ kiểu ảnh, giống như phông chữ này, về cơ ...
+2026-06-21 17:09:56,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:58,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:58] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:09:59,457 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:09:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:00,288 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.35s -> 3.982s, speed 1.087x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:10:00,325 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_036.wav (3.98s)
+2026-06-21 17:10:00,327 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [037/060] Sans từ tiếng Pháp, có nghĩa là không có.
+2026-06-21 17:10:01,293 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:01] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:02,469 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:04,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:04] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:05,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:05,593 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 4.77s -> 4.146s, speed 1.146x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:10:05,621 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_037.wav (4.15s)
+2026-06-21 17:10:05,623 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [038/065] cuộn phim gồm các dạng chữ cái được chiếu theo trình tự...
+2026-06-21 17:10:07,278 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:07] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:08,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:09,112 [WARNING ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 2.91s -> 1.996s, speed 1.45x, shift 0ms, overflow 496ms (ffmpeg)
+2026-06-21 17:10:09,118 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_037.wav (2.0s)
+2026-06-21 17:10:09,120 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [038/060] Và hai phong cách này có kết cấu khá khác nhau trên tra...
+2026-06-21 17:10:10,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:10] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:11,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:13,270 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:13] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:13,721 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_038.wav (3.65s)
+2026-06-21 17:10:13,725 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [039/065] Đây là Bookman Medium.
+2026-06-21 17:10:14,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:16,280 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:16] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:17,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:17,773 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 3.43s -> 3.43s, speed 1.0x, shift 696ms, overflow 0ms (none)
+2026-06-21 17:10:17,782 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_038.wav (3.43s)
+2026-06-21 17:10:17,783 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [039/060] Một số nhà thiết kế cho rằng serif làm cho chữ dễ đọc h...
+2026-06-21 17:10:19,301 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:19] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:20,383 [WARNING ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 1.95s -> 1.333s, speed 1.45x, shift 0ms, overflow 53ms (ffmpeg)
+2026-06-21 17:10:20,412 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_039.wav (1.33s)
+2026-06-21 17:10:20,414 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [040/065] Ngày nay, phông chữ loại là tệp.otf hoặc.ttf được lưu t...
+2026-06-21 17:10:20,516 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:22,284 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:22] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:23,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:25,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:25] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:25,945 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_039.wav (4.59s)
+2026-06-21 17:10:25,946 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [040/060] đường tưởng tượng mà chữ nằm trên đó và điều đó hướng m...
+2026-06-21 17:10:26,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:28,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:28] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:29,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:31,270 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:31] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:32,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:32,467 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_040.wav (5.91s)
+2026-06-21 17:10:32,469 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [041/065] Các tệp này chứa thông tin vectơ mô tả hình dạng của cá...
+2026-06-21 17:10:34,269 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:34] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:35,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:37,275 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:37] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:37,943 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_040.wav (4.93s)
+2026-06-21 17:10:37,945 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [041/060] Và vì lý do này, các khuôn mặt kiểu serif thường được c...
+2026-06-21 17:10:38,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:40,284 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:40] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:41,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:42,544 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_041.wav (3.93s)
+2026-06-21 17:10:42,546 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [042/065] và cũng có thông tin về không gian giữa các kết hợp chữ...
+2026-06-21 17:10:43,282 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:43] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:44,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:46,267 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:46] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:47,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:47,506 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.31s -> 3.433s, speed 1.249x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:10:47,541 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_041.wav (3.43s)
+2026-06-21 17:10:47,544 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [042/060] thích hợp hơn cho các nội dung văn bản dài.
+2026-06-21 17:10:49,271 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:49] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:50,470 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:51,501 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_042.wav (3.61s)
+2026-06-21 17:10:51,503 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [043/065] Vì vậy, phông chữ là biểu hiện vật lý của kiểu, cho dù ...
+2026-06-21 17:10:52,280 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:52] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:53,458 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:55,011 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 2.61s -> 1.984s, speed 1.305x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:10:55,047 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_042.wav (1.98s)
+2026-06-21 17:10:55,050 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [043/060] Bên cạnh phẩm chất của nét vẽ,
+2026-06-21 17:10:55,268 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:55] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:56,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:58,281 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:58] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:10:59,456 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:10:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:00,715 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_043.wav (5.11s)
+2026-06-21 17:11:00,717 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [044/065] Trái ngược với phông chữ, kiểu
+2026-06-21 17:11:01,263 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:01] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:02,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:03,469 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 2.19s -> 1.606s, speed 1.352x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:11:03,476 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_043.wav (1.61s)
+2026-06-21 17:11:03,478 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [044/060] diện mạo tổng thể của một kiểu chữ cũng được xác định b...
+2026-06-21 17:11:04,278 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:04] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:05,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:06,345 [WARNING ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 2.35s -> 1.609s, speed 1.45x, shift 0ms, overflow 204ms (ffmpeg)
+2026-06-21 17:11:06,380 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_044.wav (1.61s)
+2026-06-21 17:11:06,382 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [045/065] chữ mô tả thiết kế trực quan của một tập hợp các dạng c...
+2026-06-21 17:11:07,287 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:07] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:08,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:10,282 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:10] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:10,903 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 3.93s -> 3.849s, speed 1.016x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:11:10,937 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_044.wav (3.85s)
+2026-06-21 17:11:10,939 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [045/060] Một số kiểu chữ có dạng chữ cô đọng hẹp và cao,
+2026-06-21 17:11:11,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:13,269 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:13] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:14,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:15,443 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 4.03s -> 4.03s, speed 1.0x, shift 404ms, overflow 0ms (none)
+2026-06-21 17:11:15,453 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_045.wav (4.03s)
+2026-06-21 17:11:15,455 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [046/065] Phông chữ là những dự án thiết kế lớn.
+2026-06-21 17:11:16,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:16] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:17,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:19,218 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_045.wav (3.27s)
+2026-06-21 17:11:19,222 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [046/060] trong khi những kiểu chữ khác có dạng squat và rộng mở ...
+2026-06-21 17:11:19,281 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:19] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:20,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:22,134 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_046.wav (2.33s)
+2026-06-21 17:11:22,135 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [047/065] Để tạo ra một kiểu chữ hiện đại đầy đủ chức năng, một n...
+2026-06-21 17:11:22,274 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:22] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:23,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:25,274 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:25] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:26,012 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 3.27s -> 2.912s, speed 1.116x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:11:26,020 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_046.wav (2.91s)
+2026-06-21 17:11:26,021 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [047/060] Kiểu cô đặc quy mô nhỏ ở bên trái trông có khối và
+2026-06-21 17:11:26,460 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:28,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:28] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:29,456 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:30,681 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_047.wav (4.25s)
+2026-06-21 17:11:30,684 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [048/065] tạo ra hàng trăm và hàng nghìn bản vẽ riêng lẻ được xem...
+2026-06-21 17:11:31,275 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:31] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:32,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:34,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:34] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:35,312 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.21s -> 3.581s, speed 1.169x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:11:35,319 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_047.wav (3.58s)
+2026-06-21 17:11:35,321 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [048/060] dày đặc, kiểu mở rộng trông hơi thoáng mát.
+2026-06-21 17:11:35,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:37,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:37] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:38,468 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:40,269 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:40] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:40,554 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 4.65s -> 3.706s, speed 1.25x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:11:40,562 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_048.wav (3.71s)
+2026-06-21 17:11:40,563 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [049/065] Tối thiểu, kiểu chữ ngày nay bao gồm chữ hoa, chữ thườn...
+2026-06-21 17:11:41,467 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:43,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:43] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:43,703 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_048.wav (2.67s)
+2026-06-21 17:11:43,705 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [049/060] Một tỷ lệ quan trọng khác là những gì có thể được mô tả...
+2026-06-21 17:11:44,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:46,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:46] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:47,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:48,279 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_049.wav (4.23s)
+2026-06-21 17:11:48,283 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [050/065] số gọi là số, thường theo một số kiểu khác nhau, phân s...
+2026-06-21 17:11:49,283 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:49] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:50,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:52,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:52] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:53,280 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.19s -> 3.84s, speed 1.085x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:11:53,313 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_049.wav (3.84s)
+2026-06-21 17:11:53,315 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [050/060] mối quan hệ kích thước giữa chữ thường và chữ hoa.
+2026-06-21 17:11:53,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:55,272 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:55] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:56,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:58,284 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:58] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:11:58,498 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_050.wav (4.79s)
+2026-06-21 17:11:58,499 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [051/065] toán học, dấu câu và
+2026-06-21 17:11:59,473 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:11:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:01,286 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:01] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:02,028 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_050.wav (2.91s)
+2026-06-21 17:12:02,032 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [051/060] Và điều này được gọi là chiều cao x của kiểu chữ.
+2026-06-21 17:12:02,469 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:04,265 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:04] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:04,796 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_051.wav (2.29s)
+2026-06-21 17:12:04,799 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [052/065] ký tự đặc biệt, ký tự có dấu trọng âm trong cả chữ hoa ...
+2026-06-21 17:12:05,456 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:07,271 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:07] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:08,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:08,680 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 3.25s -> 3.179s, speed 1.016x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:12:08,705 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_051.wav (3.18s)
+2026-06-21 17:12:08,707 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [052/060] Chiều cao x là đường tưởng tượng xác định chiều cao
+2026-06-21 17:12:10,267 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:10] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:11,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:13,278 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:13] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:13,696 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_052.wav (4.41s)
+2026-06-21 17:12:13,700 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [053/065] Và các chữ cái, sự kết hợp được vẽ đặc biệt của hai hoặ...
+2026-06-21 17:12:14,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:16,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:16] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:17,262 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_052.wav (2.97s)
+2026-06-21 17:12:17,266 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [053/060] của nhiều chữ cái viết thường.
+2026-06-21 17:12:17,479 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:19,271 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:19] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:20,470 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:22,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:22] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:22,886 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 4.91s -> 3.579s, speed 1.368x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:12:22,922 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_053.wav (3.58s)
+2026-06-21 17:12:22,946 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [054/065] Tất cả các ký tự này phải được vẽ riêng theo cả hai kiể...
+2026-06-21 17:12:23,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:25,280 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:25] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:25,508 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 2.03s -> 1.423s, speed 1.41x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:12:25,529 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_053.wav (1.42s)
+2026-06-21 17:12:25,531 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [054/060] Các kiểu chữ có chiều cao x lớn với chữ thường lớn hơn ...
+2026-06-21 17:12:26,476 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:28,269 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:28] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:29,467 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:30,737 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 4.73s -> 3.992s, speed 1.18x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:12:30,744 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_054.wav (3.99s)
+2026-06-21 17:12:30,746 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [055/065] nghiêng.
+2026-06-21 17:12:31,293 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:31] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:32,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:34,281 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:34] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:35,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:36,335 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 5.03s -> 4.461s, speed 1.123x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:12:36,362 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_054.wav (4.46s)
+2026-06-21 17:12:36,364 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [055/060] chữ này, trông lớn hơn và đồng đều hơn trên trang.
+2026-06-21 17:12:37,274 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:37] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:37,894 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_055.wav (1.17s)
+2026-06-21 17:12:37,896 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [056/065] Và cả hai phong cách này phải được vẽ theo ít nhất ba t...
+2026-06-21 17:12:38,472 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:40,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:40] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:41,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:41,913 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_055.wav (3.49s)
+2026-06-21 17:12:41,914 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [056/060] Các kiểu chữ có chiều cao x nhỏ với các chữ cái viết th...
+2026-06-21 17:12:43,268 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:43] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:44,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:46,077 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_056.wav (3.61s)
+2026-06-21 17:12:46,078 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [057/065] Các mức độ táo bạo khác nhau.
+2026-06-21 17:12:46,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:46] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:47,467 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:49,282 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:49] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:50,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:51,623 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 4.87s -> 4.057s, speed 1.195x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:12:51,646 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_056.wav (4.06s)
+2026-06-21 17:12:51,648 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [057/060] trông nhỏ hơn và tinh tế hơn.
+2026-06-21 17:12:52,314 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:52] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:53,468 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:54,007 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_057.wav (1.93s)
+2026-06-21 17:12:54,010 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [058/065] Vì vậy, khuôn mặt kiểu là công việc thiết kế tốn thời g...
+2026-06-21 17:12:55,270 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:55] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:56,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:56,787 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 2.19s -> 1.729s, speed 1.254x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:12:56,813 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_057.wav (1.73s)
+2026-06-21 17:12:56,815 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [058/060] Kiểu chữ với chiều cao x lớn nằm ở bên trái trong ví dụ...
+2026-06-21 17:12:58,284 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:58] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:12:59,484 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:12:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:01,278 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:01] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:02,068 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 4.79s -> 3.753s, speed 1.271x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:13:02,076 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_058.wav (3.75s)
+2026-06-21 17:13:02,078 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [059/065] Và giống như các tác phẩm thiết kế khác, chúng được bảo...
+2026-06-21 17:13:02,485 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:04,285 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:04] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:05,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:06,204 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 3.57s -> 3.242s, speed 1.095x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:13:06,234 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_058.wav (3.24s)
+2026-06-21 17:13:06,236 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [059/060] Tổng hợp lại, tất cả những phẩm chất này về tỷ lệ và né...
+2026-06-21 17:13:07,282 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:07] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:08,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:10,278 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:10] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:11,163 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_059.wav (4.51s)
+2026-06-21 17:13:11,167 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [060/065] Để sử dụng khuôn mặt kiểu trong tác phẩm thiết kế,
+2026-06-21 17:13:11,480 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:13,272 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:13] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:14,457 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:15,680 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 3.89s -> 3.671s, speed 1.054x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:13:15,720 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_059.wav (3.67s)
+2026-06-21 17:13:15,722 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] [060/060] là những gì thực sự mang lại cho một kiểu chữ một diện ...
+2026-06-21 17:13:16,283 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:16] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:17,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:18,798 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_060.wav (2.69s)
+2026-06-21 17:13:18,801 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [061/065] bạn cần phải có giấy phép để làm như vậy.
+2026-06-21 17:13:19,321 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:19] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:20,468 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:22,285 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:22] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:23,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:24,714 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 5.13s -> 4.851s, speed 1.053x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:13:24,738 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] OK 03_01_stroke-and-proportion.vi_060.wav (4.85s)
+2026-06-21 17:13:25,174 [INFO    ] audio_merger: Merged 60 sentence WAV files into G:\Art courses\2. Graphic Design Specialization\2. Introduction to Typography\01_week-1-talking-type\03_describing-and-measuring-type\tts_output\03_01_stroke-and-proportion.vi_full.wav
+2026-06-21 17:13:25,240 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Ghep full audio: 03_01_stroke-and-proportion.vi_full.wav (236.34s)
+2026-06-21 17:13:25,241 [WARNING ] __main__: [03_01_stroke-and-proportion.vi.srt] Auto-fit 41 cau, max speed 1.45x, shift 6 cau (max 2728ms), overflow 9 cau (max 2542ms).
+2026-06-21 17:13:25,241 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Da xoa 60 WAV cau nho.
+2026-06-21 17:13:25,243 [INFO    ] __main__: [03_01_stroke-and-proportion.vi.srt] Xong: done
+2026-06-21 17:13:25,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:25] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:25,724 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:25] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:13:26,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:27,701 [WARNING ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 2.37s -> 1.619s, speed 1.45x, shift 0ms, overflow 149ms (ffmpeg)
+2026-06-21 17:13:27,720 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_061.wav (1.62s)
+2026-06-21 17:13:27,722 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [062/065] Các kiểu chữ đi kèm với hệ điều hành của chúng tôi hoặc
+2026-06-21 17:13:28,331 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:28] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:29,467 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:31,297 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:31] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:31,551 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 3.11s -> 2.86s, speed 1.08x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:13:31,570 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_062.wav (2.86s)
+2026-06-21 17:13:31,571 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [063/065] phần mềm khác đã được cấp phép cho chúng tôi bởi công t...
+2026-06-21 17:13:32,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:34,284 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:34] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:35,460 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:35,877 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_063.wav (3.47s)
+2026-06-21 17:13:35,880 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [064/065] Nhưng hầu hết các kiểu chữ chất lượng cao khác phải đượ...
+2026-06-21 17:13:37,270 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:37] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:38,487 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:40,275 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:40] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:40,308 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 3.75s -> 3.412s, speed 1.093x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:13:40,338 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_064.wav (3.41s)
+2026-06-21 17:13:40,340 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] [065/065] tải xuống từ nhà thiết kế hoặc nhà phân phối của họ để ...
+2026-06-21 17:13:41,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:43,281 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:43] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:44,467 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:45,545 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 4.33s -> 3.465s, speed 1.244x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:13:45,573 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] OK 02_01_font-versus-typeface.vi_065.wav (3.46s)
+2026-06-21 17:13:45,951 [INFO    ] audio_merger: Merged 65 sentence WAV files into G:\Art courses\2. Graphic Design Specialization\2. Introduction to Typography\01_week-1-talking-type\02_what-is-type\tts_output\02_01_font-versus-typeface.vi_full.wav
+2026-06-21 17:13:45,982 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Ghep full audio: 02_01_font-versus-typeface.vi_full.wav (272.48s)
+2026-06-21 17:13:45,982 [WARNING ] __main__: [02_01_font-versus-typeface.vi.srt] Auto-fit 33 cau, max speed 1.45x, shift 6 cau (max 2226ms), overflow 11 cau (max 2026ms).
+2026-06-21 17:13:45,983 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Da xoa 65 WAV cau nho.
+2026-06-21 17:13:45,983 [INFO    ] __main__: [02_01_font-versus-typeface.vi.srt] Xong: done
+2026-06-21 17:13:46,240 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] File 6/132: dang xu ly 2. Introduction to Typography\02_week-2-typefaces-and-their-stories\01_from-humanism-to-rationalism\01_02_typefaces-and-their-stories.vi.srt
+2026-06-21 17:13:46,241 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] File 13/132: dang xu ly 2. Introduction to Typography\02_week-2-typefaces-and-their-stories\04_how-peer-review-works\04_02_why-peer-review.vi.srt
+2026-06-21 17:13:46,248 [INFO    ] srt_processor: [PY][04_02_why-peer-review.vi.srt] 29 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:13:46,249 [INFO    ] srt_processor: [PY][01_02_typefaces-and-their-stories.vi.srt] 33 câu, skip 1 nhạc, 0 trống | utf-8-sig
+2026-06-21 17:13:46,250 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] 29 cau, bo qua 1 music marker
+2026-06-21 17:13:46,250 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] 33 cau, bo qua 1 music marker
+2026-06-21 17:13:46,252 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [001/029] Tại sao đánh giá ngang hàng lại quan trọng đối với một ...
+2026-06-21 17:13:46,254 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [001/033] Trong bài giảng cuối cùng,
+2026-06-21 17:13:46,266 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:46] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:46,673 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:46] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:13:47,502 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:49,281 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:49] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:50,471 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:51,014 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_001.wav (3.87s)
+2026-06-21 17:13:51,019 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [002/029] Thiết kế hiếm khi là một thực hành đơn độc.
+2026-06-21 17:13:52,283 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:52] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:53,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:53,499 [WARNING ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 1.67s -> 1.14s, speed 1.45x, shift 0ms, overflow 47ms (ffmpeg)
+2026-06-21 17:13:53,519 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_001.wav (1.14s)
+2026-06-21 17:13:53,521 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [002/033] chúng tôi đã xem xét các cân nhắc thực dụng liên quan đ...
+2026-06-21 17:13:55,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:55] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:56,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:56,589 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_002.wav (2.59s)
+2026-06-21 17:13:56,591 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [003/029] Là một nhà thiết kế, bạn có thể đang làm việc với khách...
+2026-06-21 17:13:58,272 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:58] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:13:59,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:13:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:01,253 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 3.97s -> 3.703s, speed 1.067x, shift 247ms, overflow 0ms (ffmpeg)
+2026-06-21 17:14:01,272 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_002.wav (3.7s)
+2026-06-21 17:14:01,274 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [003/033] Nhưng sự phù hợp của một kiểu chữ cho một mục đích sử d...
+2026-06-21 17:14:01,285 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:01] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:02,468 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:04,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:04] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:05,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:06,223 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Auto-fit 4.39s -> 3.145s, speed 1.39x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:14:06,254 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_003.wav (3.15s)
+2026-06-21 17:14:06,256 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [004/029] có một ông chủ mà bạn cần báo cáo.
+2026-06-21 17:14:07,278 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:07] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:08,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:10,280 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:10] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:11,355 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 4.55s -> 4.477s, speed 1.012x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:14:11,386 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_003.wav (4.48s)
+2026-06-21 17:14:11,388 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [004/033] đặc điểm chức năng của nó, mà còn bởi ý nghĩa hàm ý của...
+2026-06-21 17:14:11,473 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:13,266 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:13] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:14,359 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Auto-fit 2.43s -> 2.046s, speed 1.177x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:14:14,380 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_004.wav (2.05s)
+2026-06-21 17:14:14,382 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [005/029] Bạn cũng có thể là một phần của nhóm thiết kế hoặc thậm...
+2026-06-21 17:14:14,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:16,280 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:16] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:17,468 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:18,636 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 3.85s -> 3.455s, speed 1.109x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:14:18,658 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_004.wav (3.45s)
+2026-06-21 17:14:18,660 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [005/033] Không có kiểu chữ nào là một trình phát nội dung trung ...
+2026-06-21 17:14:19,315 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:19] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:20,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:22,282 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:22] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:23,458 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:24,010 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_005.wav (4.63s)
+2026-06-21 17:14:24,013 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [006/029] Bạn có thể được yêu cầu trình bày một dự án cho các bên...
+2026-06-21 17:14:25,286 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:25] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:26,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:27,782 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_005.wav (3.21s)
+2026-06-21 17:14:27,783 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [006/033] Tất cả các kiểu chữ đều mang các liên kết, cho dù rõ rà...
+2026-06-21 17:14:28,324 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:28] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:29,478 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:31,281 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:31] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:32,469 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:33,239 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Auto-fit 4.53s -> 4.395s, speed 1.026x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:14:33,271 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_006.wav (4.4s)
+2026-06-21 17:14:33,274 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [007/029] giới thiệu dịch vụ của bạn cho một khách hàng mới.
+2026-06-21 17:14:34,282 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:34] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:35,493 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:37,283 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:37] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:37,920 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_006.wav (4.29s)
+2026-06-21 17:14:37,923 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [007/033] Các kiểu chữ kể những câu chuyện, và những câu chuyện đ...
+2026-06-21 17:14:38,467 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:40,286 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:40] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:41,391 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Auto-fit 2.75s -> 2.356s, speed 1.159x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:14:41,413 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_007.wav (2.36s)
+2026-06-21 17:14:41,415 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [008/029] Cuối cùng, thiết kế của bạn cần phải độc lập.
+2026-06-21 17:14:41,469 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:43,288 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:43] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:44,469 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:46,283 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:46] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:46,710 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_007.wav (4.65s)
+2026-06-21 17:14:46,714 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [008/033] Lấy ví dụ kiểu chữ, Fette Fraktur.
+2026-06-21 17:14:47,469 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:49,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:49] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:50,199 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_008.wav (2.87s)
+2026-06-21 17:14:50,201 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [009/029] Nhưng trong quá trình thiết kế, bạn nên thử nghiệm ý tư...
+2026-06-21 17:14:50,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:52,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:52] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:53,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:53,870 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_008.wav (3.17s)
+2026-06-21 17:14:53,873 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [009/033] Nó được thiết kế bởi một người Đức vào thế kỷ 19 để tha...
+2026-06-21 17:14:55,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:55] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:56,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:58,271 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:58] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:14:58,617 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_009.wav (4.19s)
+2026-06-21 17:14:58,620 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [010/029] khán giả, nhận phản hồi và phát triển thiết kế của bạn ...
+2026-06-21 17:14:59,469 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:14:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:01,272 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:01] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:02,460 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:04,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:04] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:04,595 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 4.97s -> 4.272s, speed 1.159x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:15:04,654 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_009.wav (4.27s)
+2026-06-21 17:15:04,657 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [010/033] từ thời Phục hưng.
+2026-06-21 17:15:05,470 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:07,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:07] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:08,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:09,193 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_010.wav (4.07s)
+2026-06-21 17:15:09,198 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [011/029] Thiết kế rất gắn liền với giao tiếp và để trở thành một
+2026-06-21 17:15:10,257 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:10] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:11,458 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:11,768 [WARNING ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 1.99s -> 1.364s, speed 1.45x, shift 0ms, overflow 95ms (ffmpeg)
+2026-06-21 17:15:11,797 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_010.wav (1.36s)
+2026-06-21 17:15:11,799 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [011/033] Nhưng vào thế kỷ 20, nó trở nên gắn liền với chủ nghĩa ...
+2026-06-21 17:15:13,282 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:13] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:14,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:15,501 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_011.wav (3.29s)
+2026-06-21 17:15:15,504 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [012/029] nhà thiết kế thành công, bạn cần có khả năng nói về côn...
+2026-06-21 17:15:16,297 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:16] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:17,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:19,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:19] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:20,337 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 4.11s -> 3.537s, speed 1.157x, shift 295ms, overflow 0ms (ffmpeg)
+2026-06-21 17:15:20,357 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_011.wav (3.54s)
+2026-06-21 17:15:20,359 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [012/033] Và sau chiến tranh, nó ngừng được sử dụng vì lý do này.
+2026-06-21 17:15:20,480 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:22,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:22] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:23,469 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:25,272 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:25] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:26,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:26,723 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Auto-fit 5.81s -> 4.595s, speed 1.26x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:15:26,753 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_012.wav (4.59s)
+2026-06-21 17:15:26,755 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [013/029] thấy rằng bạn hiểu nó hoạt động như thế nào.
+2026-06-21 17:15:28,281 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:28] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:29,469 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:30,859 [WARNING ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 3.61s -> 2.475s, speed 1.45x, shift 0ms, overflow 15ms (ffmpeg)
+2026-06-21 17:15:30,889 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_012.wav (2.48s)
+2026-06-21 17:15:30,892 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [013/033] Cho đến khi nó được chọn lại bởi các
+2026-06-21 17:15:31,288 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:31] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:32,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:34,141 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_013.wav (2.53s)
+2026-06-21 17:15:34,144 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [014/029] Trong các tình huống khác nhau Có thể cần phải giải thí...
+2026-06-21 17:15:34,275 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:34] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:35,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:37,035 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_013.wav (2.37s)
+2026-06-21 17:15:37,038 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [014/033] phong cách nghệ sĩ đường phố Urban ở Los Angeles vào nh...
+2026-06-21 17:15:37,299 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:37] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:38,468 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:40,265 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:40] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:41,471 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:41,850 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_014.wav (4.11s)
+2026-06-21 17:15:41,853 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [015/029] việc của người khác một cách rõ ràng và mang tính xây d...
+2026-06-21 17:15:43,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:43] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:44,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:46,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:46] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:46,711 [WARNING ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 4.21s -> 2.893s, speed 1.45x, shift 0ms, overflow 833ms (ffmpeg)
+2026-06-21 17:15:46,748 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_014.wav (2.89s)
+2026-06-21 17:15:46,750 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [015/033] Hoặc lấy kiểu chữ, Neuland, được thiết kế bởi một người...
+2026-06-21 17:15:47,471 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:49,272 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:49] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:50,300 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_015.wav (3.11s)
+2026-06-21 17:15:50,302 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [016/029] Vì vậy, trong khóa học này, bạn sẽ tham gia đánh giá ng...
+2026-06-21 17:15:50,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:52,281 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:52] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:53,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:55,283 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:55] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:56,468 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:56,821 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 5.49s -> 4.613s, speed 1.186x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:15:56,846 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_015.wav (4.61s)
+2026-06-21 17:15:56,847 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [016/033] Noyland được dự định để phản ánh những ý tưởng của phon...
+2026-06-21 17:15:58,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:58] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:15:59,457 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:15:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:01,290 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:01] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:02,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:02,702 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Auto-fit 5.13s -> 4.825s, speed 1.059x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:16:02,723 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_016.wav (4.83s)
+2026-06-21 17:16:02,725 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [017/029] đồng nghiệp cũng như nhận phản hồi về công việc của chí...
+2026-06-21 17:16:04,279 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:04] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:05,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:07,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:07] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:08,384 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_016.wav (5.15s)
+2026-06-21 17:16:08,386 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [017/033] nó đã được liên kết cực kỳ khó khăn với những mô tả khu...
+2026-06-21 17:16:08,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:10,280 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:10] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:11,468 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:12,489 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Auto-fit 3.35s -> 2.78s, speed 1.198x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:16:12,510 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_017.wav (2.78s)
+2026-06-21 17:16:12,513 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [018/029] Nếu bạn nghiêm túc làm việc như một nhà thiết kế hoặc
+2026-06-21 17:16:13,283 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:13] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:14,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:16,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:16] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:16,905 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_017.wav (3.93s)
+2026-06-21 17:16:16,908 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [018/033] cái gọi là thẩm mỹ nguyên thủy của người châu Phi và ng...
+2026-06-21 17:16:17,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:19,278 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:19] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:20,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:20,600 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_018.wav (3.01s)
+2026-06-21 17:16:20,603 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [019/029] cải thiện kỹ năng thiết kế của mình, hãy xem đánh giá n...
+2026-06-21 17:16:22,283 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:22] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:23,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:25,274 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:25] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:25,868 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 4.39s -> 3.931s, speed 1.111x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:16:25,877 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_018.wav (3.93s)
+2026-06-21 17:16:25,879 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [019/033] Hoặc Helvetica, một kiểu chữ được thiết kế vào những nă...
+2026-06-21 17:16:26,469 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:28,282 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:28] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:29,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:31,284 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:31] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:31,632 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Auto-fit 5.03s -> 4.973s, speed 1.007x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:16:31,667 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_019.wav (4.97s)
+2026-06-21 17:16:31,669 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [020/029] Trong đánh giá ngang hàng, bạn sẽ được yêu cầu quan sát...
+2026-06-21 17:16:32,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:34,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:34] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:35,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:37,284 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:37] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:38,039 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 5.67s -> 4.606s, speed 1.227x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:16:38,104 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_019.wav (4.61s)
+2026-06-21 17:16:38,106 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [020/033] hoàn toàn trung lập, nhưng trớ trêu thay đã trở thành b...
+2026-06-21 17:16:38,513 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:40,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:40] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:41,470 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:42,991 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Auto-fit 4.27s -> 3.064s, speed 1.385x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:16:43,057 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_020.wav (3.06s)
+2026-06-21 17:16:43,059 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [021/029] ẫm cởi mở về những gì đang hoạt động và không hoạt động...
+2026-06-21 17:16:43,285 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:43] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:44,470 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:46,283 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:46] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:47,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:48,447 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_020.wav (4.79s)
+2026-06-21 17:16:48,449 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [021/033] văn hóa doanh nghiệp Mỹ và là điểm nóng cho các cuộc tr...
+2026-06-21 17:16:49,268 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:49] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:50,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:51,877 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_021.wav (2.81s)
+2026-06-21 17:16:51,881 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [022/029] trong bài gửi thiết kế đồ họa của đồng nghiệp.
+2026-06-21 17:16:52,286 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:52] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:53,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:55,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:55] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:56,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:56,823 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_021.wav (4.27s)
+2026-06-21 17:16:56,825 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [022/033] Là những nhà đánh máy, công việc của chúng tôi là nhận ...
+2026-06-21 17:16:58,286 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:58] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:16:59,479 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:16:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:00,350 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_022.wav (2.89s)
+2026-06-21 17:17:00,354 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [023/029] Mục tiêu của bài tập này là giúp các nhà thiết kế đồng ...
+2026-06-21 17:17:01,283 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:01] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:02,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:04,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:04] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:04,763 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 3.83s -> 3.195s, speed 1.193x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:17:04,785 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_022.wav (3.19s)
+2026-06-21 17:17:04,787 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [023/033] có thể tận dụng một cách nhạy cảm những câu chuyện này ...
+2026-06-21 17:17:05,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:07,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:07] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:08,470 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:09,411 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_023.wav (4.11s)
+2026-06-21 17:17:09,414 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [024/029] công việc của họ về phía trước và để bạn lần lượt nhận ...
+2026-06-21 17:17:10,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:10] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:11,470 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:13,287 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:13] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:14,470 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:15,672 [WARNING ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 5.43s -> 3.729s, speed 1.45x, shift 0ms, overflow 219ms (ffmpeg)
+2026-06-21 17:17:15,693 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_023.wav (3.73s)
+2026-06-21 17:17:15,694 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [024/033] sử dụng kiểu chữ để nâng cao ý nghĩa sắc thái của chúng...
+2026-06-21 17:17:16,297 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:16] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:17,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:19,278 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:19] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:20,467 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:20,530 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Auto-fit 4.15s -> 3.949s, speed 1.046x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:17:20,596 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_024.wav (3.95s)
+2026-06-21 17:17:20,599 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [025/029] Ngoài ra, bạn có thể thực hành một từ vựng và thảo luận
+2026-06-21 17:17:22,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:22] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:23,469 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:25,271 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:25] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:25,973 [WARNING ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 4.75s -> 3.26s, speed 1.45x, shift 419ms, overflow 419ms (ffmpeg)
+2026-06-21 17:17:26,007 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_024.wav (3.26s)
+2026-06-21 17:17:26,009 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [025/033] Để thực sự thành thạo ý nghĩa kiểu chữ cần có thời gian...
+2026-06-21 17:17:26,458 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:28,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:28] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:29,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:30,422 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_025.wav (3.79s)
+2026-06-21 17:17:30,424 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [026/029] xung quanh việc tạo ra thiết kế đồ họa,
+2026-06-21 17:17:31,272 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:31] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:32,456 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:34,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:34] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:35,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:36,032 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 5.07s -> 4.889s, speed 1.033x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:17:36,068 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_025.wav (4.89s)
+2026-06-21 17:17:36,070 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [026/033] nơi tốt nhất để bắt đầu là nhìn vào lịch sử của kiểu ch...
+2026-06-21 17:17:37,273 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:37] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:38,470 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:38,926 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_026.wav (2.43s)
+2026-06-21 17:17:38,930 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [027/029] tất cả những điều này sẽ giúp bạn với con đường tương l...
+2026-06-21 17:17:40,262 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:40] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:41,464 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:43,050 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 3.37s -> 2.772s, speed 1.208x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:17:43,080 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_026.wav (2.77s)
+2026-06-21 17:17:43,082 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [027/033] Type đã xuất hiện từ những năm 1450,
+2026-06-21 17:17:43,277 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:43] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:44,465 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:46,263 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:46] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:47,461 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:48,567 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Auto-fit 4.67s -> 4.2s, speed 1.107x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:17:48,597 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_027.wav (4.2s)
+2026-06-21 17:17:48,600 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [028/029] Video tiếp theo sẽ cung cấp cho bạn một số mẹo cụ thể đ...
+2026-06-21 17:17:49,291 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:49] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:50,460 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:52,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:52] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:52,995 [WARNING ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 3.59s -> 2.465s, speed 1.45x, shift 0ms, overflow 715ms (ffmpeg)
+2026-06-21 17:17:53,025 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_027.wav (2.46s)
+2026-06-21 17:17:53,027 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [028/033] và có lịch sử lâu hơn nhiều so với những gì chúng ta có...
+2026-06-21 17:17:53,479 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:55,282 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:55] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:56,462 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:57,157 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Auto-fit 3.53s -> 2.873s, speed 1.222x, shift 0ms, overflow 0ms (ffmpeg)
+2026-06-21 17:17:57,187 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_028.wav (2.87s)
+2026-06-21 17:17:57,189 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] [029/029] hoàn thành đánh giá ngang hàng trong chuyên ngành.
+2026-06-21 17:17:58,275 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:58] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:17:59,460 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:17:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:01,282 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:01] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:02,068 [WARNING ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 4.37s -> 3.005s, speed 1.45x, shift 915ms, overflow 681ms (ffmpeg)
+2026-06-21 17:18:02,102 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_028.wav (3.0s)
+2026-06-21 17:18:02,104 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [029/033] Vì vậy, trong đơn vị này,
+2026-06-21 17:18:02,490 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:02] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:04,283 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:04] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:05,206 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] OK 04_02_why-peer-review.vi_029.wav (2.55s)
+2026-06-21 17:18:05,401 [INFO    ] audio_merger: Merged 29 sentence WAV files into G:\Art courses\2. Graphic Design Specialization\2. Introduction to Typography\02_week-2-typefaces-and-their-stories\04_how-peer-review-works\tts_output\04_02_why-peer-review.vi_full.wav
+2026-06-21 17:18:05,421 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Ghep full audio: 04_02_why-peer-review.vi_full.wav (115.06s)
+2026-06-21 17:18:05,422 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Auto-fit 12 cau, max speed 1.39x, shift 0 cau (max 0ms), overflow 0 cau (max 0ms).
+2026-06-21 17:18:05,423 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Da xoa 29 WAV cau nho.
+2026-06-21 17:18:05,423 [INFO    ] __main__: [04_02_why-peer-review.vi.srt] Xong: done
+2026-06-21 17:18:05,470 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:05] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:06,274 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:06] "POST /api/estimate HTTP/1.1" 200 -
+2026-06-21 17:18:06,994 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:06] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:08,390 [WARNING ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 2.53s -> 1.731s, speed 1.45x, shift 0ms, overflow 1101ms (ffmpeg)
+2026-06-21 17:18:08,399 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_029.wav (1.73s)
+2026-06-21 17:18:08,400 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [030/033] chúng ta sẽ tập trung vào sáu nghiên cứu điển hình ngắn...
+2026-06-21 17:18:08,761 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:08] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:09,970 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:09] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:11,771 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:11] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:12,959 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:12] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:13,531 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 4.07s -> 3.047s, speed 1.331x, shift 1301ms, overflow 0ms (ffmpeg)
+2026-06-21 17:18:13,560 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_030.wav (3.05s)
+2026-06-21 17:18:13,562 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [031/033] Thông qua các nghiên cứu điển hình này, bạn sẽ có được ...
+2026-06-21 17:18:14,771 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:14] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:15,971 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:15] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:17,783 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:17] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:18,971 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:18] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:20,786 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:20] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:21,432 [WARNING ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 6.85s -> 4.707s, speed 1.45x, shift 0ms, overflow 277ms (ffmpeg)
+2026-06-21 17:18:21,464 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_031.wav (4.71s)
+2026-06-21 17:18:21,466 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [032/033] cảm nhận về cách các kiểu chữ đã được định hình bởi
+2026-06-21 17:18:21,975 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:21] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:23,786 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:23] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:24,971 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:24] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:25,823 [WARNING ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 3.41s -> 2.342s, speed 1.45x, shift 477ms, overflow 299ms (ffmpeg)
+2026-06-21 17:18:25,853 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_032.wav (2.34s)
+2026-06-21 17:18:25,854 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] [033/033] và đã trở thành biểu hiện của các ý tưởng văn hóa khác ...
+2026-06-21 17:18:26,784 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:26] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:27,957 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:27] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:29,786 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:29] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:29,993 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 3.45s -> 2.856s, speed 1.202x, shift 499ms, overflow 0ms (ffmpeg)
+2026-06-21 17:18:30,012 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] OK 01_02_typefaces-and-their-stories.vi_033.wav (2.86s)
+2026-06-21 17:18:30,368 [INFO    ] audio_merger: Merged 33 sentence WAV files into G:\Art courses\2. Graphic Design Specialization\2. Introduction to Typography\02_week-2-typefaces-and-their-stories\01_from-humanism-to-rationalism\tts_output\01_02_typefaces-and-their-stories.vi_full.wav
+2026-06-21 17:18:30,386 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Ghep full audio: 01_02_typefaces-and-their-stories.vi_full.wav (138.78s)
+2026-06-21 17:18:30,386 [WARNING ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Auto-fit 24 cau, max speed 1.45x, shift 7 cau (max 1301ms), overflow 11 cau (max 1101ms).
+2026-06-21 17:18:30,387 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Da xoa 33 WAV cau nho.
+2026-06-21 17:18:30,387 [INFO    ] __main__: [01_02_typefaces-and-their-stories.vi.srt] Xong: done
+2026-06-21 17:18:30,630 [INFO    ] __main__: Da tao bao cao: tts_report_20260621_170444.md
+2026-06-21 17:18:30,631 [INFO    ] __main__: 
+Hoan tat (done). Da tao: 187 cau, Bo qua: 47, Loi: 0.
+2026-06-21 17:18:30,632 [WARNING ] __main__: Máy tính sẽ tự động tắt sau 30 giây. Có thể hủy trong thời gian đếm ngược.
+2026-06-21 17:18:30,660 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:30] "GET /api/files HTTP/1.1" 200 -
+2026-06-21 17:18:31,285 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:31] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:32,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:32] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:34,264 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:34] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:35,457 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:35] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:37,276 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:37] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:38,467 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:38] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:40,282 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:40] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:41,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:41] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:43,278 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:43] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:44,456 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:44] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:46,260 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:46] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:47,463 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:47] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:49,266 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:49] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:50,460 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:50] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:52,281 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:52] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:53,466 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:53] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:55,271 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:55] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:56,459 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:56] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:58,280 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:58] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:18:59,468 [INFO    ] werkzeug: 127.0.0.1 - - [21/Jun/2026 17:18:59] "GET /api/generate/status HTTP/1.1" 200 -
+2026-06-21 17:19:00,892 [WARNING ] __main__: Đang gửi lệnh tắt máy tính...

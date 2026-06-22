@@ -1,0 +1,115 @@
+{
+  "started_at": "2026-06-16T21:42:12+07:00",
+  "ended_at": "2026-06-16T21:46:44+07:00",
+  "duration_seconds": 272.02,
+  "status": "stopped",
+  "tts_model_id": "vieneu_v2",
+  "tts_model_label": "VieNeu-TTS (v2)",
+  "voice_mode": "quality",
+  "timing_mode": "auto_fit",
+  "parallel_files": 2,
+  "shutdown": {
+    "enabled": false,
+    "countdown_seconds": 0,
+    "scheduled_at": null
+  },
+  "summary": {
+    "processed_files": 2,
+    "skipped_completed_files": 9,
+    "generated_sentences": 88,
+    "failed_items": 1
+  },
+  "files": [
+    {
+      "path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\02_week-2\\01_fine-tuning-llms-with-instruction\\01_01_introduction-week-2.vi.srt",
+      "relative_path": "01_01_introduction-week-2.vi.srt",
+      "name": "01_01_introduction-week-2.vi.srt",
+      "status": "stopped",
+      "started_at": "2026-06-16T21:42:12+07:00",
+      "ended_at": "2026-06-16T21:46:44+07:00",
+      "entry_count": 89,
+      "generated_count": 44,
+      "failed_count": 1,
+      "skipped_music": 0,
+      "output_path": "",
+      "merge": null,
+      "errors": [
+        "[01_01_introduction-week-2.vi.srt] Loi cau 41: No valid speech tokens found in the output."
+      ]
+    },
+    {
+      "path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\01_week-1\\02_llm-pre-training-and-scaling-laws\\02_04_scaling-laws-and-compute-optimal-models.vi.srt",
+      "relative_path": "02_04_scaling-laws-and-compute-optimal-models.vi.srt",
+      "name": "02_04_scaling-laws-and-compute-optimal-models.vi.srt",
+      "status": "stopped",
+      "started_at": "2026-06-16T21:42:12+07:00",
+      "ended_at": "2026-06-16T21:46:39+07:00",
+      "entry_count": 209,
+      "generated_count": 44,
+      "failed_count": 0,
+      "skipped_music": 0,
+      "output_path": "",
+      "merge": null,
+      "errors": []
+    }
+  ],
+  "skipped_files": [
+    {
+      "path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\02_week-2\\01_fine-tuning-llms-with-instruction\\01_02_instruction-fine-tuning.vi.srt",
+      "relative_path": "01_02_instruction-fine-tuning.vi.srt",
+      "output_path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\02_week-2\\01_fine-tuning-llms-with-instruction\\tts_output\\01_02_instruction-fine-tuning.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\02_week-2\\01_fine-tuning-llms-with-instruction\\01_03_fine-tuning-on-a-single-task.vi.srt",
+      "relative_path": "01_03_fine-tuning-on-a-single-task.vi.srt",
+      "output_path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\02_week-2\\01_fine-tuning-llms-with-instruction\\tts_output\\01_03_fine-tuning-on-a-single-task.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\02_week-2\\01_fine-tuning-llms-with-instruction\\01_04_multi-task-instruction-fine-tuning.vi.srt",
+      "relative_path": "01_04_multi-task-instruction-fine-tuning.vi.srt",
+      "output_path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\02_week-2\\01_fine-tuning-llms-with-instruction\\tts_output\\01_04_multi-task-instruction-fine-tuning.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\02_week-2\\01_fine-tuning-llms-with-instruction\\01_06_model-evaluation.vi.srt",
+      "relative_path": "01_06_model-evaluation.vi.srt",
+      "output_path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\02_week-2\\01_fine-tuning-llms-with-instruction\\tts_output\\01_06_model-evaluation.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\02_week-2\\01_fine-tuning-llms-with-instruction\\01_07_benchmarks.vi.srt",
+      "relative_path": "01_07_benchmarks.vi.srt",
+      "output_path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\02_week-2\\01_fine-tuning-llms-with-instruction\\tts_output\\01_07_benchmarks.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\01_week-1\\02_llm-pre-training-and-scaling-laws\\02_01_pre-training-large-language-models.vi.srt",
+      "relative_path": "02_01_pre-training-large-language-models.vi.srt",
+      "output_path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\01_week-1\\02_llm-pre-training-and-scaling-laws\\tts_output\\02_01_pre-training-large-language-models.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\01_week-1\\02_llm-pre-training-and-scaling-laws\\02_02_computational-challenges-of-training-llms.vi.srt",
+      "relative_path": "02_02_computational-challenges-of-training-llms.vi.srt",
+      "output_path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\01_week-1\\02_llm-pre-training-and-scaling-laws\\tts_output\\02_02_computational-challenges-of-training-llms.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\01_week-1\\02_llm-pre-training-and-scaling-laws\\02_03_optional-video-efficient-multi-gpu-compute-strategies.vi.srt",
+      "relative_path": "02_03_optional-video-efficient-multi-gpu-compute-strategies.vi.srt",
+      "output_path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\01_week-1\\02_llm-pre-training-and-scaling-laws\\tts_output\\02_03_optional-video-efficient-multi-gpu-compute-strategies.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    },
+    {
+      "path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\01_week-1\\02_llm-pre-training-and-scaling-laws\\02_05_pre-training-for-domain-adaptation.vi.srt",
+      "relative_path": "02_05_pre-training-for-domain-adaptation.vi.srt",
+      "output_path": "G:\\AI Courses\\Phase 5\\1. Generative-ai-with-llms\\01_week-1\\02_llm-pre-training-and-scaling-laws\\tts_output\\02_05_pre-training-for-domain-adaptation.vi_full.wav",
+      "reason": "completed_full_audio_exists"
+    }
+  ],
+  "errors": [
+    "[01_01_introduction-week-2.vi.srt] Loi cau 41: No valid speech tokens found in the output."
+  ]
+}

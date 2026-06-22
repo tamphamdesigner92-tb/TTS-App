@@ -1,0 +1,30 @@
+# ─── Vi-TTS Studio — Python Dependencies ─────────────────────────────────────
+# Cài đặt: pip install -r requirements.txt
+#
+# Lưu ý GPU:
+#   CUDA 11.8: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu118
+#   CUDA 12.1: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+#   CPU only:  pip install torch torchaudio
+
+# ─── Web Framework ────────────────────────────────────────────────────────────
+flask>=3.0.0
+flask-socketio>=5.3.6
+flask-cors>=4.0.0
+
+# ─── Vi-F5-TTS ────────────────────────────────────────────────────────────────
+# Cài từ PyPI (bao gồm F5-TTS framework + Vietnamese checkpoint loader)
+f5-tts>=0.3.5
+vieneu>=2.7.0
+valtec-tts @ git+https://github.com/tronghieuit/valtec-tts.git
+
+# ─── Audio ────────────────────────────────────────────────────────────────────
+soundfile>=0.12.1
+numpy>=1.24.0
+
+# ─── HuggingFace (tải model tự động nếu chưa có local) ───────────────────────
+huggingface-hub>=0.23.0
+
+# ─── Utilities ────────────────────────────────────────────────────────────────
+# PyTorch cài riêng theo hướng dẫn GPU ở trên
+# torch>=2.1.0
+# torchaudio>=2.1.0
